@@ -225,6 +225,7 @@ Aprobado por el dueño el 2026-11-28: se conserva la identidad oscura de alto co
   - **Sobre mí — Ubuntu / Yaru Dark refinado:** superficies oscuras cálidas (`--superficie-ubuntu`, `--superficie-ubuntu-fuerte`) y acento dorado/ámbar controlado (`--borde-ubuntu` / `--borde-ubuntu-hover`) sobre el fondo facetado vino.
   - **Certificaciones — macOS Vibrancy:** panel translúcido con desenfoque saturado (`--superficie-macos`, `backdrop-filter: blur(18px) saturate(140%)`), borde especular (`--borde-macos`) y separadores finos (`--separador-macos`).
   - **Contacto y Pie — Síntesis Tri-OS:** unión de las ondas azul-violeta-coral con fundido limpio hacia `--color-lienzo`.
+- **Cabecera y Hero (E8-02):** monograma `JV` en marco de cristal, indicador activo luminoso centrado por acento de sección, selector `ES / EN` en píldora translúcida sobria (`>= 44 × 44 px`), tarjeta editorial de perfil Fluent Mica con integración óptica sutil del retrato y pie técnico (`Backend · Python & SQL` / `UTB · Medellín, Colombia` en escritorio), botones en `Inter` con brillo especular y barra inferior de herramientas en contenedor Mica translúcido.
 - **Disciplina de movimiento (E8-01):**
   - Se retiran los rebotes infinitos en flechas de continuar/volver y se reemplazan por micro-desplazamientos táctiles en `:hover` y `:focus-visible` (`--transicion-rapida: 180ms cubic-bezier(0.22, 1, 0.36, 1)`).
   - Las derivas de fondo reducen amplitud (`±0.8%–0.9%`) y extienden su ciclo (`22–26 s`) para mantener calma visual y menor costo de composición.

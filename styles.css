@@ -1,7 +1,16 @@
-/* Hoja de vida: sistema visual "Portfolio nocturno con ondas de luz".
-   Producto final: las cinco imagenes de docs/referencias/.
-   Tema oscuro unico, con los fondos originales de color.
-   Familias: Inter (texto) y JetBrains Mono (etiquetas y datos). */
+/* Hoja de vida: sistema visual "Tri-OS Pro — Portfolio nocturno con ondas de luz".
+   Tema oscuro unico sobre lienzo continuo (#070b14) con materiales por sistema
+   (Windows Fluent Mica, Ubuntu Yaru Dark, macOS Vibrancy).
+   Familias: Plus Jakarta Sans (display), Inter (texto) y JetBrains Mono (datos). */
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("assets/fonts/plus-jakarta-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 @font-face {
   font-family: "Inter";
@@ -21,7 +30,7 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* ---------- Tokens: oscuro canonico ---------- */
+/* ---------- Tokens: oscuro canonico Tri-OS Pro ---------- */
 
 :root {
   color-scheme: dark;
@@ -44,12 +53,13 @@
   --text-2xl: clamp(1.5rem, 1.2rem + 1.4vw, 2rem);
   --text-3xl: clamp(2.2rem, 1.5rem + 3vw, 3.6rem);
   --text-h1: clamp(2.8rem, 1.4rem + 5vw, 4.8rem);
-  --leading-tight: 1.1;
+  --leading-tight: 1.08;
   --leading-normal: 1.65;
 
-  --color-fondo: #070b14;
-  --color-superficie: rgb(17 26 46 / 78%);
-  --color-superficie-2: rgb(14 23 41 / 90%);
+  --color-lienzo: #070b14;
+  --color-fondo: var(--color-lienzo);
+  --color-superficie: rgb(15 24 44 / 76%);
+  --color-superficie-2: rgb(12 20 38 / 88%);
   --color-texto: #f5f6f8;
   --color-plata: #c8ccd4;
   --color-suave: #94a3b8;
@@ -62,7 +72,44 @@
   --color-borde: #26314a;
   --color-chip: rgb(19 31 54 / 82%);
   --color-velo: rgb(4 8 16 / 82%);
+
+  /* Profundidad, luz especular y materiales Tri-OS Pro */
+  --borde-luz: rgb(255 255 255 / 11%);
+  --borde-luz-fuerte: rgb(255 255 255 / 20%);
+  --borde-sutil: rgb(148 163 184 / 20%);
+  --luz-especular: inset 0 1px 0 rgb(255 255 255 / 14%);
+  --luz-especular-suave: inset 0 1px 0 rgb(255 255 255 / 8%);
   --sombra: 0 24px 60px -30px rgb(2 6 14 / 90%);
+  --sombra-superficie: 0 20px 50px -28px rgb(2 6 14 / 88%), 0 2px 10px -4px rgb(2 6 14 / 65%);
+  --sombra-elevada: 0 28px 64px -26px rgb(2 6 14 / 94%), 0 4px 16px -6px rgb(2 6 14 / 72%);
+
+  /* Windows 11 / Fluent Mica (Hero y Proyectos) */
+  --superficie-mica: rgb(14 23 42 / 76%);
+  --superficie-mica-fuerte: rgb(12 20 38 / 90%);
+  --borde-mica: rgb(96 165 250 / 22%);
+  --borde-mica-hover: rgb(96 165 250 / 48%);
+
+  /* Ubuntu / Yaru Dark refinado (Sobre mi) */
+  --superficie-ubuntu: rgb(33 17 34 / 74%);
+  --superficie-ubuntu-fuerte: rgb(42 20 39 / 88%);
+  --borde-ubuntu: rgb(242 201 76 / 22%);
+  --borde-ubuntu-hover: rgb(242 201 76 / 46%);
+
+  /* macOS Vibrancy (Certificaciones) */
+  --superficie-macos: linear-gradient(125deg, rgb(24 34 52 / 86%), rgb(28 40 62 / 82%) 58%, rgb(38 38 60 / 84%));
+  --borde-macos: rgb(255 255 255 / 20%);
+  --separador-macos: rgb(203 213 225 / 24%);
+
+  /* Transiciones continuas entre secciones */
+  --fundido-superior: linear-gradient(180deg, var(--color-lienzo) 0%, rgb(7 11 20 / 62%) 38%, transparent 100%);
+  --fundido-inferior: linear-gradient(0deg, var(--color-lienzo) 0%, rgb(7 11 20 / 62%) 38%, transparent 100%);
+  --alto-fundido: clamp(4.5rem, 9vh, 7.5rem);
+
+  /* Movimiento sobrio */
+  --curva-estandar: cubic-bezier(0.22, 1, 0.36, 1);
+  --transicion-rapida: 180ms var(--curva-estandar);
+  --transicion-suave: 320ms var(--curva-estandar);
+
   --ondas-opacidad: 0.92;
   --hero-velo: linear-gradient(90deg, rgb(7 11 20 / 96%) 0%, rgb(7 11 20 / 72%) 42%, rgb(7 11 20 / 12%) 72%, transparent 100%);
   --seccion-velo: linear-gradient(90deg, rgb(7 11 20 / 88%) 0%, rgb(7 11 20 / 55%) 58%, rgb(7 11 20 / 32%) 100%), linear-gradient(180deg, rgb(7 11 20 / 18%) 0%, rgb(7 11 20 / 88%) 100%);
@@ -85,6 +132,7 @@
   --pad-inline: clamp(1.25rem, 4.5vw, 4.5rem);
   --alto-cabecera: 4.5rem;
   --ancho-contenido: 80rem;
+  --fuente-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --fuente-principal: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --fuente-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
 }
@@ -137,21 +185,27 @@ h4 {
 }
 
 h1 {
+  font-family: var(--fuente-display);
   font-size: var(--text-h1);
   font-weight: 800;
-  letter-spacing: -0.035em;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
 }
 
 h2 {
+  font-family: var(--fuente-display);
   font-size: var(--text-3xl);
   font-weight: 750;
-  letter-spacing: -0.025em;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
 }
 
 h3 {
+  font-family: var(--fuente-display);
   font-size: var(--text-xl);
   font-weight: 700;
-  letter-spacing: -0.015em;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
 p {
@@ -251,10 +305,11 @@ a:hover {
 }
 
 .cabecera--compacta {
-  background: var(--color-superficie-2);
-  border-bottom-color: var(--color-borde);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: var(--superficie-mica-fuerte);
+  border-bottom-color: var(--borde-luz);
+  box-shadow: inset 0 -1px 0 rgb(255 255 255 / 4%), 0 12px 32px -24px rgb(2 6 14 / 85%);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
 }
 
 .cabecera__marca {
@@ -488,21 +543,21 @@ html.no-js .hero {
 }
 
 @keyframes derivar {
-  0% { transform: translate3d(-1.8%, -1%, 0) scale(1.1); }
-  50% { transform: translate3d(0.4%, 1%, 0) scale(1.13); }
-  100% { transform: translate3d(1.8%, -0.8%, 0) scale(1.11); }
+  0% { transform: translate3d(-0.9%, -0.5%, 0) scale(1.06); }
+  50% { transform: translate3d(0.25%, 0.5%, 0) scale(1.08); }
+  100% { transform: translate3d(0.9%, -0.4%, 0) scale(1.07); }
 }
 
 @keyframes derivarHero {
-  0% { transform: translate3d(-1.8%, -1%, 0) scale(1.1) rotate(-0.45deg); }
-  50% { transform: translate3d(0.4%, 1.1%, 0) scale(1.135) rotate(0.25deg); }
-  100% { transform: translate3d(1.8%, -0.9%, 0) scale(1.11) rotate(0.45deg); }
+  0% { transform: translate3d(-0.9%, -0.5%, 0) scale(1.06) rotate(-0.22deg); }
+  50% { transform: translate3d(0.25%, 0.55%, 0) scale(1.08) rotate(0.12deg); }
+  100% { transform: translate3d(0.9%, -0.45%, 0) scale(1.07) rotate(0.22deg); }
 }
 
 @keyframes derivarContacto {
-  0% { transform: translate3d(-1.8%, 0.6%, 0) scale(1.09); }
-  50% { transform: translate3d(0.5%, -0.8%, 0) scale(1.12); }
-  100% { transform: translate3d(1.8%, 0.4%, 0) scale(1.1); }
+  0% { transform: translate3d(-0.8%, 0.35%, 0) scale(1.05); }
+  50% { transform: translate3d(0.25%, -0.4%, 0) scale(1.07); }
+  100% { transform: translate3d(0.8%, 0.25%, 0) scale(1.06); }
 }
 
 @keyframes olaFlujoContinuo {
@@ -511,17 +566,7 @@ html.no-js .hero {
 
 @keyframes pulso {
   from { opacity: 0.65; transform: scale(1); }
-  75%, to { opacity: 0; transform: scale(2.75); }
-}
-
-@keyframes rebote {
-  0%, 100% { transform: rotate(180deg) translateY(0); }
-  50% { transform: rotate(180deg) translateY(-7px); }
-}
-
-@keyframes reboteArriba {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-7px); }
+  75%, to { opacity: 0; transform: scale(2.6); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -535,30 +580,30 @@ html.no-js .hero {
   .hero__acciones,
   .hero__herramientas,
   .hero__pie {
-    animation: subir 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: subir 0.6s var(--curva-estandar) both;
   }
 
-  .hero__kicker { animation-delay: 0.05s; }
-  .hero__subtitulo { animation-delay: 0.2s; }
-  .hero__disponibilidad { animation-delay: 0.28s; }
-  .hero__acciones { animation-delay: 0.36s; }
-  .hero__herramientas { animation-delay: 0.46s; }
-  .hero__pie { animation-delay: 0.54s; }
+  .hero__kicker { animation-delay: 0.04s; }
+  .hero__subtitulo { animation-delay: 0.14s; }
+  .hero__disponibilidad { animation-delay: 0.22s; }
+  .hero__acciones { animation-delay: 0.28s; }
+  .hero__herramientas { animation-delay: 0.36s; }
+  .hero__pie { animation-delay: 0.42s; }
 
   .hero__fondo:where(:not(.fondo--fuera)) svg {
-    animation: derivarHero 14s ease-in-out infinite alternate;
+    animation: derivarHero 24s ease-in-out infinite alternate;
   }
 
   .seccion--proyectos .seccion__fondo:where(:not(.fondo--fuera)) svg {
-    animation: derivar 14s ease-in-out infinite alternate;
+    animation: derivar 24s ease-in-out infinite alternate;
   }
 
   .seccion--sobre-mi .seccion__fondo:where(:not(.fondo--fuera)) svg {
-    animation: derivar 15s ease-in-out infinite alternate-reverse;
+    animation: derivar 26s ease-in-out infinite alternate-reverse;
   }
 
   .seccion--contacto .seccion__fondo:where(:not(.fondo--fuera)) {
-    animation: derivarContacto 13s ease-in-out infinite alternate;
+    animation: derivarContacto 22s ease-in-out infinite alternate;
   }
 
   :where(.seccion__fondo:not(.fondo--fuera)) .ola-mar--1 {
@@ -579,22 +624,13 @@ html.no-js .hero {
     inset: 0;
     border: 1px solid var(--color-verde);
     border-radius: inherit;
-    animation: pulso 2s ease-out infinite;
-  }
-
-  .hero__continuar .icono,
-  .certificaciones__continuar .icono {
-    animation: rebote 1.4s ease-in-out infinite;
-  }
-
-  .pie__volver .icono {
-    animation: reboteArriba 1.4s ease-in-out infinite;
+    animation: pulso 2.4s ease-out infinite;
   }
 
   .js .revelar--oculto {
     opacity: 0;
-    transform: translateY(16px);
-    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transform: translateY(14px);
+    transition: opacity 0.55s ease, transform 0.55s var(--curva-estandar);
   }
 
   .js .revelar--oculto.visible {
@@ -624,6 +660,16 @@ html.no-js .hero {
   overflow: hidden;
 }
 
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: var(--alto-fundido);
+  background: var(--fundido-inferior);
+  pointer-events: none;
+  z-index: 1;
+}
+
 .hero__contenido,
 .hero__herramientas,
 .hero__pie {
@@ -634,7 +680,7 @@ html.no-js .hero {
 
 .hero__contenido {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(13.5rem, 22vw, 18rem);
   align-items: center;
@@ -749,14 +795,14 @@ html.no-js .hero {
 
 .hero__herramientas {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: var(--space-4) var(--space-5);
   margin-top: var(--space-5);
   padding-top: var(--space-4);
-  border-top: 1px solid rgb(200 204 212 / 28%);
+  border-top: 1px solid rgb(200 204 212 / 24%);
 }
 
 .hero__herramientas h2 {
@@ -807,7 +853,7 @@ html.no-js .hero {
 
 .hero__pie {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -858,9 +904,11 @@ html.no-js .hero {
   font-size: var(--text-sm);
   color: var(--color-plata);
   text-decoration: none;
+  transition: color var(--transicion-rapida);
 }
 
-.hero__continuar:hover {
+.hero__continuar:hover,
+.hero__continuar:focus-visible {
   color: var(--color-texto);
 }
 
@@ -868,6 +916,12 @@ html.no-js .hero {
   width: 1rem;
   height: 1rem;
   transform: rotate(180deg);
+  transition: transform var(--transicion-rapida);
+}
+
+.hero__continuar:hover .icono,
+.hero__continuar:focus-visible .icono {
+  transform: rotate(180deg) translateY(-3px);
 }
 
 /* ---------- Secciones ---------- */
@@ -876,11 +930,33 @@ html.no-js .hero {
   position: relative;
   padding: clamp(4.5rem, 8vw, 8rem) var(--pad-inline);
   overflow: hidden;
+  background: var(--color-lienzo);
+}
+
+.seccion::before,
+.seccion::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--alto-fundido);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.seccion::before {
+  top: 0;
+  background: var(--fundido-superior);
+}
+
+.seccion::after {
+  bottom: 0;
+  background: var(--fundido-inferior);
 }
 
 .seccion > *:not(.seccion__fondo) {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 
 .seccion--proyectos { --acento: var(--color-azul-claro); }
@@ -952,6 +1028,7 @@ html.no-js .hero {
 .boton--primario {
   background: linear-gradient(115deg, #126fdf, #0866d9);
   border: 1px solid #49b9ff;
+  box-shadow: var(--luz-especular);
   color: #ffffff;
 }
 
@@ -960,7 +1037,7 @@ html.no-js .hero {
   border-color: #6dc7ff;
   color: #ffffff;
   transform: translateY(-1px);
-  box-shadow: 0 12px 24px -14px var(--color-azul);
+  box-shadow: var(--luz-especular), 0 12px 24px -14px var(--color-azul);
 }
 
 .boton--secundario {
@@ -1246,11 +1323,11 @@ html.no-js .hero {
 /* ---------- Maquetas decorativas ---------- */
 
 .mockup {
-  border: 1px solid #26314a;
+  border: 1px solid var(--borde-mica);
   border-radius: 12px;
-  background: #0b1324;
+  background: var(--superficie-mica-fuerte);
   overflow: hidden;
-  box-shadow: 0 20px 45px -25px rgb(2 6 14 / 90%);
+  box-shadow: var(--luz-especular-suave), var(--sombra-superficie);
 }
 
 .mockup__leyenda {
@@ -1633,9 +1710,16 @@ html.no-js .hero {
   gap: var(--space-4);
   min-height: 6.5rem;
   padding: var(--space-4);
-  border: 1px solid var(--color-borde);
+  border: 1px solid var(--borde-ubuntu);
   border-radius: var(--radius-md);
-  background: var(--color-superficie);
+  background: var(--superficie-ubuntu);
+  box-shadow: var(--luz-especular-suave);
+  transition: border-color var(--transicion-rapida), background-color var(--transicion-rapida);
+}
+
+.entorno:hover {
+  border-color: var(--borde-ubuntu-hover);
+  background: var(--superficie-ubuntu-fuerte);
 }
 
 .entorno__icono {
@@ -1705,14 +1789,14 @@ html.no-js .hero {
 }
 
 .finder {
-  --finder-separador: #7585a1;
+  --finder-separador: var(--separador-macos);
 
-  border: 1px solid var(--finder-separador);
+  border: 1px solid var(--borde-macos);
   border-radius: 1rem;
-  background: linear-gradient(110deg, rgb(30 40 56 / 89%), rgb(33 47 71 / 84%) 64%, rgb(44 44 68 / 86%));
-  box-shadow: 0 16px 50px rgb(4 9 21 / 17%);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: var(--superficie-macos);
+  box-shadow: var(--luz-especular), var(--sombra-elevada);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
   overflow: hidden;
 }
 
@@ -1908,18 +1992,26 @@ html.no-js .hero {
   min-height: 3rem;
   margin-top: var(--space-4);
   padding-top: var(--space-2);
-  border-top: 1px solid rgb(221 227 242 / 55%);
+  border-top: 1px solid rgb(221 227 242 / 35%);
   color: #ffffff;
   font-size: var(--text-sm);
   text-decoration: none;
+  transition: color var(--transicion-rapida);
 }
 
-.certificaciones__continuar:hover {
+.certificaciones__continuar:hover,
+.certificaciones__continuar:focus-visible {
   color: #ffc1c4;
 }
 
 .certificaciones__continuar .icono {
   transform: rotate(180deg);
+  transition: transform var(--transicion-rapida);
+}
+
+.certificaciones__continuar:hover .icono,
+.certificaciones__continuar:focus-visible .icono {
+  transform: rotate(180deg) translateY(-3px);
 }
 
 /* ---------- Contacto ---------- */
@@ -1931,7 +2023,7 @@ html.no-js .hero {
   padding-inline: var(--pad-inline);
   padding-top: clamp(4.5rem, 8vh, 6rem);
   padding-bottom: clamp(7.5rem, 14vh, 10rem);
-  background: #0b1525;
+  background: var(--color-lienzo);
 }
 
 .seccion--contacto .seccion__imagen-fondo {
@@ -1941,10 +2033,10 @@ html.no-js .hero {
 .seccion--contacto .seccion__fondo::after {
   background: linear-gradient(
     180deg,
-    rgb(7 15 30 / 48%) 0%,
-    rgb(7 15 30 / 28%) 52%,
-    rgb(11 21 37 / 18%) 86%,
-    rgb(11 21 37 / 88%) 100%
+    rgb(7 11 20 / 56%) 0%,
+    rgb(7 11 20 / 28%) 52%,
+    rgb(7 11 20 / 22%) 84%,
+    rgb(7 11 20 / 92%) 100%
   );
 }
 
@@ -2062,8 +2154,8 @@ html.no-js .hero {
 
 .pie {
   padding: var(--space-4) var(--pad-inline);
-  border-top: 1px solid rgb(219 228 242 / 22%);
-  background: #0b1525;
+  border-top: 1px solid var(--borde-luz);
+  background: var(--color-lienzo);
 }
 
 .pie__interno {
@@ -2110,15 +2202,23 @@ html.no-js .hero {
   margin-left: auto;
   color: var(--color-plata);
   text-decoration: none;
+  transition: color var(--transicion-rapida);
 }
 
-.pie__volver:hover {
+.pie__volver:hover,
+.pie__volver:focus-visible {
   color: var(--color-texto);
 }
 
 .pie__volver .icono {
   width: 0.9rem;
   height: 0.9rem;
+  transition: transform var(--transicion-rapida);
+}
+
+.pie__volver:hover .icono,
+.pie__volver:focus-visible .icono {
+  transform: translateY(-3px);
 }
 
 /* ---------- Visor de certificados ---------- */
@@ -2984,6 +3084,9 @@ html.visor-abierto {
   .cabecera,
   .skip-link,
   .simbolos,
+  .hero::after,
+  .seccion::before,
+  .seccion::after,
   .hero__fondo,
   .seccion__fondo,
   .hero__acciones,

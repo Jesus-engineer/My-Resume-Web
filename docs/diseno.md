@@ -5,6 +5,10 @@ Actualizado el 2026-11-11 para alinear el documento con las cinco imágenes de
 referencia y con la implementación de D11.
 Actualizado el 2026-11-21: el dueño decidió conservar únicamente el diseño
 oscuro original y retirar el modo claro y los paneles blancos.
+Actualizado el 2026-11-28 (**Épica E8 — Elevación visual Tri-OS Pro**): se
+conserva la identidad oscura de alto contraste inspirada en los tres sistemas
+operativos (Windows, Ubuntu, macOS) elevando tipografía, materiales por sistema,
+transiciones entre secciones y disciplina de movimiento.
 
 Producto final: las **cinco imágenes de referencia del dueño**, guardadas en
 `docs/referencias/` como material local (ignoradas por Git, no se publican):
@@ -203,14 +207,28 @@ velo de contraste y los resplandores evitan las crestas más luminosas.
 
 ## 5. Tipografía
 
-Dos familias, sin cambios:
+Tres roles tipográficos claros (actualizado en **E8-01**):
 
-- **Inter:** titulares, párrafos y navegación.
-- **JetBrains Mono:** etiquetas de sección, chips, botones y datos.
+- **Plus Jakarta Sans** (`--fuente-display`): titulares display (`h1`, `h2`, `h3` y encabezados principales) con tracking negativo controlado (`-0.04em` a `-0.02em`) para armonizar con las curvas orgánicas de las ondas.
+- **Inter** (`--fuente-principal`): párrafos, navegación, descripciones y controles de interfaz.
+- **JetBrains Mono** (`--fuente-mono`): metadatos técnicos reales (etiquetas de sección, fechas, chips de stack y datos).
 
-Ambas autohospedadas en WOFF2 con `font-display: swap`, `unicode-range` latin y
-licencias OFL-1.1 verificadas. Las referencias usan una sans geométrica; Inter
-cubre ese registro sin añadir una tercera familia ni fuentes base64.
+Las tres familias están autohospedadas en `assets/fonts/` en formato WOFF2 con `font-display: swap`, `unicode-range` latin y licencias **OFL-1.1** verificadas (`OFL-PlusJakartaSans.txt`, `OFL-Inter.txt`, `OFL-JetBrainsMono.txt`), sin fuentes base64 ni peticiones a terceros.
+
+## 5b. Sistema visual Tri-OS Pro (Épica E8)
+
+Aprobado por el dueño el 2026-11-28: se conserva la identidad oscura de alto contraste inspirada en los tres sistemas operativos (**Windows**, **Ubuntu**, **macOS**), elevando su acabado mediante materiales consistentes, transiciones continuas y movimiento sobrio:
+
+- **Lienzo único continuo (`--color-lienzo: #070b14`):** las cinco secciones y el pie de página comparten la misma base nocturna y se enlazan mediante degradados atmosféricos superior e inferior (`--fundido-superior` y `--fundido-inferior` en `z-index: 1`, sobre el fondo en `0` y debajo del contenido en `2`), eliminando cortes horizontales secos sin restar contraste al texto.
+- **Arquitectura de materiales por sistema operativo:**
+  - **Hero y Proyectos — Fluent / Windows 11 Mica:** superficies translúcidas frías (`--superficie-mica`, `--superficie-mica-fuerte`), borde reactivo azul (`--borde-mica` / `--borde-mica-hover`), luz especular superior de `1 px` (`--luz-especular`) y sombras suaves en capas (`--sombra-superficie`).
+  - **Sobre mí — Ubuntu / Yaru Dark refinado:** superficies oscuras cálidas (`--superficie-ubuntu`, `--superficie-ubuntu-fuerte`) y acento dorado/ámbar controlado (`--borde-ubuntu` / `--borde-ubuntu-hover`) sobre el fondo facetado vino.
+  - **Certificaciones — macOS Vibrancy:** panel translúcido con desenfoque saturado (`--superficie-macos`, `backdrop-filter: blur(18px) saturate(140%)`), borde especular (`--borde-macos`) y separadores finos (`--separador-macos`).
+  - **Contacto y Pie — Síntesis Tri-OS:** unión de las ondas azul-violeta-coral con fundido limpio hacia `--color-lienzo`.
+- **Disciplina de movimiento (E8-01):**
+  - Se retiran los rebotes infinitos en flechas de continuar/volver y se reemplazan por micro-desplazamientos táctiles en `:hover` y `:focus-visible` (`--transicion-rapida: 180ms cubic-bezier(0.22, 1, 0.36, 1)`).
+  - Las derivas de fondo reducen amplitud (`±0.8%–0.9%`) y extienden su ciclo (`22–26 s`) para mantener calma visual y menor costo de composición.
+  - `prefers-reduced-motion: reduce` y `.no-js` permanecen intactos.
 
 ## 6. Componentes
 
@@ -269,6 +287,7 @@ cubre ese registro sin añadir una tercera familia ni fuentes base64.
 - Cinco imágenes del dueño (2026-11-10): producto final; solo locales en `docs/referencias/`, ignoradas por Git y no publicadas.
 - `docs/codigoshtml/` (2026-11-11): ayuda local de implementación; no se publica, no se commitea y no sustituye las referencias.
 - `bchiang7/v4` (MIT): superada por estas imágenes; su crédito se retira del pie y queda en el historial del repositorio.
+- Plus Jakarta Sans: OFL-1.1 (`github.com/tokotype/PlusJakartaSans`).
 - Inter: OFL-1.1 (`github.com/rsms/inter`).
 - JetBrains Mono: OFL-1.1 (`github.com/JetBrains/JetBrainsMono`).
 - Reveal.js 6.0.2 (MIT): vendorizado localmente en `vendor/reveal/` para el deck independiente en `deck/` (`D10 #52`).

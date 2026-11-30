@@ -12,8 +12,26 @@ const enlacesNav = [...document.querySelectorAll('.cabecera__enlace')];
 
 const idiomaIngles = raiz.lang.toLowerCase().startsWith('en');
 const textos = idiomaIngles
-  ? { certificado: 'Certificate', certificacion: 'certification', certificaciones: 'certifications', de: 'of' }
-  : { certificado: 'Certificado', certificacion: 'certificación', certificaciones: 'certificaciones', de: 'de' };
+  ? {
+    certificado: 'Certificate',
+    certificacion: 'certification',
+    certificaciones: 'certifications',
+    de: 'of',
+    copiar: 'Copy',
+    copiado: 'Copied',
+    correoCopiado: 'Email copied to clipboard',
+    correoNoCopiado: 'Could not copy email automatically',
+  }
+  : {
+    certificado: 'Certificado',
+    certificacion: 'certificación',
+    certificaciones: 'certificaciones',
+    de: 'de',
+    copiar: 'Copiar',
+    copiado: 'Copiado',
+    correoCopiado: 'Correo copiado al portapapeles',
+    correoNoCopiado: 'No se pudo copiar el correo automáticamente',
+  };
 
 // Las anclas compartidas conservan la seccion al cambiar entre rutas ES / EN.
 const enlacesIdioma = [...document.querySelectorAll('[data-idioma]')]
@@ -395,5 +413,60 @@ if (visorCertificado && typeof visorCertificado.showModal === 'function') {
     }
     enlaceOrigen = null;
     recorrido = [];
+  });
+}
+
+/* ---------- Copiar correo en contacto ---------- */
+
+const botonCopiarCorreo = document.querySelector('[data-copiar]');
+const estadoContacto = document.querySelector('#contacto-estado');
+
+async function copiarAlPortapapeles(valor) {
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    try {
+      await navigator.clipboard.writeText(valor);
+      return true;
+    } catch {
+      // Continua con el respaldo clasico si Clipboard API no esta disponible.
+    }
+  }
+  try {
+    const campo = document.createElement('textarea');
+    campo.value = valor;
+    campo.setAttribute('readonly', '');
+    campo.style.position = 'fixed';
+    campo.style.opacity = '0';
+    campo.style.pointerEvents = 'none';
+    document.body.appendChild(campo);
+    campo.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(campo);
+    return Boolean(ok);
+  } catch {
+    return false;
+  }
+}
+
+if (botonCopiarCorreo) {
+  const etiquetaBoton = botonCopiarCorreo.querySelector('.contacto__copiar-texto');
+  let temporizadorCopia = null;
+
+  botonCopiarCorreo.addEventListener('click', async () => {
+    const valor = botonCopiarCorreo.dataset.copiar || '';
+    if (!valor) return;
+    const copiado = await copiarAlPortapapeles(valor);
+
+    if (temporizadorCopia) clearTimeout(temporizadorCopia);
+    if (copiado) {
+      botonCopiarCorreo.dataset.copiado = 'true';
+      if (etiquetaBoton) etiquetaBoton.textContent = textos.copiado;
+      if (estadoContacto) estadoContacto.textContent = `${textos.correoCopiado}: ${valor}`;
+      temporizadorCopia = setTimeout(() => {
+        delete botonCopiarCorreo.dataset.copiado;
+        if (etiquetaBoton) etiquetaBoton.textContent = textos.copiar;
+      }, 2200);
+    } else if (estadoContacto) {
+      estadoContacto.textContent = textos.correoNoCopiado;
+    }
   });
 }

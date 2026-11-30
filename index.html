@@ -170,6 +170,11 @@
         <path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" stroke-linejoin="round" />
       </symbol>
+      <symbol id="icono-copiar" viewBox="0 0 24 24">
+        <rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8" />
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor"
+          stroke-width="1.8" stroke-linecap="round" />
+      </symbol>
       <symbol id="icono-cuadricula" viewBox="0 0 24 24">
         <path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="currentColor" />
       </symbol>
@@ -1392,21 +1397,41 @@
           <h2 class="seccion__titulo" id="contacto-titulo">¿Hablamos?</h2>
           <p class="contacto__intro">Busco prácticas y oportunidades para aportar, aprender y seguir desarrollando
             software.</p>
-          <p class="contacto__disponibilidad"><span class="hero__disponibilidad-punto"
-              aria-hidden="true"></span>Disponible para prácticas</p>
+          <div class="contacto__acciones">
+            <p class="contacto__disponibilidad"><span class="hero__disponibilidad-punto"
+                aria-hidden="true"></span>Disponible para prácticas</p>
+            <a class="contacto__cv" href="assets/cv-jesus-velasquez.pdf" download>
+              <svg class="icono" aria-hidden="true">
+                <use href="#icono-descarga" />
+              </svg>
+              Descargar CV (PDF)
+            </a>
+          </div>
           <p class="contacto__gracias">Gracias por conocer mi trabajo.</p>
         </div>
 
         <nav class="contacto__canales revelar" aria-label="Canales de contacto">
-          <a class="contacto__item" href="mailto:jvelasquez.dev@gmail.com">
-            <svg class="contacto__icono" aria-hidden="true">
-              <use href="#icono-mail" />
-            </svg>
-            <span class="contacto__etiqueta"><strong>Correo</strong><span>Escríbeme directamente</span></span>
-            <svg class="contacto__flecha" aria-hidden="true">
-              <use href="#icono-externo" />
-            </svg>
-          </a>
+          <div class="contacto__fila contacto__fila--correo">
+            <a class="contacto__item contacto__item--correo" href="mailto:jvelasquez.dev@gmail.com">
+              <svg class="contacto__icono" aria-hidden="true">
+                <use href="#icono-mail" />
+              </svg>
+              <span class="contacto__etiqueta">
+                <strong>Correo</strong>
+                <span class="contacto__direccion">jvelasquez.dev@gmail.com</span>
+              </span>
+              <svg class="contacto__flecha" aria-hidden="true">
+                <use href="#icono-externo" />
+              </svg>
+            </a>
+            <button class="contacto__copiar" type="button" data-copiar="jvelasquez.dev@gmail.com"
+              aria-label="Copiar correo electrónico jvelasquez.dev@gmail.com">
+              <svg class="icono" aria-hidden="true">
+                <use href="#icono-copiar" />
+              </svg>
+              <span class="contacto__copiar-texto">Copiar</span>
+            </button>
+          </div>
           <a class="contacto__item" href="https://www.linkedin.com/in/jesus-david-velasquez-mercado-dev" target="_blank"
             rel="noopener noreferrer">
             <svg class="contacto__icono" aria-hidden="true">
@@ -1428,6 +1453,7 @@
             </svg>
             <span class="sr-only"> (abre en una pestaña nueva)</span>
           </a>
+          <p id="contacto-estado" class="sr-only" role="status" aria-live="polite"></p>
         </nav>
       </div>
     </section>

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/readme-banner.webp" alt="Banner de My-Resume-Web — Portafolio y CV web Tri-OS en HTML, CSS y JavaScript puro" width="100%">
+</p>
+
 # My-Resume-Web
 
 Esta es mi hoja de vida web. Me llamo **Jesús David Velásquez Mercado**, soy
@@ -84,6 +88,7 @@ assets/fonts/              Inter y JetBrains Mono en WOFF2 + licencias OFL
 assets/certificados/       Cinco certificados reales en WebP
 assets/proyectos/          Portada real de SIPIIT
 assets/fondos/             Fondos WebP derivados de mis guías HTML
+assets/readme-banner.webp  Banner superior del README (identidad Tri-OS Pro)
 assets/cv-jesus-velasquez.pdf  Hoja de vida ATS de 1 página en PDF para descarga directa
 assets/cv-jesus-velasquez-en.pdf  CV ATS en inglés de 1 página
 docs/diseno.md             Brief, decisiones finales y pendientes para merge a main
@@ -198,7 +203,6 @@ certificados, capturas ni métricas inventadas.
 ## Enlaces y backlog
 
 - Sitio previsto: https://jesus-engineer.github.io/My-Resume-Web/
-- Backlog (issues y milestones): https://github.com/Jesus-engineer/My-Resume-Web/issues y https://github.com/Jesus-engineer/My-Resume-Web/milestones
 - Backlog (issues y milestones): https://github.com/Jesus-engineer/My-Resume-Web/issues y https://github.com/Jesus-engineer/My-Resume-Web/milestones
 - GitHub: https://github.com/Jesus-engineer
 - LinkedIn: https://www.linkedin.com/in/jesus-david-velasquez-mercado-dev

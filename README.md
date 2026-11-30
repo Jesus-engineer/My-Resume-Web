@@ -5,14 +5,12 @@
 # My-Resume-Web
 
 Esta es mi hoja de vida web. Me llamo **Jesús David Velásquez Mercado**, soy
-estudiante de Ingeniería de Sistemas en la Universidad Tecnológica de Bolívar y
-me enfoco en desarrollo backend con Python, SQL y APIs, además de construir
-interfaces con React.
+desarrollador de software enfocado en arquitectura backend con Python, SQL y
+APIs, además de construir interfaces modernas con React y Flutter.
 
-En este sitio presento mi perfil técnico, los proyectos en los que trabajo, mis
-certificaciones y mis canales de contacto. Lo diseñé para que reclutadores
-técnicos y líderes de ingeniería puedan revisar mi trayectoria en menos de un
-minuto.
+En este sitio presento mi perfil de ingeniería, los sistemas y aplicaciones que
+diseño y construyo, mis credenciales técnicas verificadas y mis canales de
+contacto directo.
 
 ## Stack
 

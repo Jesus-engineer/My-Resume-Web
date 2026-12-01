@@ -108,7 +108,12 @@ if (botonMenu) {
 
 const seccionesNavegables = enlacesNav
   .map(enlace => ({
+    href: enlace.getAttribute('href'),
     enlace,
+    enlaces: [
+      enlace,
+      ...document.querySelectorAll(`.dock-movil__enlace[href="${enlace.getAttribute('href')}"]`),
+    ],
     seccion: document.querySelector(enlace.getAttribute('href')),
   }))
   .filter(({ seccion }) => seccion);
@@ -116,7 +121,10 @@ const seccionesNavegables = enlacesNav
 let frameDesplazamiento = null;
 let geometriaNavegacion = null;
 let altoVentana = 0;
-let enlaceActual = enlacesNav.find(enlace => enlace.getAttribute('aria-current') === 'location');
+let indiceActivo = Math.max(
+  0,
+  seccionesNavegables.findIndex(({ enlace }) => enlace.getAttribute('aria-current') === 'location')
+);
 
 function medirNavegacion(desplazamiento) {
   const limite = (cabecera?.getBoundingClientRect().height ?? 0) + 24;
@@ -144,11 +152,14 @@ function actualizarDesplazamiento() {
     if (alFinal || desplazamiento >= inicios[i]) indice = i;
   }
 
-  const actual = seccionesNavegables[indice].enlace;
-  if (actual === enlaceActual) return;
-  enlaceActual?.removeAttribute('aria-current');
-  actual.setAttribute('aria-current', 'location');
-  enlaceActual = actual;
+  if (indice === indiceActivo) return;
+  for (const enlace of seccionesNavegables[indiceActivo]?.enlaces ?? []) {
+    enlace.removeAttribute('aria-current');
+  }
+  for (const enlace of seccionesNavegables[indice]?.enlaces ?? []) {
+    enlace.setAttribute('aria-current', 'location');
+  }
+  indiceActivo = indice;
 }
 
 function programarDesplazamiento() {

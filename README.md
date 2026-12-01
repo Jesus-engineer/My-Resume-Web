@@ -16,7 +16,7 @@ contacto directo.
 
 - HTML, CSS y JavaScript puro.
 - Sin framework, sin paso de build y sin imports de Node.
-- Fuentes autohospedadas: Inter y JetBrains Mono (OFL-1.1).
+- Fuentes autohospedadas: Plus Jakarta Sans, Inter y JetBrains Mono (OFL-1.1).
 - Gestor de paquetes: **pnpm**.
 - Despliegue previsto: GitHub Pages desde `main` en la raíz del repositorio.
 
@@ -82,7 +82,7 @@ styles.css                 Sistema visual oscuro, responsive e impresión A4
 app.js                     Navegación, filtros, revelado y visor de certificados
 deck/                      Presentación independiente con Reveal.js (?print-pdf)
 vendor/reveal/             Reveal.js 6.0.2 vendorizado localmente (licencia MIT)
-assets/fonts/              Inter y JetBrains Mono en WOFF2 + licencias OFL
+assets/fonts/              Plus Jakarta Sans, Inter y JetBrains Mono en WOFF2 + licencias OFL
 assets/certificados/       Cinco certificados reales en WebP
 assets/proyectos/          Portada real de SIPIIT
 assets/fondos/             Fondos WebP derivados de mis guías HTML
@@ -190,6 +190,16 @@ navegación al desplazar la página en escritorio y móvil.
 La [auditoría de E7-08 (#68)](docs/auditorias/e7-08/README.md) reúne la QA
 en español e inglés, Lighthouse y axe en producción, la impresión A4, la
 exportación del deck y la verificación de GitHub Actions.
+
+### Auditoría integral de E8 (Tri-OS Pro)
+
+La [auditoría de E8-07 (#83)](docs/auditorias/e8/README.md) documenta la
+verificación completa tras el rediseño **Tri-OS Pro** (`#77` a `#83`): paridad
+100 % entre `index.html` y `en/index.html` (112 IDs sincronizados), 16 corridas
+visuales ES/EN (`320–1920 px`, 0 errores de consola, 0 desbordes, contraste
+mínimo `>= 12.72:1` en `#contacto`), pruebas del botón **Copiar correo**,
+respaldo `html.no-js`, validación HTML sin errores e impresión A4 en 3 páginas
+con las 5 certificaciones visibles.
 
 ## Contenido y privacidad
 

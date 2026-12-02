@@ -633,6 +633,29 @@
         <p class="seccion__subtitulo">Sistemas, arquitectura backend e interfaces que diseño y construyo.</p>
       </header>
 
+      <div class="proyectos__controles" role="group" aria-label="Navegación de proyectos">
+        <button class="proyectos__nav-btn" type="button" data-proyectos-paso="-1" aria-label="Proyecto anterior"
+          aria-controls="pista-proyectos" aria-disabled="true">
+          <svg class="icono" aria-hidden="true">
+            <use href="#icono-flecha" />
+          </svg>
+        </button>
+        <div class="proyectos__indicador" aria-hidden="true">
+          <span class="proyectos__puntos">
+            <i class="activo"></i><i></i><i></i><i></i>
+          </span>
+          <span class="proyectos__conteo">1 / 4</span>
+        </div>
+        <button class="proyectos__nav-btn" type="button" data-proyectos-paso="1" aria-label="Proyecto siguiente"
+          aria-controls="pista-proyectos" aria-disabled="false">
+          <svg class="icono" aria-hidden="true">
+            <use href="#icono-flecha" />
+          </svg>
+        </button>
+      </div>
+      <p id="proyectos-estado" class="sr-only" role="status" aria-live="polite"></p>
+
+      <div class="proyectos__pista" id="pista-proyectos">
       <article class="proyecto-destacado revelar" aria-labelledby="proyecto-savio-titulo">
         <div class="proyecto-destacado__texto">
           <div class="proyecto-destacado__cabecera">
@@ -898,6 +921,7 @@
           <p class="proyecto__nota">Sin repositorio público</p>
         </article>
       </div>
+      </div>
     </section>
 
     <section class="seccion seccion--sobre-mi" id="sobre-mi" aria-labelledby="sobre-mi-titulo">
@@ -947,14 +971,25 @@
         <h2 class="seccion__titulo" id="sobre-mi-titulo">Un poco sobre mí</h2>
       </header>
 
-      <div class="sobre-mi__cuerpo">
-        <div class="sobre-mi__texto revelar">
-          <p>Soy desarrollador de software enfocado en arquitectura backend con Python, SQL y diseño de APIs,
-            complementado con desarrollo de interfaces en React, JavaScript y Flutter.</p>
-          <p>Diseño sistemas orientados a datos e inteligencia artificial —como el motor de recomendación para Savio
-            (UTB)— y acompaño procesos técnicos y de integración como mentor en el programa TEPAYA.</p>
+      <div class="sobre-mi__tabs" role="tablist" aria-label="Vistas de Sobre mí">
+        <button class="sobre-mi__tab" type="button" role="tab" id="tab-sobre-perfil" data-sobre-tab="perfil"
+          aria-selected="true" aria-controls="panel-sobre-perfil" tabindex="0">Perfil</button>
+        <button class="sobre-mi__tab" type="button" role="tab" id="tab-sobre-trayectoria" data-sobre-tab="trayectoria"
+          aria-selected="false" aria-controls="panel-sobre-trayectoria" tabindex="-1">Trayectoria</button>
+        <button class="sobre-mi__tab" type="button" role="tab" id="tab-sobre-habilidades" data-sobre-tab="habilidades"
+          aria-selected="false" aria-controls="panel-sobre-habilidades" tabindex="-1">Habilidades</button>
+      </div>
 
-          <dl class="camino">
+      <div class="sobre-mi__cuerpo" data-sobre-activa="perfil">
+        <div class="sobre-mi__texto revelar">
+          <div class="sobre-mi__bio" id="panel-sobre-perfil">
+            <p>Soy desarrollador de software enfocado en arquitectura backend con Python, SQL y diseño de APIs,
+              complementado con desarrollo de interfaces en React, JavaScript y Flutter.</p>
+            <p>Diseño sistemas orientados a datos e inteligencia artificial —como el motor de recomendación para Savio
+              (UTB)— y acompaño procesos técnicos y de integración como mentor en el programa TEPAYA.</p>
+          </div>
+
+          <dl class="camino" id="panel-sobre-trayectoria">
             <div class="camino__hito">
               <span class="camino__icono" aria-hidden="true"><svg class="icono">
                   <use href="#icono-birrete" />
@@ -1046,7 +1081,7 @@
             </svg>
           </div>
 
-          <div class="habilidades revelar">
+          <div class="habilidades revelar" id="panel-sobre-habilidades">
             <h3 class="habilidades__titulo" id="habilidades-titulo">Habilidades técnicas</h3>
             <div class="habilidades__grupo">
               <h4 class="habilidades__subtitulo">Backend y datos</h4>

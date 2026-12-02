@@ -33,7 +33,7 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="alternate icon" href="../assets/favicon.ico" type="image/x-icon">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="../styles.css?v=19f98fafd6">
+  <link rel="stylesheet" href="../styles.css?v=cdbfd75614">
   <link rel="preload" href="../assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script type="application/ld+json">
@@ -74,7 +74,7 @@
       document.documentElement.classList.add("js");
     })();
   </script>
-  <script src="../app.js?v=478747d87c" defer></script>
+  <script src="../app.js?v=f884fce199" defer></script>
 </head>
 
 <body>
@@ -636,9 +636,9 @@
         </button>
         <div class="proyectos__indicador" aria-hidden="true">
           <span class="proyectos__puntos">
-            <i class="activo"></i><i></i><i></i><i></i>
+            <i class="activo"></i><i></i><i></i><i></i><i></i>
           </span>
-          <span class="proyectos__conteo">1 / 4</span>
+          <span class="proyectos__conteo">1 / 5</span>
         </div>
         <button class="proyectos__nav-btn" type="button" data-proyectos-paso="1" aria-label="Next project"
           aria-controls="pista-proyectos" aria-disabled="false">
@@ -705,11 +705,14 @@
                 </svg>Completed
               </span>
             </div>
-            <p class="proyecto__meta"><time datetime="2026-02">February 2026</time> - <time datetime="2026-05">May
-                2026</time> · Flutter UI</p>
-            <p class="proyecto__descripcion">I designed and built the Flutter interface for an intelligent IT incident
-              management and prioritization platform (ITSM) backed by Python: modular architecture, Riverpod state
-              management, role-based routing with go_router, and collaborative Git workflow.</p>
+            <p class="proyecto__meta">Team project · <time datetime="2026-02">February 2026</time> -
+              <time datetime="2026-05">May 2026</time></p>
+            <p class="proyecto__descripcion">We built a Python-backed ITSM platform to manage and prioritize IT incidents.</p>
+            <dl class="proyecto-ficha">
+              <dt>My contribution</dt>
+              <dd>I designed and built the Flutter screens and components with a modular architecture, Riverpod for state
+                management, and role-based navigation with go_router.</dd>
+            </dl>
             <ul class="chips" aria-label="Project technologies">
               <li class="chip">Flutter</li>
               <li class="chip">Dart</li>
@@ -749,8 +752,8 @@
               </span>
             </div>
             <p class="proyecto__meta">Web application · Bookings &amp; services</p>
-            <p class="proyecto__descripcion">Full-stack booking, scheduling, and service management platform. I build
-              the Python backend logic, the PostgreSQL/Supabase relational schema, and the React + Tailwind CSS web
+            <p class="proyecto__descripcion">Full-stack booking, scheduling, and service management platform.</p>
+            <p class="proyecto__descripcion">I build the Python backend logic, the PostgreSQL/Supabase relational schema, and the React + Tailwind CSS web
               interface.</p>
             <ul class="chips" aria-label="Project technologies">
               <li class="chip">React</li>
@@ -760,7 +763,7 @@
               <li class="chip">Tailwind CSS</li>
             </ul>
           </div>
-          <div class="proyecto__visual proyecto__visual--imagen">
+          <div class="proyecto__visual proyecto__visual--imagen proyecto__visual--completa">
             <img src="../assets/proyectos/gyr-barber-portada.webp" alt="Illustration of an appointment calendar on a phone beside barber scissors and a comb"
               width="1120" height="630" loading="lazy" decoding="async">
           </div>
@@ -781,7 +784,9 @@
             <p class="proyecto__descripcion">I built a plugin that pairs a real phone with the development server
               using a one-time QR code. It lets you review approved actions and JavaScript errors before saving
               <code>bug.md</code> and <code>bug.json</code> to the local project.</p>
-            <p class="proyecto__meta">Tested with Chrome on Android and a Windows 11 PC. Runs only in development. MIT licensed.</p>
+            <p class="proyecto__descripcion">Captures approved actions, browser details, and viewport size. It excludes form values
+              and cookies.</p>
+            <p class="proyecto__meta">Tested with Chrome on Android and Windows 11. Development only. MIT licensed.</p>
             <ul class="chips" aria-label="Project technologies">
               <li class="chip">TypeScript</li>
               <li class="chip">Vite 8</li>
@@ -807,6 +812,33 @@
             </a>
             <a class="proyecto__enlace" href="https://www.npmjs.com/package/vite-plugin-pocketrepro" target="_blank" rel="noopener noreferrer"
               aria-label="PocketRepro package on npm (opens in a new tab)">npm</a>
+          </div>
+        </article>
+
+        <article class="proyecto proyecto--con-imagen revelar" aria-labelledby="proyecto-recap-titulo">
+          <div class="proyecto__cuerpo">
+            <div class="proyecto__cabecera">
+              <h3 id="proyecto-recap-titulo">RECAP</h3>
+              <span class="badge badge--progreso">
+                <svg class="icono" aria-hidden="true">
+                  <use href="#icono-calendario" />
+                </svg>Planning
+              </span>
+            </div>
+            <p class="proyecto__meta">Chrome extension (Manifest V3) · Team project</p>
+            <p class="proyecto__descripcion">We are designing a Chrome extension for Mercado Libre Colombia product pages.
+              Planned features include price history in COP with date filters and period lows and highs, target-price alerts,
+              and offer comparisons by seller and variant.</p>
+            <dl class="proyecto-ficha">
+              <dt>My contribution</dt>
+              <dd>I documented the roadmap and GitHub collaboration workflow and prepared the issue
+                and pull request templates.</dd>
+            </dl>
+            <p class="proyecto__nota">Private repository</p>
+          </div>
+          <div class="proyecto__visual proyecto__visual--imagen">
+            <img src="../assets/proyectos/recap-portada.webp" alt="Illustration of headphones beside a stepped price history chart with an alert"
+              width="1120" height="630" loading="lazy" decoding="async">
           </div>
         </article>
       </div>

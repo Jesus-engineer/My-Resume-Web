@@ -3369,19 +3369,18 @@ html.visor-abierto {
     font-size: var(--text-base);
   }
 
-  /* Carrusel táctil con una altura ajustada al proyecto visible. */
+  /* Las fichas comparten altura para mantener estable el resto de la página. */
   .seccion--proyectos > .proyectos__pista {
     --ancho-maximo-tarjeta: 22rem;
     --separacion-tarjetas: 0.75rem;
 
     width: auto;
     max-width: none;
-    height: var(--alto-pista-proyectos, auto);
     margin-inline: calc(var(--pad-inline) * -1);
     padding-inline: var(--pad-inline);
     padding-bottom: 0.25rem;
     display: flex;
-    align-items: flex-start;
+    align-items: stretch;
     gap: var(--separacion-tarjetas);
     overflow-x: auto;
     overflow-y: hidden;
@@ -3425,9 +3424,12 @@ html.visor-abierto {
   }
 
   .proyecto-destacado__texto,
-  .proyecto__cuerpo {
+  .proyecto__cuerpo,
+  .proyecto--con-imagen .proyecto__cuerpo {
     display: flex;
+    flex: 1 0 auto;
     flex-direction: column;
+    justify-content: space-between;
     gap: 0.45rem;
   }
 
@@ -3475,26 +3477,40 @@ html.visor-abierto {
     line-height: 1.44;
   }
 
-  /* Cabecera visual uniforme (~116 px) arriba en las 4 tarjetas */
+  /* Portadas arriba de las tarjetas en móvil. */
   .proyecto__visual--imagen {
     display: block;
+    position: relative;
     order: -1;
     align-self: stretch;
     margin: 0;
     padding: 0.25rem;
-    height: 7.25rem;
-    flex: none;
+    min-height: 7.25rem;
+    max-height: 13rem;
+    flex: 2 0 7.25rem;
   }
 
   .proyecto__visual--imagen img {
-    width: 100%;
-    height: 100%;
+    position: absolute;
+    inset: 0.25rem;
+    width: calc(100% - 0.5rem);
+    height: calc(100% - 0.5rem);
     object-fit: cover;
     border-radius: 8px;
   }
 
+  .proyecto__visual--completa {
+    aspect-ratio: 16 / 9;
+    max-height: min(13rem, calc((100vw - 4rem) * 0.5625 + 1.5rem));
+    flex-basis: auto;
+  }
+
+  .proyecto__visual--completa img {
+    object-fit: contain;
+  }
+
   .proyecto--con-imagen .proyecto__enlace--boton {
-    margin-top: auto;
+    margin-top: 0;
     min-height: 44px;
     padding: 0.5rem 0.9rem;
     width: 100%;
@@ -3504,9 +3520,12 @@ html.visor-abierto {
 
   .proyecto__nota {
     min-height: 0;
-    margin-top: auto;
     padding-top: 0.5rem;
     font-size: 0.78rem;
+  }
+
+  .proyecto__acciones {
+    margin-top: 0;
   }
 
   .proyectos__controles {

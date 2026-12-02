@@ -33,7 +33,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="alternate icon" href="assets/favicon.ico" type="image/x-icon">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=19f98fafd6">
+  <link rel="stylesheet" href="styles.css?v=cdbfd75614">
   <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script type="application/ld+json">
@@ -74,7 +74,7 @@
       document.documentElement.classList.add("js");
     })();
   </script>
-  <script src="app.js?v=478747d87c" defer></script>
+  <script src="app.js?v=f884fce199" defer></script>
 </head>
 
 <body>
@@ -636,9 +636,9 @@
         </button>
         <div class="proyectos__indicador" aria-hidden="true">
           <span class="proyectos__puntos">
-            <i class="activo"></i><i></i><i></i><i></i>
+            <i class="activo"></i><i></i><i></i><i></i><i></i>
           </span>
-          <span class="proyectos__conteo">1 / 4</span>
+          <span class="proyectos__conteo">1 / 5</span>
         </div>
         <button class="proyectos__nav-btn" type="button" data-proyectos-paso="1" aria-label="Proyecto siguiente"
           aria-controls="pista-proyectos" aria-disabled="false">
@@ -705,11 +705,15 @@
                 </svg>Terminado
               </span>
             </div>
-            <p class="proyecto__meta"><time datetime="2026-02">febrero de 2026</time> - <time datetime="2026-05">mayo de
-                2026</time> · Interfaz Flutter</p>
-            <p class="proyecto__descripcion">Diseñé y construí la interfaz Flutter de una plataforma ITSM de gestión y
-              priorización inteligente de incidentes IT con backend en Python: arquitectura modular, gestión de estado
-              con Riverpod, navegación por rol con go_router y flujo colaborativo en Git.</p>
+            <p class="proyecto__meta">Proyecto en equipo · <time datetime="2026-02">febrero de 2026</time> -
+              <time datetime="2026-05">mayo de 2026</time></p>
+            <p class="proyecto__descripcion">Desarrollamos una plataforma ITSM para gestionar y priorizar incidentes de TI,
+              con un backend en Python.</p>
+            <dl class="proyecto-ficha">
+              <dt>Mi aporte</dt>
+              <dd>Diseñé y construí las pantallas y componentes de la interfaz en Flutter con una arquitectura modular,
+                gestión de estado con Riverpod y navegación por rol con go_router.</dd>
+            </dl>
             <ul class="chips" aria-label="Tecnologías del proyecto">
               <li class="chip">Flutter</li>
               <li class="chip">Dart</li>
@@ -749,8 +753,8 @@
               </span>
             </div>
             <p class="proyecto__meta">Aplicación web · Reservas y servicios</p>
-            <p class="proyecto__descripcion">Plataforma full-stack de reservas, agenda y gestión de servicios. Construyo
-              la lógica backend en Python, el modelo relacional en PostgreSQL/Supabase y la interfaz web en React y
+            <p class="proyecto__descripcion">Plataforma full-stack de reservas, agenda y gestión de servicios.</p>
+            <p class="proyecto__descripcion">Construyo la lógica backend en Python, el modelo relacional en PostgreSQL/Supabase y la interfaz web en React y
               Tailwind CSS.</p>
             <ul class="chips" aria-label="Tecnologías del proyecto">
               <li class="chip">React</li>
@@ -760,7 +764,7 @@
               <li class="chip">Tailwind CSS</li>
             </ul>
           </div>
-          <div class="proyecto__visual proyecto__visual--imagen">
+          <div class="proyecto__visual proyecto__visual--imagen proyecto__visual--completa">
             <img src="assets/proyectos/gyr-barber-portada.webp" alt="Ilustración de una agenda de citas en un teléfono junto a unas tijeras y un peine de barbería"
               width="1120" height="630" loading="lazy" decoding="async">
           </div>
@@ -781,7 +785,9 @@
             <p class="proyecto__descripcion">Desarrollé un plugin que conecta un teléfono real al servidor de desarrollo
               mediante un QR de un solo uso. Permite revisar las acciones autorizadas y los errores de JavaScript antes de guardar
               <code>bug.md</code> y <code>bug.json</code> en el proyecto local.</p>
-            <p class="proyecto__meta">Probado con Chrome para Android y un PC con Windows 11. Solo se activa en desarrollo. Licencia MIT.</p>
+            <p class="proyecto__descripcion">Captura las acciones autorizadas, el navegador y el tamaño de pantalla. Excluye valores de
+              formularios y cookies.</p>
+            <p class="proyecto__meta">Probado con Chrome en Android y Windows 11. Solo para desarrollo. Licencia MIT.</p>
             <ul class="chips" aria-label="Tecnologías del proyecto">
               <li class="chip">TypeScript</li>
               <li class="chip">Vite 8</li>
@@ -807,6 +813,33 @@
             </a>
             <a class="proyecto__enlace" href="https://www.npmjs.com/package/vite-plugin-pocketrepro" target="_blank" rel="noopener noreferrer"
               aria-label="Paquete de PocketRepro en npm (abre en una pestaña nueva)">npm</a>
+          </div>
+        </article>
+
+        <article class="proyecto proyecto--con-imagen revelar" aria-labelledby="proyecto-recap-titulo">
+          <div class="proyecto__cuerpo">
+            <div class="proyecto__cabecera">
+              <h3 id="proyecto-recap-titulo">RECAP</h3>
+              <span class="badge badge--progreso">
+                <svg class="icono" aria-hidden="true">
+                  <use href="#icono-calendario" />
+                </svg>En planificación
+              </span>
+            </div>
+            <p class="proyecto__meta">Extensión de Chrome (Manifest V3) · Proyecto en equipo</p>
+            <p class="proyecto__descripcion">Diseñamos una extensión para las fichas de producto de Mercado Libre Colombia.
+              El alcance previsto incluye historial de precios en COP con filtros por periodo y valores mínimos y máximos,
+              alertas por precio objetivo y comparación por vendedor y variante.</p>
+            <dl class="proyecto-ficha">
+              <dt>Mi aporte</dt>
+              <dd>Documenté la hoja de ruta y el flujo de colaboración en GitHub, y preparé las plantillas
+                de issues y pull requests.</dd>
+            </dl>
+            <p class="proyecto__nota">Repositorio privado</p>
+          </div>
+          <div class="proyecto__visual proyecto__visual--imagen">
+            <img src="assets/proyectos/recap-portada.webp" alt="Ilustración de unos audífonos junto a un gráfico de historial de precios con una alerta"
+              width="1120" height="630" loading="lazy" decoding="async">
           </div>
         </article>
       </div>

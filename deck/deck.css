@@ -490,11 +490,9 @@ body {
   color: var(--plata);
 }
 
-.card__nota {
-  margin-top: auto;
-  font-family: var(--fuente-mono);
-  font-size: 13px;
-  color: var(--suave);
+.card__desc strong {
+  color: var(--texto);
+  font-weight: 700;
 }
 
 .card__foot {
@@ -532,14 +530,14 @@ body {
   color: #d9ba5a;
 }
 
-.sipiit-media {
+.card__media {
   border-radius: 10px;
   overflow: hidden;
   border: 1px solid var(--borde);
   background: #0a1020;
 }
 
-.sipiit-media img {
+.card__media img {
   width: 100%;
   height: 165px;
   object-fit: contain;
@@ -552,37 +550,6 @@ body {
   gap: 6px;
   font-family: var(--fuente-mono);
   font-size: 14px;
-}
-
-.mini-panel {
-  margin-top: auto;
-  padding: 14px 16px;
-  border-radius: 10px;
-  background: var(--superficie-2);
-  border: 1px solid var(--borde);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.mini-panel__title {
-  font-family: var(--fuente-mono);
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--azul-claro);
-}
-
-.mini-panel__row {
-  display: flex;
-  gap: 12px;
-  font-size: 14px;
-  color: var(--plata);
-}
-
-.mini-panel__row span {
-  font-family: var(--fuente-mono);
-  color: var(--suave);
 }
 
 /* ---------- Slide 6: Certificaciones ---------- */

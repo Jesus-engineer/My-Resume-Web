@@ -1390,27 +1390,20 @@ html.no-js .hero {
   max-width: 36rem;
   font-size: var(--text-lg);
   color: var(--color-plata);
-  margin-bottom: var(--space-4);
+  margin-top: var(--space-2);
 }
 
 .proyecto-ficha {
   display: grid;
-  gap: 0.5rem;
-  margin-top: var(--space-4);
+  gap: 0.35rem;
+  margin-block: var(--space-3);
   padding-top: var(--space-3);
   border-top: 1px solid var(--borde-luz);
-}
-
-.proyecto-ficha__item {
-  display: grid;
-  grid-template-columns: 5.5rem minmax(0, 1fr);
-  gap: var(--space-3);
-  align-items: baseline;
   font-size: var(--text-sm);
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
-.proyecto-ficha__item dt {
+.proyecto-ficha dt {
   font-family: var(--fuente-mono);
   font-size: var(--text-xs);
   font-weight: 600;
@@ -1419,7 +1412,7 @@ html.no-js .hero {
   color: var(--color-azul-claro);
 }
 
-.proyecto-ficha__item dd {
+.proyecto-ficha dd {
   margin: 0;
   color: var(--color-plata);
 }
@@ -1521,9 +1514,20 @@ html.no-js .hero {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1280 / 476;
   object-fit: contain;
   border-radius: 8px;
+}
+
+.proyecto__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-top: auto;
+}
+
+.proyecto__acciones .proyecto__enlace--boton {
+  margin-top: 0;
 }
 
 .proyecto__enlace {
@@ -1583,347 +1587,6 @@ html.no-js .hero {
   font-family: var(--fuente-mono);
   font-size: var(--text-xs);
   color: var(--color-suave);
-}
-
-.proyecto__mockup {
-  margin-top: auto;
-}
-
-/* ---------- Maquetas decorativas (Fluent Window Chrome) ---------- */
-
-.mockup {
-  border: 1px solid var(--borde-mica);
-  border-radius: var(--radius-md);
-  background: var(--superficie-mica-fuerte);
-  overflow: hidden;
-  box-shadow: var(--luz-especular-suave), var(--sombra-superficie);
-}
-
-.mockup__leyenda {
-  margin-top: var(--space-2);
-  font-family: var(--fuente-mono);
-  font-size: var(--text-xs);
-  color: var(--color-suave);
-}
-
-.mockup__barra {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-  padding: 0.55rem 0.85rem;
-  background: linear-gradient(90deg, rgb(22 34 58 / 92%), rgb(17 27 48 / 92%));
-  border-bottom: 1px solid var(--borde-luz);
-}
-
-.mockup__titulo-barra {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-family: var(--fuente-mono);
-  font-size: var(--text-xs);
-  font-weight: 500;
-  color: var(--color-plata);
-  min-width: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.mockup__titulo-barra .icono {
-  width: 0.9rem;
-  height: 0.9rem;
-  color: var(--color-azul-claro);
-}
-
-.mockup__controles {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  flex: none;
-  opacity: 0.55;
-}
-
-.mockup__ctrl {
-  position: relative;
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-}
-
-.mockup__ctrl--min::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: 1.25px;
-  background: #cbd5e1;
-}
-
-.mockup__ctrl--max {
-  border: 1.25px solid #cbd5e1;
-  border-radius: 1.5px;
-}
-
-.mockup__ctrl--close::before,
-.mockup__ctrl--close::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: 1.25px;
-  background: #cbd5e1;
-}
-
-.mockup__ctrl--close::before {
-  transform: rotate(45deg);
-}
-
-.mockup__ctrl--close::after {
-  transform: rotate(-45deg);
-}
-
-.mockup__cuerpo {
-  display: grid;
-  grid-template-columns: minmax(8.75rem, 10rem) minmax(0, 1fr);
-  min-height: 0;
-}
-
-.mockup__menu {
-  padding: var(--space-3) var(--space-2);
-  border-right: 1px solid var(--borde-luz);
-  background: rgb(9 15 29 / 45%);
-  font-size: var(--text-xs);
-  color: #9ba8c2;
-}
-
-.mockup__marca {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: var(--space-3);
-  color: #e2e8f0;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.mockup__marca .icono {
-  width: 0.95rem;
-  height: 0.95rem;
-  color: var(--color-azul-claro);
-}
-
-.mockup__item {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 8px;
-  border-radius: 6px;
-  margin-bottom: 3px;
-  white-space: nowrap;
-}
-
-.mockup__item .icono {
-  width: 0.85rem;
-  height: 0.85rem;
-}
-
-.mockup__item--activo {
-  background: rgb(37 99 235 / 85%);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 22%);
-  color: #ffffff;
-}
-
-.mockup__panel {
-  padding: var(--space-3);
-  min-width: 0;
-}
-
-.mockup__panel-titulo {
-  font-family: var(--fuente-display);
-  font-size: 0.9375rem;
-  font-weight: 700;
-  color: #f5f6f8;
-}
-
-.mockup__panel-sub {
-  font-size: var(--text-xs);
-  color: #9ba8c2;
-  margin-bottom: var(--space-2);
-}
-
-.mockup__grupo-titulo {
-  font-family: var(--fuente-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #9ba8c2;
-  margin-bottom: 6px;
-}
-
-.mockup__recursos {
-  display: grid;
-  gap: 6px;
-  list-style: none;
-}
-
-.mockup__recursos li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 10px;
-  border: 1px solid var(--borde-luz);
-  border-radius: 8px;
-  background: rgb(16 26 46 / 75%);
-  font-size: var(--text-xs);
-  color: #e2e8f0;
-}
-
-.mockup__recursos .icono {
-  width: 0.85rem;
-  height: 0.85rem;
-  color: #9ba8c2;
-}
-
-.mockup__chevron {
-  margin-left: auto;
-}
-
-.mockup--compacto .mockup__cuerpo {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.mockup--compacto .mockup__menu {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-  padding: 0.5rem 0.75rem;
-  border-right: 0;
-  border-bottom: 1px solid var(--borde-luz);
-  font-size: var(--text-xs);
-}
-
-.mockup--compacto .mockup__marca {
-  margin-bottom: 0;
-}
-
-.mockup--compacto .mockup__item {
-  display: none;
-  margin-bottom: 0;
-  padding: 3px 8px;
-}
-
-.mockup--compacto .mockup__item--activo {
-  display: inline-flex;
-}
-
-.mockup--compacto .mockup__panel {
-  padding: 0.85rem;
-}
-
-.mockup--compacto .mockup__panel-titulo {
-  font-size: 0.875rem;
-}
-
-.mockup__tareas {
-  display: grid;
-  gap: 6px;
-  list-style: none;
-  margin-top: 8px;
-}
-
-.mockup__tareas li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 9px;
-  border: 1px solid var(--borde-luz);
-  border-radius: 8px;
-  background: rgb(14 23 41 / 78%);
-  font-size: var(--text-xs);
-  color: #e2e8f0;
-}
-
-.mockup__hora {
-  padding: 2px 7px;
-  border-radius: 5px;
-  background: rgb(37 99 235 / 18%);
-  border: 1px solid rgb(96 165 250 / 28%);
-  font-family: var(--fuente-mono);
-  font-size: var(--text-xs);
-  font-weight: 700;
-  color: #93c5fd;
-  flex: none;
-}
-
-.mockup--blueprint .mockup__panel {
-  background-image:
-    linear-gradient(rgb(96 165 250 / 6%) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(96 165 250 / 6%) 1px, transparent 1px);
-  background-size: 20px 20px;
-}
-
-.mockup__etiqueta-capa {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 2.35rem;
-  padding: 2px 6px;
-  border-radius: 5px;
-  font-family: var(--fuente-mono);
-  font-size: var(--text-xs);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  flex: none;
-}
-
-.mockup__etiqueta-capa--datos {
-  background: rgb(16 185 129 / 16%);
-  border: 1px solid rgb(52 211 153 / 35%);
-  color: #6ee7b7;
-}
-
-.mockup__etiqueta-capa--api {
-  background: rgb(59 130 246 / 18%);
-  border: 1px solid rgb(96 165 250 / 38%);
-  color: #93c5fd;
-}
-
-.mockup__etiqueta-capa--ui {
-  background: rgb(139 92 246 / 18%);
-  border: 1px solid rgb(167 139 250 / 38%);
-  color: #c4b5fd;
-}
-
-.mockup__estado-capa {
-  margin-left: auto;
-  font-family: var(--fuente-mono);
-  font-size: var(--text-xs);
-  color: var(--color-suave);
-  flex: none;
-}
-
-.mockup__pildora {
-  margin-left: auto;
-  width: 24px;
-  height: 7px;
-  flex: none;
-  border-radius: 999px;
-}
-
-.mockup__pildora--morada {
-  background: #8b5cf6;
-}
-
-.mockup__pildora--azul {
-  background: #3b82f6;
-}
-
-.mockup__pildora--verde {
-  background: #10b981;
 }
 
 /* ---------- Sobre mi (Ubuntu / Yaru Dark refinado) ---------- */
@@ -3770,7 +3433,7 @@ html.visor-abierto {
   .proyecto__descripcion {
     font-size: 0.84rem;
     line-height: 1.44;
-    margin-bottom: 0;
+    margin-block: 0;
   }
 
   .seccion--proyectos .chips {
@@ -3785,91 +3448,24 @@ html.visor-abierto {
 
   .proyecto-ficha {
     gap: 0.22rem;
-    margin-top: auto;
+    margin-block: 0.15rem;
     padding-top: 0.55rem;
-  }
-
-  .proyecto-ficha__item {
-    grid-template-columns: 4.3rem minmax(0, 1fr);
-    gap: var(--space-2);
-    font-size: 0.78rem;
-    line-height: 1.3;
+    font-size: 0.84rem;
+    line-height: 1.44;
   }
 
   /* Cabecera visual uniforme (~116 px) arriba en las 4 tarjetas */
-  .proyecto-destacado__mockup,
-  .proyecto__mockup,
-  .proyecto--con-imagen .proyecto__visual--imagen {
+  .proyecto__visual--imagen {
     display: block;
     order: -1;
+    align-self: stretch;
     margin: 0;
+    padding: 0.25rem;
     height: 7.25rem;
     flex: none;
   }
 
-  .proyecto-destacado__mockup .mockup,
-  .proyecto__mockup .mockup {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-  }
-
-  .proyecto-destacado__mockup .mockup__leyenda {
-    display: none;
-  }
-
-  .proyecto-destacado__mockup .mockup__barra,
-  .proyecto__mockup .mockup__barra {
-    padding: 0.32rem 0.65rem;
-  }
-
-  .proyecto-destacado__mockup .mockup__cuerpo,
-  .proyecto__mockup .mockup__cuerpo {
-    display: block;
-    flex: 1 1 auto;
-    min-height: 0;
-    overflow: hidden;
-  }
-
-  .proyecto-destacado__mockup .mockup__menu,
-  .proyecto-destacado__mockup .mockup__panel-titulo,
-  .proyecto-destacado__mockup .mockup__panel-sub,
-  .proyecto-destacado__mockup .mockup__grupo-titulo,
-  .proyecto__mockup .mockup__menu,
-  .proyecto__mockup .mockup__panel-titulo {
-    display: none;
-  }
-
-  .proyecto-destacado__mockup .mockup__panel,
-  .proyecto__mockup .mockup__panel {
-    padding: 0.45rem 0.6rem;
-    height: 100%;
-  }
-
-  .proyecto-destacado__mockup .mockup__recursos,
-  .proyecto__mockup .mockup__tareas {
-    margin-top: 0;
-    gap: 4px;
-  }
-
-  .proyecto-destacado__mockup .mockup__recursos li,
-  .proyecto__mockup .mockup__tareas li {
-    padding: 4px 7px;
-    font-size: 0.75rem;
-    line-height: 1.25;
-  }
-
-  .proyecto-destacado__mockup .mockup__recursos li:nth-child(n + 3),
-  .proyecto__mockup .mockup__tareas li:nth-child(n + 3) {
-    display: none;
-  }
-
-  .proyecto--con-imagen .proyecto__visual--imagen {
-    padding: 0.25rem;
-  }
-
-  .proyecto--con-imagen .proyecto__visual--imagen img {
+  .proyecto__visual--imagen img {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -4262,8 +3858,6 @@ html.visor-abierto {
   .hero__social,
   .hero__continuar,
   .hero__perfil-datos,
-  .proyecto__mockup,
-  .proyecto-destacado__mockup,
   .proyecto__visual,
   .proyectos__controles,
   .sobre-mi__tabs,
@@ -4460,19 +4054,14 @@ html.visor-abierto {
 
   .proyecto-ficha {
     gap: 2pt;
-    margin-top: 4pt;
+    margin-block: 4pt;
     padding-top: 4pt;
     border-top: 1px solid #cccccc;
-  }
-
-  .proyecto-ficha__item {
-    grid-template-columns: 60pt minmax(0, 1fr);
-    gap: 6pt;
     font-size: 8.5pt;
   }
 
-  .proyecto-ficha__item dt,
-  .proyecto-ficha__item dd,
+  .proyecto-ficha dt,
+  .proyecto-ficha dd,
   .proyecto__nota {
     color: #000000;
   }

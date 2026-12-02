@@ -468,12 +468,16 @@ body {
 
 /* ---------- Slides 4 y 5: Proyectos ---------- */
 
-.proy-dos {
+.proyectos-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
   flex: 1;
   align-items: stretch;
+}
+
+.proyectos-grid--tres {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .card__top {

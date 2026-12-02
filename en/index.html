@@ -266,12 +266,6 @@
         <path d="M3 5h18M3 12h18M3 19h18M8 2v6m8 1v6M9 16v6" fill="none" stroke="currentColor" stroke-width="1.6"
           stroke-linecap="round" />
       </symbol>
-      <symbol id="icono-tijeras" viewBox="0 0 24 24">
-        <circle cx="6" cy="6" r="3" fill="none" stroke="currentColor" stroke-width="1.7" />
-        <circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.7" />
-        <path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12" fill="none" stroke="currentColor"
-          stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
-      </symbol>
       <symbol id="icono-codigo" viewBox="0 0 24 24">
         <path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-14-4 16" fill="none" stroke="currentColor" stroke-width="1.7"
           stroke-linecap="round" stroke-linejoin="round" />
@@ -667,89 +661,36 @@
               Applied research
             </span>
           </div>
-          <p class="proyecto-destacado__descripcion">I design an AI-powered recommendation engine for Savio (Moodle ·
-            UTB) that personalizes academic resources and study paths based on user profiles.</p>
-          <ul class="chips" aria-label="Project areas">
-            <li class="chip"><svg class="icono" aria-hidden="true">
-                <use href="#icono-estrella" />
-              </svg>AI</li>
-            <li class="chip"><svg class="icono" aria-hidden="true">
-                <use href="#icono-birrete" />
-              </svg>Moodle</li>
-            <li class="chip"><svg class="icono" aria-hidden="true">
-                <use href="#icono-matraz" />
-              </svg>Research</li>
-          </ul>
+          <p class="proyecto__meta">Academic team project at UTB</p>
+          <p class="proyecto-destacado__descripcion">Our team built a prototype for Savio (Moodle) that uses a small language model to interpret scores
+            from vocational, personality, and learning-style questionnaires.</p>
           <dl class="proyecto-ficha">
-            <div class="proyecto-ficha__item">
-              <dt>Platform</dt>
-              <dd>Savio (Moodle · UTB)</dd>
-            </div>
-            <div class="proyecto-ficha__item">
-              <dt>Focus</dt>
-              <dd>Academic resource recommendations</dd>
-            </div>
-            <div class="proyecto-ficha__item">
-              <dt>Access</dt>
-              <dd>Applied research · no public repository</dd>
-            </div>
+            <dt>My contribution</dt>
+            <dd>I built the local inference backend in Python with Ollama, evaluated the quantized model on CPU,
+              and integrated three questionnaire blocks into a Docker-based Moodle setup.</dd>
           </dl>
+          <ul class="chips" aria-label="Project technologies">
+            <li class="chip">Python</li>
+            <li class="chip">Ollama</li>
+            <li class="chip">Moodle</li>
+            <li class="chip">Docker</li>
+          </ul>
+          <a class="proyecto__enlace proyecto__enlace--boton"
+            href="https://github.com/ISCOUTB/savio-ai-recommender" target="_blank"
+            rel="noopener noreferrer">
+            <svg class="icono" aria-hidden="true">
+              <use href="#icono-github" />
+            </svg>
+            View repository
+            <svg class="icono proyecto__enlace-ext" aria-hidden="true">
+              <use href="#icono-externo" />
+            </svg>
+            <span class="sr-only"> on GitHub (opens in a new tab)</span>
+          </a>
         </div>
-        <div class="proyecto-destacado__mockup" aria-hidden="true">
-          <div class="mockup mockup--fluent">
-            <div class="mockup__barra">
-              <span class="mockup__titulo-barra"><svg class="icono" aria-hidden="true">
-                  <use href="#icono-birrete" />
-                </svg>Savio AI · LMS</span>
-              <span class="mockup__controles" aria-hidden="true">
-                <span class="mockup__ctrl mockup__ctrl--min"></span>
-                <span class="mockup__ctrl mockup__ctrl--max"></span>
-                <span class="mockup__ctrl mockup__ctrl--close"></span>
-              </span>
-            </div>
-            <div class="mockup__cuerpo">
-              <div class="mockup__menu">
-                <p class="mockup__marca"><svg class="icono" aria-hidden="true">
-                    <use href="#icono-birrete" />
-                  </svg>Savio AI</p>
-                <p class="mockup__item mockup__item--activo"><svg class="icono" aria-hidden="true">
-                    <use href="#icono-inicio" />
-                  </svg>Home</p>
-                <p class="mockup__item"><svg class="icono" aria-hidden="true">
-                    <use href="#icono-estrella" />
-                  </svg>Recommendations</p>
-                <p class="mockup__item"><svg class="icono" aria-hidden="true">
-                    <use href="#icono-capas" />
-                  </svg>Resources</p>
-                <p class="mockup__item"><svg class="icono" aria-hidden="true">
-                    <use href="#icono-libro" />
-                  </svg>My course</p>
-              </div>
-              <div class="mockup__panel">
-                <h4 class="mockup__panel-titulo">Hello, student</h4>
-                <p class="mockup__panel-sub">Suggested resources for your learning.</p>
-                <p class="mockup__grupo-titulo">Recommended resources</p>
-                <ul class="mockup__recursos">
-                  <li><svg class="icono" aria-hidden="true">
-                      <use href="#icono-documento" />
-                    </svg>Summary: Computer networks<svg class="icono mockup__chevron" aria-hidden="true">
-                      <use href="#icono-chevron" />
-                    </svg></li>
-                  <li><svg class="icono" aria-hidden="true">
-                      <use href="#icono-play" />
-                    </svg>Video: Introduction to AI<svg class="icono mockup__chevron" aria-hidden="true">
-                      <use href="#icono-chevron" />
-                    </svg></li>
-                  <li><svg class="icono" aria-hidden="true">
-                      <use href="#icono-capas" />
-                    </svg>Practice exercises<svg class="icono mockup__chevron" aria-hidden="true">
-                      <use href="#icono-chevron" />
-                    </svg></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-          <p class="mockup__leyenda">Conceptual preview</p>
+        <div class="proyecto__visual proyecto__visual--imagen">
+          <img src="../assets/proyectos/savio-ai-portada.webp" alt="Illustration of questionnaires flowing through an AI processor to produce a student guidance report"
+            width="1119" height="630" loading="lazy" decoding="async">
         </div>
       </article>
 
@@ -793,7 +734,7 @@
             <img src="../assets/proyectos/sipiit-portada.webp"
               srcset="../assets/proyectos/sipiit-portada-448.webp 448w, ../assets/proyectos/sipiit-portada-800.webp 800w, ../assets/proyectos/sipiit-portada.webp 1280w"
               sizes="(max-width: 899px) calc(100vw - clamp(2.5rem, 9vw, 9rem) - 2rem), 40rem"
-              alt="Promotional cover of the SIPIIT project" width="1280" height="476" loading="lazy" decoding="async">
+              alt="Illustration of a laptop showing an IT incident queue ordered by priority" width="1280" height="720" loading="lazy" decoding="async">
           </div>
         </article>
 
@@ -819,106 +760,54 @@
               <li class="chip">Tailwind CSS</li>
             </ul>
           </div>
-          <div class="proyecto__mockup" aria-hidden="true">
-            <div class="mockup mockup--fluent mockup--compacto">
-              <div class="mockup__barra">
-                <span class="mockup__titulo-barra"><svg class="icono" aria-hidden="true">
-                    <use href="#icono-tijeras" />
-                  </svg>GyR Barber · Schedule</span>
-                <span class="mockup__controles" aria-hidden="true">
-                  <span class="mockup__ctrl mockup__ctrl--min"></span>
-                  <span class="mockup__ctrl mockup__ctrl--max"></span>
-                  <span class="mockup__ctrl mockup__ctrl--close"></span>
-                </span>
-              </div>
-              <div class="mockup__cuerpo">
-                <div class="mockup__menu">
-                  <p class="mockup__marca"><svg class="icono" aria-hidden="true">
-                      <use href="#icono-tijeras" />
-                    </svg>GyR Barber</p>
-                  <p class="mockup__item mockup__item--activo"><svg class="icono" aria-hidden="true">
-                      <use href="#icono-calendario" />
-                    </svg>Schedule</p>
-                  <p class="mockup__item"><svg class="icono" aria-hidden="true">
-                      <use href="#icono-tijeras" />
-                    </svg>Services</p>
-                  <p class="mockup__item"><svg class="icono" aria-hidden="true">
-                      <use href="#icono-personas" />
-                    </svg>Barbers</p>
-                </div>
-                <div class="mockup__panel">
-                  <p class="mockup__panel-titulo">Today's appointments</p>
-                  <ul class="mockup__tareas">
-                    <li><span class="mockup__hora">10:00</span>Haircut and beard<span
-                        class="mockup__pildora mockup__pildora--verde"></span></li>
-                    <li><span class="mockup__hora">11:30</span>Classic haircut<span
-                        class="mockup__pildora mockup__pildora--azul"></span></li>
-                    <li><span class="mockup__hora">14:00</span>Beard trim<span
-                        class="mockup__pildora mockup__pildora--morada"></span></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
+          <div class="proyecto__visual proyecto__visual--imagen">
+            <img src="../assets/proyectos/gyr-barber-portada.webp" alt="Illustration of an appointment calendar on a phone beside barber scissors and a comb"
+              width="1120" height="630" loading="lazy" decoding="async">
           </div>
           <p class="proyecto__nota">No public repository</p>
         </article>
 
-        <article class="proyecto proyecto--blueprint revelar" aria-labelledby="proyecto-proximo-titulo">
+        <article class="proyecto revelar" aria-labelledby="proyecto-pocketrepro-titulo">
           <div class="proyecto__cuerpo">
             <div class="proyecto__cabecera">
-              <h3 id="proyecto-proximo-titulo">Next project</h3>
-              <span class="badge badge--progreso">
+              <h3 id="proyecto-pocketrepro-titulo">PocketRepro</h3>
+              <span class="badge badge--terminado">
                 <svg class="icono" aria-hidden="true">
-                  <use href="#icono-calendario" />
-                </svg>In progress
+                  <use href="#icono-check" />
+                </svg>v0.1.0
               </span>
             </div>
-            <p class="proyecto__meta">Backend architecture · APIs &amp; UI</p>
-            <p class="proyecto__descripcion">Full-stack architecture in development: I design the relational SQL
-              schema, the Python API and business logic layer, and modular React interface views with clean separation
-              of concerns.</p>
+            <p class="proyecto__meta">Vite plugin · Mobile web debugging</p>
+            <p class="proyecto__descripcion">I built a plugin that pairs a real phone with the development server
+              using a one-time QR code. It lets you review approved actions and JavaScript errors before saving
+              <code>bug.md</code> and <code>bug.json</code> to the local project.</p>
+            <p class="proyecto__meta">Tested with Chrome on Android and a Windows 11 PC. Runs only in development. MIT licensed.</p>
             <ul class="chips" aria-label="Project technologies">
-              <li class="chip">Python</li>
-              <li class="chip">SQL</li>
-              <li class="chip">React</li>
+              <li class="chip">TypeScript</li>
+              <li class="chip">Vite 8</li>
+              <li class="chip">Node.js</li>
+              <li class="chip">Playwright</li>
             </ul>
           </div>
-          <div class="proyecto__mockup" aria-hidden="true">
-            <div class="mockup mockup--fluent mockup--compacto mockup--blueprint">
-              <div class="mockup__barra">
-                <span class="mockup__titulo-barra"><svg class="icono" aria-hidden="true">
-                    <use href="#icono-codigo" />
-                  </svg>Architecture · Blueprint</span>
-                <span class="mockup__controles" aria-hidden="true">
-                  <span class="mockup__ctrl mockup__ctrl--min"></span>
-                  <span class="mockup__ctrl mockup__ctrl--max"></span>
-                  <span class="mockup__ctrl mockup__ctrl--close"></span>
-                </span>
-              </div>
-              <div class="mockup__cuerpo">
-                <div class="mockup__menu">
-                  <p class="mockup__marca"><svg class="icono" aria-hidden="true">
-                      <use href="#icono-capas" />
-                    </svg>System layers</p>
-                  <p class="mockup__item mockup__item--activo"><svg class="icono" aria-hidden="true">
-                      <use href="#icono-ajustes" />
-                    </svg>In design</p>
-                </div>
-                <div class="mockup__panel">
-                  <p class="mockup__panel-titulo">Modules in progress</p>
-                  <ul class="mockup__tareas mockup__capas">
-                    <li><span class="mockup__etiqueta-capa mockup__etiqueta-capa--datos">DB</span>Database design<span
-                        class="mockup__estado-capa">SQL</span></li>
-                    <li><span class="mockup__etiqueta-capa mockup__etiqueta-capa--api">API</span>API and Python
-                      logic<span class="mockup__estado-capa">Python</span></li>
-                    <li><span class="mockup__etiqueta-capa mockup__etiqueta-capa--ui">UI</span>Interface modules<span
-                        class="mockup__estado-capa">React</span></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
+          <div class="proyecto__visual proyecto__visual--imagen">
+            <img src="../assets/proyectos/pocketrepro-portada.webp" alt="A phone linked to a PC displaying bug.md and bug.json reports"
+              width="960" height="403" loading="lazy" decoding="async">
           </div>
-          <p class="proyecto__nota">No public repository</p>
+          <div class="proyecto__acciones">
+            <a class="proyecto__enlace proyecto__enlace--boton" href="https://github.com/Jesus-engineer/PocketRepro" target="_blank"
+              rel="noopener noreferrer">
+              <svg class="icono" aria-hidden="true">
+                <use href="#icono-github" />
+              </svg>
+              View repository
+              <svg class="icono proyecto__enlace-ext" aria-hidden="true">
+                <use href="#icono-externo" />
+              </svg>
+              <span class="sr-only"> on GitHub (opens in a new tab)</span>
+            </a>
+            <a class="proyecto__enlace" href="https://www.npmjs.com/package/vite-plugin-pocketrepro" target="_blank" rel="noopener noreferrer"
+              aria-label="PocketRepro package on npm (opens in a new tab)">npm</a>
+          </div>
         </article>
       </div>
       </div>
@@ -985,7 +874,7 @@
           <div class="sobre-mi__bio" id="panel-sobre-perfil">
             <p>I am a software developer focused on backend architecture with Python, SQL, and API design, complemented
               by interface development in React, JavaScript, and Flutter.</p>
-            <p>I design data-driven and AI systems —including the recommendation engine for Savio (UTB)— and support
+            <p>I contribute to the backend of Savio AI, an academic team project at UTB, and support
               technical onboarding and collaboration as a mentor in the TEPAYA program.</p>
           </div>
 
@@ -1007,8 +896,8 @@
                 </svg></span>
               <dt>Research</dt>
               <dd>
-                <span class="camino__titulo">AI-driven academic recommendation engine for Savio</span>
-                <span class="camino__meta">Moodle Integration · Universidad Tecnológica de Bolívar</span>
+                <span class="camino__titulo">Savio AI · Academic team project</span>
+                <span class="camino__meta">Local inference and CPU evaluation · Universidad Tecnológica de Bolívar</span>
               </dd>
             </div>
             <div class="camino__hito">

@@ -2990,6 +2990,10 @@ html.visor-abierto {
     --movil-radio: 16px;
   }
 
+  html {
+    scroll-padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
+  }
+
   .cabecera {
     min-height: var(--alto-cabecera);
   }
@@ -3350,28 +3354,46 @@ html.visor-abierto {
   }
 
   .seccion--proyectos {
-    padding-block: 2.5rem;
+    padding-block: 1.75rem 2.5rem;
   }
 
   .seccion--proyectos .seccion__cabecera {
     margin-bottom: 0.75rem;
   }
 
-  /* E9-03: Carrusel tactil deslizable (scroll-snap) con 4 tarjetas proporcionadas */
+  .seccion--proyectos .seccion__titulo {
+    font-size: clamp(1.625rem, 7vw, 2.25rem);
+  }
+
+  .seccion--proyectos .seccion__subtitulo {
+    font-size: var(--text-base);
+  }
+
+  /* Carrusel táctil con una altura ajustada al proyecto visible. */
   .seccion--proyectos > .proyectos__pista {
+    --ancho-maximo-tarjeta: 22rem;
+    --separacion-tarjetas: 0.75rem;
+
     width: auto;
     max-width: none;
+    height: var(--alto-pista-proyectos, auto);
     margin-inline: calc(var(--pad-inline) * -1);
     padding-inline: var(--pad-inline);
     padding-bottom: 0.25rem;
     display: flex;
-    align-items: stretch;
-    gap: 0.75rem;
+    align-items: flex-start;
+    gap: var(--separacion-tarjetas);
     overflow-x: auto;
+    overflow-y: hidden;
     scroll-snap-type: x mandatory;
     scroll-padding-inline: var(--pad-inline);
     overscroll-behavior-x: contain;
     scrollbar-width: none;
+  }
+
+  .proyectos__pista::after {
+    content: "";
+    flex: 0 0 max(0px, calc(100% - var(--ancho-maximo-tarjeta) - var(--separacion-tarjetas)));
   }
 
   .proyectos__pista::-webkit-scrollbar {
@@ -3390,8 +3412,8 @@ html.visor-abierto {
   .proyecto-destacado,
   .proyecto,
   .proyecto--con-imagen {
-    flex: 0 0 86%;
-    max-width: 22rem;
+    flex: 0 0 100%;
+    max-width: var(--ancho-maximo-tarjeta);
     scroll-snap-align: start;
     scroll-snap-stop: always;
     display: flex;
@@ -3406,7 +3428,6 @@ html.visor-abierto {
   .proyecto__cuerpo {
     display: flex;
     flex-direction: column;
-    flex: 1 1 auto;
     gap: 0.45rem;
   }
 

@@ -496,11 +496,21 @@ const conteoProyectos = document.querySelector('.proyectos__conteo');
 const estadoProyectos = document.querySelector('#proyectos-estado');
 
 if (pistaProyectos && tarjetasProyectos.length) {
+  const vistaProyectosMovil = window.matchMedia('(max-width: 767px)');
   let indiceProyecto = 0;
   let frameCarrusel = null;
 
+  function ajustarAlturaCarrusel() {
+    if (!vistaProyectosMovil.matches) return;
+    const altoTarjeta = tarjetasProyectos[indiceProyecto].getBoundingClientRect().height;
+    const espacioInferior = parseFloat(getComputedStyle(pistaProyectos).paddingBottom);
+    pistaProyectos.style.setProperty('--alto-pista-proyectos', `${Math.ceil(altoTarjeta + espacioInferior)}px`);
+  }
+
   function actualizarEstadoCarrusel(indice, anunciar = false) {
+    const anterior = indiceProyecto;
     indiceProyecto = Math.max(0, Math.min(tarjetasProyectos.length - 1, indice));
+    if (indiceProyecto !== anterior) ajustarAlturaCarrusel();
     if (conteoProyectos) {
       conteoProyectos.textContent = `${indiceProyecto + 1} / ${tarjetasProyectos.length}`;
     }
@@ -519,7 +529,7 @@ if (pistaProyectos && tarjetasProyectos.length) {
 
   function detectarTarjetaActiva() {
     frameCarrusel = null;
-    const inicioPista = pistaProyectos.getBoundingClientRect().left;
+    const inicioPista = pistaProyectos.getBoundingClientRect().left + parseFloat(getComputedStyle(pistaProyectos).paddingLeft);
     let mejorIndice = 0;
     let mejorDistancia = Infinity;
     tarjetasProyectos.forEach((tarjeta, i) => {
@@ -558,6 +568,13 @@ if (pistaProyectos && tarjetasProyectos.length) {
   }
 
   actualizarEstadoCarrusel(0, false);
+  ajustarAlturaCarrusel();
+  if ('ResizeObserver' in window) {
+    const observadorAlturaCarrusel = new ResizeObserver(ajustarAlturaCarrusel);
+    tarjetasProyectos.forEach(tarjeta => observadorAlturaCarrusel.observe(tarjeta));
+  } else {
+    window.addEventListener('resize', ajustarAlturaCarrusel);
+  }
 }
 
 /* ---------- Pestanas segmentadas en Sobre mi (solo movil <= 767 px) ---------- */

@@ -41,8 +41,8 @@ Luego visita `http://127.0.0.1:8765/`.
 
 ### Español e inglés
 
-El selector **ES / EN** está en la cabecera de escritorio y dentro del menú
-móvil. Cada idioma tiene su propio HTML: `index.html` y
+El selector **ES / EN** está siempre visible en la barra superior (escritorio y
+móvil). Cada idioma tiene su propio HTML: `index.html` y
 [`en/index.html`](en/index.html). También puedes abrir cualquiera directamente
 desde archivo. Ambas versiones comparten los fondos oscuros, los estilos y las
 interacciones; los enlaces de idioma conservan el ancla de la sección actual.
@@ -200,6 +200,17 @@ visuales ES/EN (`320–1920 px`, 0 errores de consola, 0 desbordes, contraste
 mínimo `>= 12.72:1` en `#contacto`), pruebas del botón **Copiar correo**,
 respaldo `html.no-js`, validación HTML sin errores e impresión A4 en 3 páginas
 con las 5 certificaciones visibles.
+
+### Auditoría móvil integral de E9 (Mobile-First)
+
+La [auditoría de E9-06 (#95)](docs/auditorias/e9/README.md) documenta el cierre
+del rediseño **Mobile-First** (`#90` a `#95`): barra superior minimalista con
+dock táctil inferior, Hero móvil compacto, carrusel horizontal con `scroll-snap`
+en `#proyectos`, pestañas segmentadas en `#sobre-mi`, Finder y `#contacto`
+unificado en móvil, reduciendo la altura móvil entre **-39.9 % y -43.1 %** en
+`320–430 px` (paridad de 120 IDs ES/EN, 16 corridas visuales con `0` errores de
+consola, `0` desbordes, `0` objetivos `< 44 px`, respaldo `html.no-js`,
+`prefers-reduced-motion`, impresión A4 y cero regresiones en escritorio).
 
 ## Contenido y privacidad
 

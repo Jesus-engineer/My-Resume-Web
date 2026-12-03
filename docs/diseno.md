@@ -9,6 +9,11 @@ Actualizado el 2026-11-28 (**Épica E8 — Elevación visual Tri-OS Pro**): se
 conserva la identidad oscura de alto contraste inspirada en los tres sistemas
 operativos (Windows, Ubuntu, macOS) elevando tipografía, materiales por sistema,
 transiciones entre secciones y disciplina de movimiento.
+Actualizado el 2026-12-03 (**Épica E9 — Rediseño Mobile-First y experiencia
+táctil nativa**): se optimiza exclusivamente la experiencia móvil (`<= 767 px`)
+con dock táctil inferior, Hero compacto, carrusel horizontal de proyectos,
+pestañas segmentadas en `#sobre-mi` y `#contacto` unificado, reduciendo la
+altura móvil en `~40–43 %` con cero regresiones en escritorio (`>= 1024 px`).
 
 Producto final: las **cinco imágenes de referencia del dueño**, guardadas en
 `docs/referencias/` como material local (ignoradas por Git, no se publican):
@@ -319,5 +324,12 @@ Aprobado por el dueño el 2026-11-28: se conserva la identidad oscura de alto co
 - E7-02: versión inglesa implementada en `en/index.html`, con selector ES/EN,
   metadatos propios y CV ATS en inglés. Verificación local en
   `docs/auditorias/e7-02/README.md`.
+- Épica E8 (`#77`–`#83`): elevación visual **Tri-OS Pro** completada y
+  auditada en `docs/auditorias/e8/README.md`.
+- Épica E9 (`#90`–`#95`): rediseño **Mobile-First** completado (`<= 767 px`,
+  dock inferior, Hero compacto, carrusel táctil en `#proyectos`, pestañas
+  Ubuntu en `#sobre-mi`, Finder y `#contacto` unificados, reducción de altura
+  móvil `-39.9 %` a `-43.1 %`, `0` errores y `0` objetivos `< 44 px`). Evidencia
+  completa en `docs/auditorias/e9/README.md`.
 - Las cinco imágenes de referencia viven en `docs/referencias/`, están ignoradas por Git y no se publican.
 - `docs/codigoshtml/` está ignorado por Git y no se publica.

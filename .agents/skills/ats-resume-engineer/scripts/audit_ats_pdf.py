@@ -68,15 +68,27 @@ def audit(pdf_path: Path, language: str = "es") -> int:
     if heading_positions != sorted(heading_positions):
         errors.append("Los encabezados no se extraen en orden de lectura.")
 
-    if language == "en":
-        if not str(reader.trailer['/Root'].get('/Lang', '')).startswith('en'):
-            errors.append("El idioma del PDF no esta declarado como ingles.")
-        links = {annotation.get_object().get('/A', {}).get('/URI')
-                 for page in reader.pages for annotation in page.get('/Annots', [])}
-        for expected in ['mailto:jvelasquez.dev@gmail.com', 'https://github.com/Jesus-engineer',
-                         'https://www.linkedin.com/in/jesus-david-velasquez-mercado-dev']:
-            if expected not in links:
-                errors.append(f"Falta enlace de contacto clicable: {expected}")
+    expected_lang = "en" if language == "en" else "es"
+    if not str(reader.trailer["/Root"].get("/Lang", "")).startswith(expected_lang):
+        errors.append(f"El idioma del PDF no esta declarado como {expected_lang}.")
+
+    links = {
+        annotation.get_object().get("/A", {}).get("/URI")
+        for page in reader.pages
+        for annotation in page.get("/Annots", [])
+    }
+    expected_links = [
+        "mailto:jvelasquez.dev@gmail.com",
+        "https://github.com/Jesus-engineer",
+        "https://www.linkedin.com/in/jesus-david-velasquez-mercado-dev",
+        "https://github.com/ISCOUTB/savio-ai-recommender",
+        "https://github.com/Jesus-engineer/PocketRepro",
+        "https://www.npmjs.com/package/vite-plugin-pocketrepro",
+        "https://github.com/Oyhs-co/Intelligent-IT-incident-prioritization-system",
+    ]
+    for expected in expected_links:
+        if expected not in links:
+            errors.append(f"Falta enlace clicable esperado: {expected}")
 
     for term in FORBIDDEN_TERMS:
         if term.lower() in text.lower():

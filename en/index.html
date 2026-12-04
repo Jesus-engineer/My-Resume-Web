@@ -34,6 +34,7 @@
   <link rel="alternate icon" href="../assets/favicon.ico" type="image/x-icon">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../styles.css?v=cdbfd75614">
+  <link rel="stylesheet" href="../inicio.css?v=15">
   <link rel="preload" href="../assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script type="application/ld+json">
@@ -75,6 +76,7 @@
     })();
   </script>
   <script src="../app.js?v=f884fce199" defer></script>
+  <script src="../inicio.js?v=10" defer></script>
 </head>
 
 <body>
@@ -299,163 +301,54 @@
   </header>
 
   <main id="contenido" tabindex="-1">
-    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
-      <div class="hero__fondo" aria-hidden="true">
-        <svg viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid slice" focusable="false"
-          xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="hero-noche" x2="1" y2="1">
-              <stop stop-color="#0b1421" />
-              <stop offset=".54" stop-color="#0a1526" />
-              <stop offset="1" stop-color="#24172c" />
-            </linearGradient>
-            <radialGradient id="hero-azul-neblina" cx="80%" cy="29%" r="69%">
-              <stop stop-color="#0a3673" stop-opacity=".75" />
-              <stop offset=".6" stop-color="#112446" stop-opacity=".15" />
-              <stop offset="1" stop-color="#0a1521" stop-opacity="0" />
-            </radialGradient>
-            <linearGradient id="hero-azul-exterior" x1=".1" y1="1" x2=".8" y2="0">
-              <stop stop-color="#081b40" />
-              <stop offset=".5" stop-color="#004bbb" />
-              <stop offset=".78" stop-color="#087cef" />
-              <stop offset="1" stop-color="#00255d" />
-            </linearGradient>
-            <linearGradient id="hero-pliegue-oscuro" x1=".2" y1=".5" x2=".9" y2=".3">
-              <stop stop-color="#0085f6" />
-              <stop offset=".14" stop-color="#004eaf" />
-              <stop offset=".65" stop-color="#001c64" />
-              <stop offset="1" stop-color="#001b4c" />
-            </linearGradient>
-            <linearGradient id="hero-pliegue-medio" x1=".16" y1=".1" x2=".6" y2=".85">
-              <stop stop-color="#168fff" />
-              <stop offset=".18" stop-color="#0065d8" />
-              <stop offset=".53" stop-color="#00318e" />
-              <stop offset=".8" stop-color="#001a67" />
-              <stop offset="1" stop-color="#0a4dbd" />
-            </linearGradient>
-            <linearGradient id="hero-pliegue-claro" x1=".25" y1=".2" x2=".8" y2=".8">
-              <stop stop-color="#65b5ff" />
-              <stop offset=".17" stop-color="#1479fb" />
-              <stop offset=".45" stop-color="#003dd3" />
-              <stop offset=".7" stop-color="#001b71" />
-              <stop offset=".86" stop-color="#004bd8" />
-              <stop offset="1" stop-color="#1488ff" />
-            </linearGradient>
-            <linearGradient id="hero-petalo" x1=".22" y1=".15" x2=".65" y2=".85">
-              <stop stop-color="#84bcff" />
-              <stop offset=".17" stop-color="#458fff" />
-              <stop offset=".35" stop-color="#0056f0" />
-              <stop offset=".75" stop-color="#002588" />
-              <stop offset="1" stop-color="#00134a" />
-            </linearGradient>
-            <linearGradient id="hero-purpura" x1="0" y1="1" x2="1" y2=".1">
-              <stop stop-color="#101c32" />
-              <stop offset=".35" stop-color="#271e3b" />
-              <stop offset=".7" stop-color="#4a2046" />
-              <stop offset="1" stop-color="#5a2038" />
-            </linearGradient>
-            <linearGradient id="hero-orbita" x1=".3" y1="1" x2=".8" y2="0">
-              <stop stop-color="#dc4525" stop-opacity="0" />
-              <stop offset=".55" stop-color="#f15f2b" stop-opacity=".8" />
-              <stop offset="1" stop-color="#f77b30" />
-            </linearGradient>
-            <linearGradient id="hero-coral" x1=".3" y1="1" x2=".7" y2="0">
-              <stop stop-color="#2a223b" />
-              <stop offset=".32" stop-color="#70415c" />
-              <stop offset=".65" stop-color="#e87979" />
-              <stop offset=".84" stop-color="#ff9d89" />
-              <stop offset="1" stop-color="#ed7c83" />
-            </linearGradient>
-            <linearGradient id="hero-montana" x1=".6" y1=".1" x2=".5" y2="1">
-              <stop stop-color="#81475b" />
-              <stop offset=".43" stop-color="#33304d" />
-              <stop offset=".8" stop-color="#19213b" />
-              <stop offset="1" stop-color="#32233c" />
-            </linearGradient>
-            <linearGradient id="hero-cercano" x1=".1" y1="0" x2=".7" y2="1">
-              <stop stop-color="#101b30" />
-              <stop offset=".5" stop-color="#25243c" />
-              <stop offset="1" stop-color="#592d40" />
-            </linearGradient>
-            <radialGradient id="hero-azul-inferior" cx="4%" cy="110%" r="37%">
-              <stop stop-color="#1353a5" stop-opacity=".8" />
-              <stop offset="1" stop-color="#124d9c" stop-opacity="0" />
-            </radialGradient>
-            <radialGradient id="hero-rosa-inferior" cx="83%" cy="119%" r="65%">
-              <stop stop-color="#df5e5d" stop-opacity=".8" />
-              <stop offset=".5" stop-color="#6d3447" stop-opacity=".4" />
-              <stop offset="1" stop-color="#702d43" stop-opacity="0" />
-            </radialGradient>
-            <linearGradient id="hero-sombra-izquierda">
-              <stop offset="0" stop-color="#0a131f" stop-opacity=".7" />
-              <stop offset=".45" stop-color="#0a131f" stop-opacity=".4" />
-              <stop offset=".68" stop-color="#0a131f" stop-opacity="0" />
-            </linearGradient>
-          </defs>
-          <rect width="1536" height="1024" fill="url(#hero-noche)" />
-          <rect width="1536" height="1024" fill="url(#hero-azul-neblina)" />
-          <g stroke-linejoin="round">
-            <path
-              d="M858 472C867 326 967 189 1115 151c98-25 191-17 251-67 42-35 97-58 170-60v290c-159 74-302 130-445 139Z"
-              fill="url(#hero-azul-exterior)" stroke="#1888e9" stroke-width="1" />
-            <path d="M905 443c17-97 64-145 136-164 86-23 163 1 229-31 101-49 146-147 266-177v292l-356 124Z"
-              fill="url(#hero-pliegue-oscuro)" stroke="#1266ce" stroke-width="1" />
-            <path
-              d="M1168 72c-48 55-38 110-3 162 27 42 75 86 151 104-39-70-47-139-14-200 36-67 102-80 150-82-91-43-202-43-284 16Z"
-              fill="url(#hero-pliegue-oscuro)" stroke="#168de8" stroke-width="1.2" />
-            <path
-              d="M1180 239c-2-79 45-145 109-174 70-34 119-31 164-11-66 10-84 46-102 102-18 54-3 133 2 182-91-7-153-35-173-99Z"
-              fill="url(#hero-pliegue-medio)" stroke="#198fe9" stroke-width="1.1" />
-            <path d="M1197 342c79-114 171-227 266-284 28-17 50-27 73-32v186c-46 52-114 99-181 126-64 26-111 29-158 4Z"
-              fill="url(#hero-pliegue-claro)" stroke="#67baff" stroke-width="1.1" />
-            <path d="M1208 342c67-94 141-177 202-212 31-18 65-18 79-1 42 52-40 145-120 188-66 36-116 40-161 25Z"
-              fill="#0474f7" />
-            <path
-              d="M1226 329c48-72 118-159 176-199 35-25 69-32 89-9 26 29 3 73-27 107-44 49-106 91-174 115-26 8-48 3-64-14Z"
-              fill="url(#hero-petalo)" stroke="#8bcaff" stroke-width="1.1" />
-            <path d="M1270 343c59-12 137-57 187-111 26-28 45-60 45-83-1 47-36 92-76 126-46 39-95 64-156 68Z"
-              fill="#1484ff" opacity=".7" />
-          </g>
-          <path
-            d="M725 710c67-180 172-289 329-328 128-32 256-23 372-80 43-21 79-48 110-77v799H0c300-74 625-139 725-314Z"
-            fill="url(#hero-purpura)" />
-          <path d="M725 710c67-180 172-289 329-328 128-32 256-23 372-80 43-21 79-48 110-77" fill="none" stroke="#b66cba"
-            stroke-width="1" opacity=".7" />
-          <g fill="none" stroke="url(#hero-orbita)" stroke-width="3">
-            <path
-              d="M842 696c48-122 97-159 153-181 39-55 85-67 132-62 96 10 167 106 139 166-40 83-186 59-229-7-26-39-38-72-28-91" />
-            <path
-              d="M1335 493c22-71 72-114 147-138 20 46 43 101 25 173m-79-228c25 18 38 34 47 47m33 8c10-1 18-1 28 1" />
-          </g>
-          <circle cx="997" cy="515" r="25" fill="#3d2140" stroke="#e9672c" stroke-width="3" />
-          <circle cx="1483" cy="354" r="25" fill="#52223e" stroke="#f36b2b" stroke-width="3" />
-          <path
-            d="M580 1024c42-69 108-133 160-174 102-91 210-144 311-160 100-15 157-7 236-51 88-49 151-103 249-116v501Z"
-            fill="url(#hero-coral)" />
-          <path d="M580 1024c42-69 108-133 160-174 102-91 210-144 311-160 100-15 157-7 236-51 88-49 151-103 249-116"
-            fill="none" stroke="#ffc1ae" stroke-width="1.2" opacity=".8" />
-          <path d="M617 1000c139-127 269-151 404-194 107-34 166-77 252-126 75-43 135-54 214-22l49 19v347H617Z"
-            fill="url(#hero-montana)" />
-          <path d="M617 1000c139-127 269-151 404-194 107-34 166-77 252-126 75-43 135-54 214-22l49 19" fill="none"
-            stroke="#e6a1ad" stroke-width=".7" opacity=".5" />
-          <path d="M752 1024c147-57 237-70 358-120 119-49 214-121 303-145 46-13 84-14 123-12v277Z"
-            fill="url(#hero-cercano)" />
-          <rect width="1536" height="1024" fill="url(#hero-sombra-izquierda)" />
-          <rect width="1536" height="1024" fill="url(#hero-azul-inferior)" />
-          <rect width="1536" height="1024" fill="url(#hero-rosa-inferior)" />
-        </svg>
+    <section class="tri" id="inicio" data-modo="mixto" aria-labelledby="hero-titulo">
+      <div class="tri__escenario" aria-hidden="true">
+        <div class="tri__escena tri__escena--mixto" data-escena="mixto" data-escena-visible>
+          <div class="tri__panorama">
+            <i class="tri__panorama-azul"></i>
+            <i class="tri__panorama-ciruela"></i>
+            <i class="tri__panorama-coral"></i>
+          </div>
+        </div>
+        <div class="tri__escena tri__escena--windows" data-escena="windows">
+          <div class="tri__vidrio"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="tri__escena tri__escena--linux" data-escena="linux">
+          <i class="tri__rejilla-linux"></i>
+          <i class="tri__placa-linux"></i>
+          <i class="tri__simbolo-linux"></i>
+          <i class="tri__trazo-linux"></i>
+        </div>
+        <div class="tri__escena tri__escena--mac" data-escena="mac">
+          <i class="tri__seda tri__seda--halo"></i>
+          <i class="tri__seda tri__seda--posterior"></i>
+          <i class="tri__seda"></i>
+        </div>
+        <div class="tri__onda"></div>
       </div>
-
-      <div class="hero__contenido">
-        <div class="hero__texto">
-          <p class="hero__kicker">Software Developer · Backend &amp; Full-Stack</p>
-          <h1 class="hero__titulo" id="hero-titulo">Jesús David <span>Velásquez Mercado</span></h1>
-          <p class="hero__subtitulo">I design and build backend systems with Python, SQL, and APIs, alongside modern
-            React interfaces engineered for performance and maintainability.</p>
-          <p class="hero__disponibilidad"><span class="hero__disponibilidad-punto" aria-hidden="true"></span>Available
-            for engineering teams</p>
-          <div class="hero__acciones">
-            <a class="boton boton--primario" href="#proyectos">View projects <span aria-hidden="true">↗</span></a>
+      <div class="tri__interior">
+        <div class="tri__contenido">
+          <div class="tri__perfil">
+            <img src="../assets/foto-224.webp?v=2" width="224" height="224"
+              fetchpriority="high" decoding="async" alt="">
+            <div>
+              <p class="tri__rol" data-tri-color="color">Backend developer</p>
+              <p class="tri__ubicacion">Medellín, Colombia</p>
+            </div>
+          </div>
+          <h1 class="tri__titulo" id="hero-titulo">
+            <span class="sr-only">Jesús David Velásquez Mercado</span>
+            <span class="tri__nombre" aria-hidden="true">Jesús David</span>
+            <span class="tri__apellido" aria-hidden="true">Velásquez Mercado</span>
+          </h1>
+          <p class="tri__descripcion">I design <strong>APIs</strong>, model <strong>databases</strong>, and integrate web services.</p>
+          <ul class="tri__tecnologias" aria-label="Technologies">
+            <li>Python</li>
+            <li>SQL</li>
+            <li>Docker</li>
+          </ul>
+          <div class="tri__acciones">
+            <a class="boton boton--primario" href="#proyectos" data-tri-color="backgroundColor">View projects</a>
             <a class="boton boton--secundario" href="../assets/cv-jesus-velasquez-en.pdf"
               download="CV-Jesus-David-Velasquez-Mercado-EN.pdf">
               <svg class="icono" aria-hidden="true" focusable="false">
@@ -466,70 +359,65 @@
           </div>
         </div>
 
-        <figure class="hero__perfil">
-          <div class="hero__perfil-tarjeta">
-            <div class="hero__foto-marco">
-              <img class="hero__foto" src="../assets/foto.webp"
-                srcset="../assets/foto-224.webp 224w, ../assets/foto-360.webp 360w, ../assets/foto.webp 480w"
-                sizes="(max-width: 1023px) clamp(5rem, 24vw, 7rem), 17rem" fetchpriority="high"
-                alt="Jesús David Velásquez Mercado" width="480" height="480" decoding="async">
-            </div>
-            <div class="hero__perfil-datos">
-              <strong>Backend · Python &amp; SQL</strong>
-              <span>Medellín, Colombia</span>
-            </div>
-          </div>
-        </figure>
-      </div>
+        <div class="tri__entornos" role="group" aria-label="Interactive environments">
+          <button class="tri__ventana tri__ventana--windows" type="button" data-entorno="windows" aria-pressed="false">
+            <span class="tri__cabecera">
+              <i class="tri__marca-windows" aria-hidden="true"></i>
+              <span>Windows</span>
+            </span>
+            <span class="tri__imagen tri__imagen--windows" aria-hidden="true">
+              <span class="tri__escritorio-win">
+                <i class="tri__panel-win tri__panel-win--secundario"></i>
+                <span class="tri__panel-win tri__panel-win--principal">
+                  <i class="tri__encabezado-win"></i>
+                  <i class="tri__lateral-win"></i>
+                  <span class="tri__lienzo-win"><i></i><i></i><i></i></span>
+                </span>
+              </span>
+              <span class="tri__barra-windows">
+                <i class="tri__inicio-windows"></i><i class="tri__busqueda-windows"></i><i class="tri__archivo-windows"></i>
+              </span>
+            </span>
+            <span class="tri__reflejo" aria-hidden="true"></span>
+            <span class="tri__leyenda">Blue glass desktop</span>
+          </button>
 
-      <div class="hero__herramientas">
-        <h2>Tools and environments</h2>
-        <div class="hero__herramientas-fila">
-          <ul class="hero__herramientas-grupo" aria-label="Technologies">
-            <li><svg class="icono" aria-hidden="true">
-                <use href="#icono-python" />
-              </svg>Python</li>
-            <li class="hero__punto" aria-hidden="true">·</li>
-            <li><svg class="icono" aria-hidden="true">
-                <use href="#icono-sql" />
-              </svg>SQL</li>
-            <li class="hero__punto" aria-hidden="true">·</li>
-            <li><svg class="icono" aria-hidden="true">
-                <use href="#icono-react" />
-              </svg>React</li>
-          </ul>
-          <span class="hero__separador" aria-hidden="true"></span>
-          <ul class="hero__herramientas-grupo" aria-label="Operating systems">
-            <li><svg class="icono" aria-hidden="true">
-                <use href="#icono-tux" />
-              </svg>Linux</li>
-            <li class="hero__punto" aria-hidden="true">·</li>
-            <li><svg class="icono" aria-hidden="true">
-                <use href="#icono-windows" />
-              </svg>Windows</li>
-            <li class="hero__punto" aria-hidden="true">·</li>
-            <li><svg class="icono" aria-hidden="true">
-                <use href="#icono-apple" />
-              </svg>macOS</li>
-          </ul>
+          <button class="tri__ventana tri__ventana--linux" type="button" data-entorno="linux" aria-pressed="false">
+            <span class="tri__cabecera">
+              <svg class="icono" aria-hidden="true" focusable="false"><use href="#icono-tux" /></svg>
+              <span>Linux</span>
+            </span>
+            <span class="tri__terminal" aria-hidden="true">
+              <span class="tri__terminal-linea"><b>~</b> <span data-comando>python -V</span><i></i></span>
+              <span class="tri__terminal-salida" data-salida>Python 3</span>
+            </span>
+            <span class="tri__reflejo" aria-hidden="true"></span>
+          </button>
+
+          <button class="tri__ventana tri__ventana--mac" type="button" data-entorno="mac" aria-pressed="false">
+            <span class="tri__cabecera">
+              <svg class="icono" aria-hidden="true" focusable="false"><use href="#icono-apple" /></svg>
+              <span>macOS</span>
+            </span>
+            <span class="tri__imagen tri__imagen--mac" aria-hidden="true">
+              <i class="tri__lamina tri__lamina--posterior"></i>
+              <i class="tri__lamina tri__lamina--frontal"></i>
+              <span class="tri__ventana-mac">
+                <i class="tri__controles-mac"></i>
+                <i class="tri__lienzo-mac"></i>
+              </span>
+              <span class="tri__dock-mac"><i></i><i></i><i></i><i></i></span>
+            </span>
+            <span class="tri__reflejo" aria-hidden="true"></span>
+            <span class="tri__leyenda">Silk and coral light</span>
+          </button>
+          <p class="tri__instruccion">Select a window. Click outside to reset.</p>
+          <p class="sr-only" role="status" data-tri-estado data-mixto="Mixed atmosphere." data-mensaje="Selected atmosphere"></p>
         </div>
-      </div>
 
-      <div class="hero__pie">
-        <ul class="hero__social">
-          <li><a href="https://github.com/Jesus-engineer" target="_blank" rel="noopener noreferrer"><svg class="icono"
-                aria-hidden="true">
-                <use href="#icono-github" />
-              </svg>GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
-          <li aria-hidden="true" class="hero__social-separador"></li>
-          <li><a href="https://www.linkedin.com/in/jesus-david-velasquez-mercado-dev" target="_blank"
-              rel="noopener noreferrer"><svg class="icono" aria-hidden="true">
-                <use href="#icono-linkedin" />
-              </svg>LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
-        </ul>
-        <a class="hero__continuar" href="#proyectos">Explore my projects <svg class="icono" aria-hidden="true">
-            <use href="#icono-flecha" />
-          </svg></a>
+        <div class="tri__pie">
+          <p class="tri__estado">Open to work</p>
+        </div>
       </div>
     </section>
 
@@ -1213,137 +1101,10 @@
     </section>
 
     <section class="seccion seccion--contacto" id="contacto" aria-labelledby="contacto-titulo">
-      <div class="seccion__fondo" aria-hidden="true">
-        <svg class="contacto__ondas" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMax slice" focusable="false"
-          xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="contacto-cielo" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#070b14" />
-              <stop offset=".58" stop-color="#081326" />
-              <stop offset="1" stop-color="#070d1a" />
-            </linearGradient>
-            <radialGradient id="contacto-brillo-azul" cx="14%" cy="84%" r="38%">
-              <stop stop-color="#0d5be0" stop-opacity=".42" />
-              <stop offset=".6" stop-color="#08285c" stop-opacity=".14" />
-              <stop offset="1" stop-color="#070b14" stop-opacity="0" />
-            </radialGradient>
-            <radialGradient id="contacto-brillo-coral" cx="92%" cy="72%" r="42%">
-              <stop stop-color="#e86f6d" stop-opacity=".3" />
-              <stop offset=".55" stop-color="#6b274b" stop-opacity=".12" />
-              <stop offset="1" stop-color="#070b14" stop-opacity="0" />
-            </radialGradient>
-            <linearGradient id="contacto-azul-1" x1=".15" y1="0" x2=".5" y2="1">
-              <stop offset="0" stop-color="#1982ff" />
-              <stop offset=".38" stop-color="#074bb8" />
-              <stop offset=".8" stop-color="#061f52" />
-              <stop offset="1" stop-color="#070d1a" />
-            </linearGradient>
-            <linearGradient id="contacto-azul-2" x1=".2" y1="0" x2=".55" y2="1">
-              <stop offset="0" stop-color="#3ca7ff" />
-              <stop offset=".28" stop-color="#0b67e8" />
-              <stop offset=".72" stop-color="#06296b" />
-              <stop offset="1" stop-color="#070d1a" />
-            </linearGradient>
-            <linearGradient id="contacto-azul-3" x1=".35" y1="0" x2=".5" y2="1">
-              <stop offset="0" stop-color="#2c92ff" />
-              <stop offset=".32" stop-color="#0750c7" />
-              <stop offset=".78" stop-color="#071d4a" />
-              <stop offset="1" stop-color="#070d1a" />
-            </linearGradient>
-            <linearGradient id="contacto-loma" x1=".05" y1=".9" x2=".95" y2=".1">
-              <stop offset="0" stop-color="#0f1b3f" />
-              <stop offset=".26" stop-color="#351657" />
-              <stop offset=".58" stop-color="#681a69" />
-              <stop offset=".85" stop-color="#8d2756" />
-              <stop offset="1" stop-color="#ad3b59" />
-            </linearGradient>
-            <linearGradient id="contacto-loma-profundo" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#070b14" stop-opacity="0" />
-              <stop offset=".7" stop-color="#070b14" stop-opacity=".44" />
-              <stop offset="1" stop-color="#070b14" stop-opacity=".95" />
-            </linearGradient>
-            <linearGradient id="contacto-orbita" x1="0" y1="1" x2="1" y2="0">
-              <stop offset="0" stop-color="#e34d20" stop-opacity=".35" />
-              <stop offset=".28" stop-color="#f5692a" stop-opacity=".95" />
-              <stop offset=".75" stop-color="#ff8338" />
-              <stop offset="1" stop-color="#ff9d4d" />
-            </linearGradient>
-            <linearGradient id="contacto-coral-fondo" x1=".2" y1=".9" x2=".95" y2=".05">
-              <stop offset="0" stop-color="#261834" />
-              <stop offset=".32" stop-color="#7c3650" />
-              <stop offset=".66" stop-color="#e87972" />
-              <stop offset=".88" stop-color="#ffab94" />
-              <stop offset="1" stop-color="#ffc8b0" />
-            </linearGradient>
-            <linearGradient id="contacto-coral-frente" x1=".15" y1=".95" x2=".88" y2=".08">
-              <stop offset="0" stop-color="#141328" />
-              <stop offset=".3" stop-color="#552a46" />
-              <stop offset=".62" stop-color="#c45c67" />
-              <stop offset=".84" stop-color="#f69483" />
-              <stop offset="1" stop-color="#ffc4ab" />
-            </linearGradient>
-            <linearGradient id="contacto-coral-sombra" x1=".2" y1="0" x2=".65" y2="1">
-              <stop offset="0" stop-color="#a24c5c" stop-opacity=".75" />
-              <stop offset=".45" stop-color="#2a1c38" stop-opacity=".92" />
-              <stop offset="1" stop-color="#070b14" />
-            </linearGradient>
-            <linearGradient id="contacto-base-fundido" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#070b14" stop-opacity="0" />
-              <stop offset=".55" stop-color="#070b14" stop-opacity=".4" />
-              <stop offset="1" stop-color="#070b14" stop-opacity=".98" />
-            </linearGradient>
-            <clipPath id="contacto-loma-clip">
-              <path d="M24 956C245 866 518 776 792 736c192-28 360-26 518-10 88 9 162 2 226-14v312H24Z" />
-            </clipPath>
-          </defs>
-          <rect width="1536" height="1024" fill="url(#contacto-cielo)" />
-          <rect width="1536" height="1024" fill="url(#contacto-brillo-azul)" />
-          <rect width="1536" height="1024" fill="url(#contacto-brillo-coral)" />
-
-          <!-- Blue waves (Windows) -->
-          <path d="M-20 732c112 2 214 48 332 118l48 174H-20Z" fill="url(#contacto-azul-1)" />
-          <path d="M-20 732c112 2 214 48 332 118" fill="none" stroke="#5cc0ff" stroke-width="1.4"
-            stroke-opacity=".78" />
-          <path d="M-20 848c94-52 178-76 266-54 62 15 112 45 162 84v146H-20Z" fill="url(#contacto-azul-2)" />
-          <path d="M-20 848c94-52 178-76 266-54 46 11 86 30 124 55" fill="none" stroke="#8ad4ff" stroke-width="1.35"
-            stroke-opacity=".82" />
-          <path d="M40 946c114-88 228-142 356-142 82 0 144 22 214 58v162H40Z" fill="url(#contacto-azul-3)" />
-          <path d="M40 946c114-88 228-142 356-142 62 0 112 13 164 34" fill="none" stroke="#62c4ff" stroke-width="1.3"
-            stroke-opacity=".72" />
-
-          <!-- Violet ridge and orange orbits (Ubuntu) -->
-          <path d="M24 956C245 866 518 776 792 736c192-28 360-26 518-10 88 9 162 2 226-14v312H24Z"
-            fill="url(#contacto-loma)" />
-          <path d="M24 956C245 866 518 776 792 736c192-28 360-26 518-10 88 9 162 2 226-14" fill="none" stroke="#b35ea8"
-            stroke-width="1.2" stroke-opacity=".65" />
-
-          <g clip-path="url(#contacto-loma-clip)">
-            <rect width="1536" height="1024" fill="url(#contacto-loma-profundo)" />
-            <g fill="none" stroke="url(#contacto-orbita)" stroke-width="2.6" stroke-linecap="round">
-              <path d="M448 936c76-78 164-116 250-114" />
-              <path d="M744 828c46 14 88 42 126 88" />
-              <path d="M736 930c62-104 166-172 303-158" />
-              <path d="M1078 751c16-20 32-38 48-50" />
-              <path d="M1052 797c-22 36-38 74-46 112" />
-              <path d="M1089 780c44 10 86 28 124 58" />
-            </g>
-            <circle cx="721" cy="822" r="22" fill="#41174d" stroke="#ff7a33" stroke-width="2.8" />
-            <circle cx="1064" cy="774" r="25" fill="#561a4e" stroke="#ff893d" stroke-width="2.8" />
-          </g>
-
-          <!-- Coral waves (macOS) -->
-          <path d="M360 1024c215-42 542-92 769-196 154-68 290-166 407-284v480H360Z" fill="url(#contacto-coral-fondo)" />
-          <path d="M420 1006c218-38 504-86 709-178 154-68 290-166 407-284" fill="none" stroke="#ffd4bf"
-            stroke-width="1.35" stroke-opacity=".82" />
-          <path d="M840 1024c162-120 302-234 474-308 84-36 154-46 222-36v344H840Z" fill="url(#contacto-coral-frente)" />
-          <path d="M880 1004c148-112 276-214 434-288 84-36 154-46 222-36" fill="none" stroke="#ffe0cf"
-            stroke-width="1.25" stroke-opacity=".78" />
-          <path d="M1020 1024c134-106 244-194 382-230 48-12 92-4 134 10v220h-516Z" fill="url(#contacto-coral-sombra)" />
-          <path d="M1050 1006c122-96 226-176 352-212 48-12 92-4 134 10" fill="none" stroke="#f2a29d" stroke-width=".9"
-            stroke-opacity=".48" />
-
-          <rect y="780" width="1536" height="244" fill="url(#contacto-base-fundido)" />
-        </svg>
+      <div class="seccion__fondo contacto__panorama" aria-hidden="true">
+        <i class="contacto__capa contacto__capa--azul"></i>
+        <i class="contacto__capa contacto__capa--ciruela"></i>
+        <i class="contacto__capa contacto__capa--coral"></i>
       </div>
 
       <div class="contacto__grid">
@@ -1358,14 +1119,15 @@
           <p class="contacto__intro">Available to join engineering teams, build backend and full-stack systems, and
             tackle real technical challenges.</p>
           <div class="contacto__acciones">
-            <p class="contacto__disponibilidad"><span class="hero__disponibilidad-punto"
-                aria-hidden="true"></span>Available for engineering teams</p>
-            <a class="contacto__cv" href="../assets/cv-jesus-velasquez-en.pdf" download>
+            <a class="contacto__cv" href="../assets/cv-jesus-velasquez-en.pdf"
+              download="CV-Jesus-David-Velasquez-Mercado-EN.pdf">
               <svg class="icono" aria-hidden="true">
                 <use href="#icono-descarga" />
               </svg>
               Download resume (PDF)
             </a>
+            <p class="contacto__disponibilidad"><span class="contacto__disponibilidad-punto"
+                aria-hidden="true"></span>Available for engineering teams</p>
           </div>
           <p class="contacto__gracias">Let's talk about your next project or team.</p>
         </div>
@@ -1373,9 +1135,11 @@
         <nav class="contacto__canales revelar" aria-label="Contact channels">
           <div class="contacto__fila contacto__fila--correo">
             <a class="contacto__item contacto__item--correo" href="mailto:jvelasquez.dev@gmail.com">
-              <svg class="contacto__icono" aria-hidden="true">
-                <use href="#icono-mail" />
-              </svg>
+              <span class="contacto__icono-marco" aria-hidden="true">
+                <svg class="contacto__icono">
+                  <use href="#icono-mail" />
+                </svg>
+              </span>
               <span class="contacto__etiqueta">
                 <strong>Email</strong>
                 <span class="contacto__direccion">jvelasquez.dev@gmail.com</span>
@@ -1392,21 +1156,27 @@
               <span class="contacto__copiar-texto">Copy</span>
             </button>
           </div>
-          <a class="contacto__item" href="https://www.linkedin.com/in/jesus-david-velasquez-mercado-dev" target="_blank"
+          <a class="contacto__item contacto__item--linkedin"
+            href="https://www.linkedin.com/in/jesus-david-velasquez-mercado-dev" target="_blank"
             rel="noopener noreferrer">
-            <svg class="contacto__icono" aria-hidden="true">
-              <use href="#icono-linkedin-trazo" />
-            </svg>
+            <span class="contacto__icono-marco" aria-hidden="true">
+              <svg class="contacto__icono">
+                <use href="#icono-linkedin-trazo" />
+              </svg>
+            </span>
             <span class="contacto__etiqueta"><strong>LinkedIn</strong><span>View my professional profile</span></span>
             <svg class="contacto__flecha" aria-hidden="true">
               <use href="#icono-externo" />
             </svg>
             <span class="sr-only"> (opens in a new tab)</span>
           </a>
-          <a class="contacto__item" href="https://github.com/Jesus-engineer" target="_blank" rel="noopener noreferrer">
-            <svg class="contacto__icono" aria-hidden="true">
-              <use href="#icono-github" />
-            </svg>
+          <a class="contacto__item contacto__item--github" href="https://github.com/Jesus-engineer" target="_blank"
+            rel="noopener noreferrer">
+            <span class="contacto__icono-marco" aria-hidden="true">
+              <svg class="contacto__icono">
+                <use href="#icono-github" />
+              </svg>
+            </span>
             <span class="contacto__etiqueta"><strong>GitHub</strong><span>Explore my repositories</span></span>
             <svg class="contacto__flecha" aria-hidden="true">
               <use href="#icono-externo" />

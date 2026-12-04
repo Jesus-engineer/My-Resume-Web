@@ -3193,12 +3193,109 @@ html.visor-abierto {
     padding: 4px;
     border: 1px solid rgb(219 228 242 / 18%);
     border-radius: 18px;
-    background: linear-gradient(155deg, rgb(11 19 36 / 90%), rgb(8 13 26 / 94%));
+    background: linear-gradient(155deg, rgb(11 19 36 / 94%), rgb(8 13 26 / 96%));
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 12%),
-      0 18px 40px -16px rgb(2 6 14 / 96%);
-    backdrop-filter: blur(18px) saturate(145%);
-    -webkit-backdrop-filter: blur(18px) saturate(145%);
+      0 14px 30px -16px rgb(2 6 14 / 94%);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  /* Rendimiento movil: evita saturacion GPU por blurs apilados, filtros SVG y derivas continuas */
+  .cabecera {
+    background: rgb(11 14 22 / 90%);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .selector-idioma,
+  .filtro,
+  .proyecto-destacado,
+  .proyecto,
+  .sobre-mi__tab,
+  .camino__hito,
+  .habilidades,
+  .finder,
+  .contacto__disponibilidad,
+  .contacto__fila--correo,
+  .contacto__item--linkedin,
+  .contacto__item--github {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .proyecto-destacado,
+  .proyecto {
+    background: linear-gradient(155deg, rgb(14 22 40 / 92%), rgb(10 16 30 / 95%));
+  }
+
+  .camino__hito,
+  .habilidades {
+    background: linear-gradient(155deg, rgb(38 19 37 / 92%), rgb(24 12 27 / 95%));
+  }
+
+  .finder {
+    background: linear-gradient(160deg, rgb(22 18 32 / 92%), rgb(16 14 25 / 95%));
+  }
+
+  .contacto__disponibilidad {
+    background: rgb(11 17 31 / 86%);
+  }
+
+  .contacto__fila--correo,
+  .contacto__item--linkedin,
+  .contacto__item--github {
+    background: linear-gradient(150deg, rgb(16 24 44 / 90%), rgb(10 15 30 / 95%));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 11%),
+      0 12px 24px -18px rgb(2 6 14 / 90%);
+  }
+
+  .contacto__fila--correo::after,
+  .contacto__item--linkedin::after,
+  .contacto__item--github::after {
+    opacity: 0.06;
+  }
+
+  .contacto__fila--correo:hover,
+  .contacto__item--linkedin:hover,
+  .contacto__item--github:hover {
+    transform: none;
+  }
+
+  .contacto__fila--correo[data-toque]::after,
+  .contacto__item--linkedin[data-toque]::after,
+  .contacto__item--github[data-toque]::after {
+    opacity: 0.2;
+  }
+
+  .sobre-mi__arte::before {
+    filter: none;
+    opacity: 0.55;
+  }
+
+  .penguino {
+    filter: none;
+  }
+
+  .hero__fondo svg,
+  .seccion--proyectos .seccion__fondo svg,
+  .seccion--sobre-mi .seccion__fondo svg,
+  .seccion--contacto .seccion__fondo svg,
+  .bahia-ola--1,
+  .bahia-ola--2,
+  .bahia-ola--3,
+  .certificaciones__curva {
+    animation: none !important;
+  }
+
+  .certificaciones__puente--agua {
+    filter: sepia(0.06) hue-rotate(-10deg) saturate(1.04) !important;
+  }
+
+  .contacto__capa,
+  .certificaciones__curva {
+    will-change: auto;
   }
 
   .dock-movil__lista {
@@ -3850,10 +3947,8 @@ html.visor-abierto {
     margin-bottom: 1rem;
     border: 1px solid rgb(242 201 76 / 20%);
     border-radius: var(--radius-pill);
-    background: rgb(26 13 28 / 78%);
+    background: rgb(26 13 28 / 92%);
     box-shadow: inset 0 1px 0 rgb(255 224 180 / 8%);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
   }
 
   .sobre-mi__tab {
@@ -3901,10 +3996,8 @@ html.visor-abierto {
     padding: 1.15rem 1.2rem;
     border: 1px solid rgb(242 201 76 / 18%);
     border-radius: var(--radius-lg);
-    background: linear-gradient(150deg, rgb(39 19 37 / 82%), rgb(25 13 27 / 88%));
+    background: linear-gradient(150deg, rgb(39 19 37 / 92%), rgb(25 13 27 / 95%));
     box-shadow: inset 0 1px 0 rgb(255 224 180 / 10%);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
   }
 
   .sobre-mi__bio>p {

@@ -36,6 +36,7 @@
   let letra = terminal[0][0].length;
   let espera = 40;
   const tactil = window.matchMedia('(pointer: coarse)');
+  const movilLigero = () => tactil.matches || window.innerWidth <= 767;
   const puntero = { x: 0, y: 0, tx: 0, ty: 0, raf: 0 };
 
   function aplicarPuntero() {
@@ -138,7 +139,7 @@
     portada.toggleAttribute('data-en-pantalla', animar);
     if (animar) portada.setAttribute('data-animado', '');
 
-    if (animar && !ciclo) ciclo = window.setInterval(actualizarTerminal, 62);
+    if (animar && !ciclo) ciclo = window.setInterval(actualizarTerminal, movilLigero() ? 95 : 62);
     if (!animar && ciclo) {
       window.clearInterval(ciclo);
       ciclo = 0;
@@ -300,6 +301,18 @@
       return;
     }
 
+    /* En movil: fundido GPU limpio sin clip-path circular, sin anillo gigante ni 30 letras animadas */
+    if (movilLigero()) {
+      siguiente.setAttribute('data-escena-entrante', '');
+      const revelado = siguiente.animate(
+        [{ opacity: 0 }, { opacity: 1 }],
+        { duration: 320, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'both' }
+      );
+      transicion = { revelado, efectos: [] };
+      revelado.onfinish = () => fijarAmbiente();
+      return;
+    }
+
     const radio = Math.hypot(Math.max(x, rect.width - x), Math.max(y, rect.height - y)) + 36;
     const dimension = `${radio * 2}px`;
     Object.assign(onda.style, { left: `${x}px`, top: `${y}px`, width: dimension, height: dimension });
@@ -334,7 +347,7 @@
       ventana.style.setProperty('--brillo-y', `${100 * (evento.clientY - marco.top) / marco.height}%`);
       ventana.setAttribute('data-toque', '');
       window.clearTimeout(temporizadorToque);
-      temporizadorToque = window.setTimeout(() => ventana.removeAttribute('data-toque'), 420);
+      temporizadorToque = window.setTimeout(() => ventana.removeAttribute('data-toque'), 260);
     }, { passive: true });
 
     ventana.addEventListener('click', evento => {
@@ -346,14 +359,7 @@
       const destino = ambiente === eleccion ? 'mixto' : eleccion;
       const nombre = ventana.querySelector('.tri__cabecera span').textContent;
       if (tactil.matches && activo && !reduce.matches) {
-        try { navigator.vibrate?.(10); } catch {}
-        const marco = portada.getBoundingClientRect();
-        if (marco.width && marco.height) {
-          puntero.tx = Math.max(-1, Math.min(1, ((punto.x - marco.left) / marco.width) * 2 - 1)) * .65;
-          puntero.ty = Math.max(-1, Math.min(1, ((punto.y - marco.top) / marco.height) * 2 - 1)) * .5;
-          programarPuntero();
-          window.setTimeout(() => reiniciarPuntero(false), 650);
-        }
+        try { navigator.vibrate?.(8); } catch {}
       }
       cambiarAmbiente(destino, punto, nombre);
     });
@@ -370,17 +376,8 @@
     });
   }
 
-  window.addEventListener('scroll', () => {
-    if (!tactil.matches || !activo || !visible || reduce.matches) return;
-    const alto = portada.offsetHeight || window.innerHeight || 1;
-    const avance = Math.max(0, Math.min(1, window.scrollY / alto));
-    puntero.ty = avance * .85;
-    puntero.tx = avance * .28;
-    programarPuntero();
-  }, { passive: true });
-
   portada.addEventListener('pointermove', evento => {
-    if (!activo || !visible || reduce.matches || evento.pointerType === 'touch') return;
+    if (!activo || !visible || reduce.matches || evento.pointerType === 'touch' || movilLigero()) return;
     const marco = portada.getBoundingClientRect();
     if (!marco.width || !marco.height) return;
     const rx = Math.max(0, Math.min(1, (evento.clientX - marco.left) / marco.width));
@@ -489,7 +486,7 @@
         tarjeta.style.setProperty('--brillo-y', `${100 * (evento.clientY - marco.top) / marco.height}%`);
         tarjeta.setAttribute('data-toque', '');
         window.clearTimeout(timer);
-        timer = window.setTimeout(() => tarjeta.removeAttribute('data-toque'), 420);
+        timer = window.setTimeout(() => tarjeta.removeAttribute('data-toque'), 260);
       }, { passive: true });
       tarjeta.addEventListener('pointerleave', () => {
         tarjeta.style.removeProperty('--brillo-x');

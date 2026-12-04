@@ -362,12 +362,10 @@
     padding: .26rem .72rem;
     border: 1px solid color-mix(in srgb, var(--tri-accent), transparent 68%);
     border-radius: 999px;
-    background: rgb(14 21 38 / 58%);
+    background: rgb(14 21 38 / 82%);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 10%);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
     color: #e4ecfb;
-    transition: border-color .3s ease;
+    transition: border-color .24s ease;
   }
   .tri__tecnologias li + li::before { display: none; }
   .tri__acciones {
@@ -395,11 +393,11 @@
       0 12px 28px -14px color-mix(in srgb, var(--tri-accent), transparent 15%);
   }
   .tri__acciones .boton--secundario {
-    background: rgb(14 21 38 / 74%);
+    background: rgb(14 21 38 / 88%);
     border-color: rgb(219 228 242 / 24%);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 12%);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
   .tri__acciones .boton:active { transform: scale(.975); }
 
@@ -413,13 +411,19 @@
   }
   .tri__ventana {
     border-radius: 1rem;
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 16%), 0 16px 32px -18px rgb(2 5 14 / 92%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 16%), 0 12px 24px -16px rgb(2 5 14 / 88%);
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
   }
-  .tri__ventana:active { transform: scale(.975); }
+  .tri__ventana::after { opacity: .07; }
+  .tri__ventana:hover { translate: none; }
+  .tri__ventana:hover::after { opacity: .07; }
+  .tri__ventana[data-toque]::after,
+  .tri__ventana[aria-pressed="true"]::after { opacity: .24; }
+  .tri__ventana:active { transform: scale(.98); }
   .tri__ventana[aria-pressed="true"] {
-    translate: 0 -2px;
+    translate: 0 -1px;
+    box-shadow: inset 0 0 0 1px var(--ventana-acento), 0 8px 20px -12px color-mix(in srgb, var(--ventana-acento), #03050c 55%);
   }
   .tri__ventana--windows { grid-area: 1 / 1; }
   .tri__ventana--mac { grid-area: 1 / 2; }
@@ -477,16 +481,16 @@
   }
   .tri__estado {
     padding: .36rem .88rem;
-    border: 1px solid rgb(204 218 247 / 15%);
+    border: 1px solid rgb(204 218 247 / 16%);
     border-radius: 999px;
-    background: rgb(11 17 31 / 62%);
+    background: rgb(11 17 31 / 84%);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 10%);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
     color: #dce4f4;
   }
-  .tri[data-animado] .tri__estado::before {
-    animation: tri-pulso-estado 2.4s ease-out infinite;
+  .tri[data-intro] .tri__letra { animation: none; }
+  .tri[data-intro] .tri__titulo { animation: tri-entrar .42s var(--curva-estandar) backwards; }
+  .tri[data-animado] :is(.tri__escritorio-win, .tri__lamina, .tri__estado::before) {
+    animation: none;
   }
   html.no-js .tri__interior { padding-bottom: 1rem; }
 }
@@ -848,11 +852,12 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
+  display: none;
   visibility: hidden;
 }
 
-.tri__escena[data-escena-visible] { z-index: 1; visibility: visible; }
-.tri__escena[data-escena-entrante] { z-index: 2; visibility: visible; }
+.tri__escena[data-escena-visible] { display: block; z-index: 1; visibility: visible; }
+.tri__escena[data-escena-entrante] { display: block; z-index: 2; visibility: visible; }
 
 .tri__escena:not(.tri__escena--mixto)::after {
   content: "";
@@ -1112,6 +1117,24 @@
 .tri__acciones .boton--primario { transition-property: transform, box-shadow; }
 
 @media (max-width: 767px) {
+  .tri__escenario { opacity: .88; }
+  .tri__marca-windows,
+  .tri__simbolo-linux { filter: none; }
+  .tri__panorama > i,
+  .tri__vidrio,
+  .tri__rejilla-linux,
+  .tri__placa-linux,
+  .tri__simbolo-linux,
+  .tri__trazo-linux,
+  .tri__seda,
+  .tri__seda--posterior,
+  .tri__seda--halo,
+  .tri__escritorio-win,
+  .tri__lamina,
+  .tri__estado::before {
+    will-change: auto;
+    animation: none !important;
+  }
   .tri__vidrio { inset: -29% -61% 25% 1%; }
   .tri__rejilla-linux { inset: 34% -52% -22% -41%; }
   .tri__placa-linux { inset: -18% -47% 13% 9%; }

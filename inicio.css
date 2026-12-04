@@ -1,0 +1,1197 @@
+.tri {
+  --tri-accent: #cee2ff;
+  --tri-mx: 0;
+  --tri-my: 0;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  color: #f7f7fd;
+  background:
+    linear-gradient(0deg, var(--color-lienzo) 0%, transparent 22%),
+    radial-gradient(ellipse at 18% 10%, #151d38, transparent 55%),
+    linear-gradient(124deg, #080b14 14%, #171127 72%, #271b29);
+}
+
+.tri[data-modo="windows"] { --tri-accent: #c2e4ff; }
+.tri[data-modo="linux"] { --tri-accent: #ffd8ac; }
+.tri[data-modo="mac"] { --tri-accent: #ffd5e1; }
+
+.tri__interior {
+  width: min(calc(100% - 2 * var(--pad-inline)), var(--ancho-contenido));
+  min-height: 100vh;
+  min-height: 100svh;
+  margin-inline: auto;
+  padding: calc(var(--alto-cabecera) + 1.4rem) 0 .7rem;
+  display: grid;
+  grid-template-columns: minmax(0, .97fr) minmax(0, 1.03fr);
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  gap: 1.35rem clamp(1.8rem, 4vw, 4.85rem);
+}
+
+.tri__contenido { padding-block: 1.8rem; }
+
+.tri__perfil {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  margin-bottom: clamp(1.18rem, 4vh, 2.15rem);
+}
+
+.tri__perfil img {
+  display: block;
+  flex: none;
+  width: clamp(2.65rem, 4.6vw, 4rem);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 1px solid color-mix(in srgb, var(--tri-accent), transparent 35%);
+  border-radius: .85rem;
+}
+
+.tri__rol,
+.tri__ubicacion { font-size: .875rem; line-height: 1.38; }
+.tri__rol { color: var(--tri-accent); font-weight: 650; }
+.tri__ubicacion { color: #aeb9d0; margin-top: .19rem; }
+
+.tri__titulo {
+  font: 800 clamp(2.95rem, 6.48vw, 6.85rem)/.93 var(--fuente-display);
+  letter-spacing: -.068em;
+  word-spacing: .075em;
+}
+
+.tri__nombre { display: block; }
+
+.tri__apellido {
+  position: relative;
+  display: block;
+  margin-top: .33em;
+  color: var(--tri-accent);
+  font-size: .61em;
+  letter-spacing: -.05em;
+  line-height: 1.05;
+  font-weight: 650;
+}
+
+.tri__descripcion {
+  max-width: 38ch;
+  margin-top: clamp(1rem, 4vh, 1.85rem);
+  color: #c6ccdc;
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  line-height: 1.62;
+}
+
+.tri__descripcion strong { color: #f7f8ff; font-weight: 670; }
+
+.tri__tecnologias {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .33rem .64rem;
+  margin: .76rem 0 0;
+  padding-left: .67rem;
+  border-left: 2px solid var(--tri-accent);
+  color: #d1def4;
+  font: 550 .825rem/1.35 var(--fuente-mono);
+  list-style: none;
+}
+.tri__tecnologias li { display: inline-flex; align-items: center; gap: .64rem; }
+.tri__tecnologias li + li::before {
+  content: "";
+  width: .23rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tri-accent), transparent 25%);
+}
+
+.tri__acciones { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.37rem; }
+.tri__acciones .boton { min-height: 2.85rem; padding: .6rem .85rem; font: 680 .89rem/1.2 var(--fuente-principal); }
+.tri__acciones .boton--primario { color: #122039; background: var(--tri-accent); border-color: transparent; box-shadow: none; }
+.tri__acciones .boton--primario:hover { color: #122039; background: #f5f7ff; }
+.tri__acciones .boton--secundario { color: #f1f4ff; background: #121827; border-color: #a4b4d451; }
+
+.tri__entornos {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  grid-template-rows: minmax(9.2rem, 1fr) minmax(7.4rem, .75fr) auto;
+  gap: clamp(.55rem, 1.2vw, 1rem);
+  width: 100%;
+  min-height: clamp(22rem, 38vw, 32rem);
+}
+
+.tri__ventana {
+  --brillo-x: 65%;
+  --brillo-y: 30%;
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-width: 0;
+  min-height: 0;
+  text-align: left;
+  color: #f6f8ff;
+  border: 1px solid var(--ventana-borde);
+  border-radius: 1.15rem;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--ventana-fondo);
+  box-shadow: inset 0 1px rgb(255 255 255 / 11%), 0 1.12rem 2.2rem -1.4rem #03050c;
+  cursor: pointer;
+  transition: border-color .23s ease, box-shadow .23s ease, translate .25s var(--curva-estandar);
+}
+
+.tri__ventana::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: radial-gradient(ellipse at var(--brillo-x) var(--brillo-y), #fff5, transparent 64%);
+  opacity: .18;
+  transition: opacity .2s ease;
+}
+
+.tri__ventana:hover { translate: 0 -3px; }
+.tri__ventana:hover::after,
+.tri__ventana[data-toque]::after,
+.tri__ventana[aria-pressed="true"]::after { opacity: .85; }
+.tri__ventana[aria-pressed="true"] { border-color: var(--ventana-acento); box-shadow: inset 0 0 0 1px var(--ventana-acento), 0 .5rem 2.2rem -1rem var(--ventana-acento); }
+.tri__ventana:focus-visible { outline: 2px solid var(--tri-accent); outline-offset: 3px; }
+
+.tri__ventana--windows {
+  --ventana-fondo: linear-gradient(155deg, #152d58, #0e1b39 76%);
+  --ventana-borde: #4c7cb377;
+  --ventana-acento: #9fd9ff;
+  grid-area: 1 / 1;
+}
+
+.tri__ventana--linux {
+  --ventana-fondo: linear-gradient(145deg, #362031, #1c1021 81%);
+  --ventana-borde: #b4769480;
+  --ventana-acento: #ffc48c;
+  grid-area: 2 / 1;
+}
+
+.tri__ventana--mac {
+  --ventana-fondo: linear-gradient(152deg, #332439, #723b55 88%);
+  --ventana-borde: #d8a5bd8c;
+  --ventana-acento: #ffd4de;
+  grid-area: 1 / 2 / 3;
+}
+
+.tri__cabecera {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: .52rem;
+  padding: .74rem .85rem;
+  font-size: .875rem;
+  font-weight: 720;
+  color: #fff;
+  background: #070b172c;
+}
+.tri__cabecera .icono { color: var(--ventana-acento); }
+.tri__leyenda {
+  grid-row: 3;
+  position: relative;
+  z-index: 1;
+  padding: .58rem .85rem .7rem;
+  color: #f4eaf3;
+  font-size: .78rem;
+  font-weight: 550;
+  background: linear-gradient(0deg, #090b1b8f, transparent);
+}
+
+.tri__imagen { position: absolute; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
+.tri__terminal {
+  align-self: center;
+  display: grid;
+  gap: .23rem;
+  min-width: 0;
+  padding: .14rem .87rem .26rem;
+  color: #fff2ef;
+  font: .78rem/1.45 var(--fuente-mono);
+  white-space: nowrap;
+}
+.tri__terminal-linea { overflow: hidden; }
+.tri__terminal b { color: #ffc085; }
+.tri__terminal i { display: inline-block; width: .42rem; height: .93em; margin-left: .16rem; vertical-align: -.1em; background: #ffbc83; }
+.tri__terminal-salida { color: #e6bfcf; overflow: hidden; text-overflow: ellipsis; }
+
+.tri__instruccion {
+  grid-column: 1 / -1;
+  color: #c6cce1;
+  font-size: .875rem;
+  line-height: 1.4;
+}
+
+.tri__pie {
+  grid-column: 1 / -1;
+  align-self: end;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .55rem;
+  border-top: 1px solid #ccdaf72d;
+  min-height: 3.7rem;
+  color: #c8d3e9;
+  font-size: .875rem;
+  line-height: 1.35;
+}
+
+.tri__estado { display: flex; gap: .48rem; align-items: center; }
+.tri__estado::before { content: ""; width: .4rem; aspect-ratio: 1; flex: none; border-radius: 50%; background: #99e1ba; }
+
+@keyframes tri-flotar {
+  from { translate: 0 -5%; rotate: -4deg; }
+  to { translate: -12% 6%; rotate: 9deg; }
+}
+@keyframes tri-cursor { 50% { opacity: .15; } }
+@keyframes tri-entrar {
+  from { opacity: .56; translate: 0 .58rem; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+.tri__palabra {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: .22em;
+  white-space: nowrap;
+}
+
+.tri__letra {
+  display: inline-block;
+  transform-origin: center 73%;
+}
+
+/* El cursor se desplaza por las letras cuando llega la onda de Linux. */
+.tri__cursor-nombre {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: .51em;
+  height: .83em;
+  pointer-events: none;
+  background: #ffc5833d;
+  border: 1px solid #ffe0ad;
+  border-bottom: 2px solid #fff0cd;
+  border-radius: .035em;
+  box-shadow: 0 0 .16em #ffc77c;
+  opacity: 0;
+}
+
+@keyframes tri-entrada-letra {
+  0% { opacity: 0; transform: translateY(.87em) rotate(7deg); }
+  72% { opacity: 1; transform: translateY(-.065em) rotate(-1deg); }
+  100% { opacity: 1; transform: translateY(0) rotate(0); }
+}
+
+.tri[data-animado] .tri__terminal i { animation: tri-cursor .9s steps(2, start) infinite; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .tri[data-intro] :is(.tri__perfil, .tri__descripcion, .tri__tecnologias, .tri__acciones, .tri__entornos) {
+    animation: tri-entrar .54s var(--curva-estandar) backwards;
+  }
+  .tri[data-intro] .tri__letra {
+    animation: tri-entrada-letra .6s cubic-bezier(.23, .67, .28, 1) backwards;
+    animation-delay: calc(32ms * var(--tri-letra-orden));
+  }
+  .tri[data-intro] .tri__perfil { animation-delay: .13s; }
+  .tri[data-intro] .tri__descripcion { animation-delay: .21s; }
+  .tri[data-intro] .tri__tecnologias { animation-delay: .28s; }
+  .tri[data-intro] .tri__acciones { animation-delay: .35s; }
+  .tri[data-intro] .tri__entornos { animation-delay: .1s; }
+}
+
+
+
+@keyframes tri-pulso-estado {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(153 225 186 / 45%); }
+  50% { box-shadow: 0 0 0 5px rgb(153 225 186 / 0%); }
+}
+
+@media (max-width: 767px) {
+  body:has(.tri[data-modo="windows"]) .dock-movil__enlace--inicio { --acento-dock: #9fd9ff; }
+  body:has(.tri[data-modo="linux"]) .dock-movil__enlace--inicio { --acento-dock: #ffc48c; }
+  body:has(.tri[data-modo="mac"]) .dock-movil__enlace--inicio { --acento-dock: #ffd4de; }
+
+  .tri__interior {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    padding-block: calc(var(--alto-cabecera) + .85rem) calc(4.85rem + env(safe-area-inset-bottom));
+    gap: clamp(.95rem, 2.7svh, 1.45rem);
+  }
+  .tri__contenido {
+    padding: 0;
+    margin-top: auto;
+  }
+  .tri__perfil { gap: .78rem; margin-bottom: .9rem; }
+  .tri__perfil img {
+    width: 3.15rem;
+    border-radius: .95rem;
+    border-color: color-mix(in srgb, var(--tri-accent), transparent 32%);
+    box-shadow:
+      0 10px 26px -12px rgb(2 6 18 / 88%),
+      0 0 0 1px color-mix(in srgb, var(--tri-accent), transparent 76%);
+  }
+  .tri__rol { font-size: .875rem; letter-spacing: -.01em; }
+  .tri__ubicacion { font-size: .8125rem; color: #bac6dd; margin-top: .12rem; }
+  .tri__titulo {
+    font-size: clamp(2.5rem, 10.6vw, 3.65rem);
+    line-height: .94;
+    letter-spacing: -.055em;
+  }
+  .tri__apellido { margin-top: .24em; font-size: .59em; }
+  .tri__descripcion {
+    max-width: 34ch;
+    margin-top: .8rem;
+    font-size: .96rem;
+    line-height: 1.5;
+    color: #d2dae9;
+  }
+  .tri__tecnologias {
+    margin-top: .78rem;
+    padding-left: 0;
+    border-left: 0;
+    gap: .42rem;
+    font-size: .78rem;
+  }
+  .tri__tecnologias li {
+    gap: 0;
+    padding: .26rem .72rem;
+    border: 1px solid color-mix(in srgb, var(--tri-accent), transparent 68%);
+    border-radius: 999px;
+    background: rgb(14 21 38 / 58%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 10%);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #e4ecfb;
+    transition: border-color .3s ease;
+  }
+  .tri__tecnologias li + li::before { display: none; }
+  .tri__acciones {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .62rem;
+    margin-top: 1.05rem;
+  }
+  .tri__acciones .boton {
+    width: 100%;
+    min-height: 3.1rem;
+    justify-content: center;
+    gap: .38rem;
+    padding: .68rem .5rem;
+    border-radius: .88rem;
+    font-size: .84rem;
+    white-space: nowrap;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .16s var(--curva-estandar), box-shadow .22s ease, border-color .22s ease, background-color .22s ease;
+  }
+  .tri__acciones .boton--primario {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 45%),
+      0 12px 28px -14px color-mix(in srgb, var(--tri-accent), transparent 15%);
+  }
+  .tri__acciones .boton--secundario {
+    background: rgb(14 21 38 / 74%);
+    border-color: rgb(219 228 242 / 24%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 12%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .tri__acciones .boton:active { transform: scale(.975); }
+
+  /* Bento asimetrico 2 + 1: Windows y macOS amplios arriba, terminal Linux a ancho completo abajo */
+  .tri__entornos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: clamp(7.85rem, 34vw, 9.6rem) auto auto;
+    gap: .62rem;
+    min-height: 0;
+  }
+  .tri__ventana {
+    border-radius: 1rem;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 16%), 0 16px 32px -18px rgb(2 5 14 / 92%);
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tri__ventana:active { transform: scale(.975); }
+  .tri__ventana[aria-pressed="true"] {
+    translate: 0 -2px;
+  }
+  .tri__ventana--windows { grid-area: 1 / 1; }
+  .tri__ventana--mac { grid-area: 1 / 2; }
+  .tri__ventana--linux {
+    grid-area: 2 / 1 / 3 / -1;
+    grid-template-rows: auto auto;
+    min-height: 5.2rem;
+  }
+  .tri__cabecera { padding: .52rem .72rem; gap: .38rem; font-size: .82rem; }
+  .tri__ventana[aria-pressed="true"] .tri__cabecera::after {
+    content: "";
+    margin-left: auto;
+    width: .45rem;
+    height: .45rem;
+    border-radius: 50%;
+    background: var(--ventana-acento);
+    box-shadow: 0 0 10px var(--ventana-acento);
+  }
+  .tri__leyenda { display: none; }
+  .tri__ventana--linux .tri__cabecera {
+    grid-row: 1;
+    grid-column: 1;
+    padding: .5rem .8rem;
+  }
+  .tri__terminal {
+    grid-row: 2;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .5rem .8rem .62rem;
+    background: rgb(8 5 15 / 44%);
+    border-top: 1px solid rgb(255 196 140 / 13%);
+    font-size: .8125rem;
+    line-height: 1.4;
+  }
+  .tri__terminal-salida {
+    color: #f4d3e5;
+    font-size: .78rem;
+  }
+  .tri__instruccion {
+    font-size: .78rem;
+    color: #bcc7df;
+    text-align: center;
+    margin-top: .12rem;
+  }
+  .tri__pie {
+    width: 100%;
+    justify-content: center;
+    margin-top: auto;
+    padding-top: 0;
+    min-height: auto;
+    border-top: 0;
+    font-size: .8125rem;
+  }
+  .tri__estado {
+    padding: .36rem .88rem;
+    border: 1px solid rgb(204 218 247 / 15%);
+    border-radius: 999px;
+    background: rgb(11 17 31 / 62%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 10%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #dce4f4;
+  }
+  .tri[data-animado] .tri__estado::before {
+    animation: tri-pulso-estado 2.4s ease-out infinite;
+  }
+  html.no-js .tri__interior { padding-bottom: 1rem; }
+}
+
+@media (max-width: 350px), (max-width: 767px) and (max-height: 640px) {
+  .tri__interior {
+    min-height: auto;
+    padding-top: calc(var(--alto-cabecera) + .4rem);
+    gap: .55rem;
+  }
+  .tri__contenido { margin-top: 0; }
+  .tri__perfil { margin-bottom: .42rem; gap: .58rem; }
+  .tri__perfil img { width: 2.35rem; border-radius: .7rem; }
+  .tri__rol, .tri__ubicacion { font-size: .76rem; }
+  .tri__titulo { font-size: 2.15rem; }
+  .tri__descripcion { margin-top: .42rem; font-size: .86rem; line-height: 1.38; }
+  .tri__tecnologias { margin-top: .42rem; gap: .32rem; font-size: .75rem; }
+  .tri__tecnologias li { padding: .18rem .55rem; }
+  .tri__acciones { margin-top: .55rem; gap: .45rem; }
+  .tri__acciones .boton { min-height: 2.75rem; padding: .45rem .5rem; font-size: .8125rem; }
+  .tri__entornos { grid-template-rows: 5.25rem auto auto; gap: .42rem; }
+  .tri__ventana--linux { min-height: 4.25rem; }
+  .tri__cabecera { padding: .38rem .55rem; font-size: .78rem; }
+  .tri__terminal { padding: .3rem .62rem .44rem; font-size: .75rem; }
+  .tri__terminal-salida { font-size: .75rem; }
+  .tri__instruccion { font-size: .75rem; }
+  .tri__pie { margin-top: .15rem; font-size: .75rem; }
+  .tri__estado { padding: .28rem .72rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tri__ventana, .tri__acciones .boton { transition: none; }
+  .tri__ventana:hover, .tri__ventana:active, .tri__acciones .boton:active { translate: none; transform: none; }
+  .tri[data-animado] .tri__estado::before { animation: none; }
+}
+
+@media print {
+  .tri, .tri__titulo, .tri__titulo span, .tri__rol, .tri__ubicacion, .tri__descripcion, .tri__descripcion strong, .tri__tecnologias { color: #111; background: none; }
+  .tri__escenario, .tri__entornos, .tri__acciones, .tri__pie { display: none; }
+  .tri__interior { display: block; min-height: 0; padding: 0; }
+  .tri__contenido { padding-block: 0 1rem; }
+  .tri__titulo { font-size: 2.4rem; }
+}
+
+/* El fondo inicial une tres capas de luz sobre una superficie oscura. */
+.tri__panorama {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.tri__panorama > i { position: absolute; display: block; }
+
+.tri__panorama-azul {
+  inset: -23% -18% 44% -19%;
+  transform: translate3d(calc(var(--tri-mx) * -36px), calc(var(--tri-my) * -22px), 0) rotate(-19deg);
+  border-radius: 31% 28% 55% 40% / 32% 34% 69% 51%;
+  border-bottom: 1px solid #a9ddff85;
+  background:
+    radial-gradient(ellipse at 68% 102%, #69b7f389, #377be361 29%, transparent 60%),
+    linear-gradient(160deg, #111e3e 15%, #20295850 44%, #283f897c 70%, #3380c554);
+  box-shadow:
+    inset 0 -1rem 3.2rem #73aaff50,
+    0 .7rem 0 -.1rem #79b1f227,
+    0 2.2rem 0 -.55rem #596ebf27,
+    0 3.9rem 0 -1.05rem #6768b522;
+  mask-image: linear-gradient(107deg, transparent 1%, #000 31% 83%, #0004 100%);
+  will-change: transform;
+}
+
+.tri__panorama-azul::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(103deg, transparent 47%, #cbebff1e 61%, transparent 72%);
+}
+
+.tri__panorama-ciruela {
+  inset: 4% -11% 4% 1%;
+  background:
+    repeating-radial-gradient(ellipse at 77% 40%,
+      transparent 0 1.18rem, #eeabde31 1.23rem 1.28rem, transparent 1.33rem 1.65rem),
+    radial-gradient(ellipse at 63% 48%, #5d3b827f, transparent 56%);
+  mask-image: radial-gradient(ellipse at 61% 49%, #000 12%, #000b 36%, transparent 69%);
+  transform: translate3d(calc(var(--tri-mx) * 24px), calc(var(--tri-my) * 18px), 0) rotate(-19deg);
+  will-change: transform;
+}
+
+.tri__panorama-coral {
+  right: -22%;
+  bottom: -22%;
+  width: 106%;
+  height: 65%;
+  border-radius: 57% 35% 46% 21% / 64% 39% 58% 31%;
+  transform: translate3d(calc(var(--tri-mx) * 44px), calc(var(--tri-my) * 28px), 0) rotate(-21deg);
+  border-top: 1px solid #ffd2baad;
+  background:
+    radial-gradient(ellipse at 76% 15%, #ffd0a369, transparent 55%),
+    linear-gradient(169deg, #db819be1, #9b527e9c 26%, #57345b76 55%, #302441);
+  box-shadow:
+    inset 0 .7rem 3.1rem #ffbea861,
+    0 -.82rem 0 -.24rem #ffb5ad40,
+    0 -2.2rem 0 -.52rem #c577ab44,
+    0 -4.2rem 0 -.97rem #896abc38;
+  mask-image: linear-gradient(104deg, transparent 3%, #000a 27%, #000 53%);
+  will-change: transform;
+}
+
+.tri__panorama::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background:
+    radial-gradient(ellipse at 17% 56%, #080b16dd 13%, #080b1694 33%, transparent 66%),
+    linear-gradient(180deg, #080b1678, transparent 24%, transparent 70%, var(--color-lienzo));
+}
+
+.tri__marca-windows {
+  display: block;
+  flex: none;
+  inline-size: 1.12rem;
+  aspect-ratio: 1;
+  background:
+    linear-gradient(#80d7ff 0 0) top left / calc(50% - 1px) calc(50% - 1px),
+    linear-gradient(#64c8ff 0 0) top right / calc(50% - 1px) calc(50% - 1px),
+    linear-gradient(#64c8ff 0 0) bottom left / calc(50% - 1px) calc(50% - 1px),
+    linear-gradient(#80d7ff 0 0) bottom right / calc(50% - 1px) calc(50% - 1px);
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 0 .36rem #48acff6b);
+}
+
+/* Windows: capas de un escritorio azul con una ventana de archivos. */
+.tri__imagen--windows {
+  background:
+    linear-gradient(132deg, transparent 37%, #407cff45 51%, transparent 70%),
+    radial-gradient(ellipse at 70% 67%, #2e73c49c, transparent 68%);
+}
+
+.tri__escritorio-win {
+  position: absolute;
+  inset: 24% 12% 27% 11%;
+  transform: rotate(-8deg) skewX(-3deg);
+}
+
+.tri__panel-win {
+  position: absolute;
+  display: block;
+  overflow: hidden;
+  border: 1px solid #b2e2ff8f;
+  border-radius: clamp(.25rem, 1vw, .75rem);
+  box-shadow: inset 0 1px #e5f5ff52, 0 .45rem 1.1rem #030d26a1;
+}
+
+.tri__panel-win--secundario {
+  inset: -5% 0 20% 33%;
+  transform: rotate(10deg);
+  background:
+    linear-gradient(180deg, #82d6ff5c 19%, transparent 19%),
+    repeating-linear-gradient(120deg, transparent 0 9px, #bae5ff36 10px 11px),
+    linear-gradient(120deg, #173e8d, #5da4e5 80%);
+}
+
+.tri__panel-win--principal {
+  inset: 10% 16% 0 0;
+  display: grid;
+  grid-template-columns: 26% 1fr;
+  grid-template-rows: 26% 1fr;
+  background: linear-gradient(145deg, #2c5a9c, #152951 72%);
+}
+
+.tri__encabezado-win {
+  grid-column: 1 / -1;
+  background:
+    linear-gradient(90deg, #d2f0ffcf 0 15%, transparent 15% 43%, #d2f0ff92 43% 58%, transparent 58% 85%, #d2f0ff 85%)
+      93% center / 20% 2px no-repeat,
+    linear-gradient(90deg, #92c8f04c, #517aab45);
+  border-bottom: 1px solid #b5ddff54;
+}
+
+.tri__lateral-win {
+  border-right: 1px solid #b5ddff46;
+  background:
+    repeating-linear-gradient(180deg, #b5ddff90 0 2px, transparent 2px 8px)
+      center / 45% 60% no-repeat,
+    #142c555c;
+}
+
+.tri__lienzo-win {
+  display: grid;
+  min-height: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 8% 10%;
+  gap: 6%;
+  background: radial-gradient(ellipse at 80% 90%, #377be2, transparent 67%);
+}
+
+.tri__lienzo-win i {
+  border: 1px solid #c6edff67;
+  border-radius: .18rem;
+  background: linear-gradient(156deg, #a3e4ffc2, #2963c3 76%);
+}
+
+.tri__lienzo-win i:nth-child(2) { background: linear-gradient(153deg, #65a9ead9, #214a9b); }
+.tri__lienzo-win i:nth-child(3) { background: linear-gradient(153deg, #cbf5ffb3, #3b77cba6); }
+
+.tri__barra-windows,
+.tri__dock-mac {
+  position: absolute;
+  bottom: 16%;
+  left: 50%;
+  translate: -50%;
+  min-width: max-content;
+  display: flex;
+  align-items: center;
+  gap: clamp(3px, .55vw, 8px);
+  padding: clamp(2px, .42vw, 6px);
+  border: 1px solid #b3e6ff85;
+  border-radius: .42rem;
+  background: #132e60df;
+  box-shadow: 0 .2rem .8rem #06103775;
+}
+
+.tri__barra-windows i, .tri__dock-mac i { display: block; height: clamp(.52rem, 1.2vw, .9rem); }
+.tri__inicio-windows {
+  aspect-ratio: 1;
+  background:
+    linear-gradient(#12315d, #12315d) center / 1px 100% no-repeat,
+    linear-gradient(#12315d, #12315d) center / 100% 1px no-repeat,
+    #8cdaff;
+  border-radius: 2px;
+}
+
+.tri__busqueda-windows {
+  width: clamp(.75rem, 2.75vw, 2.1rem);
+  border: 1px solid #8ab5ef9b;
+  border-radius: 1rem;
+  background: radial-gradient(circle at 30% 45%, #bcd9ff 1px, transparent 2px), #264574;
+}
+
+.tri__archivo-windows {
+  width: clamp(.6rem, 1.2vw, .94rem);
+  border-radius: 2px;
+  background: linear-gradient(#ffe8ad 40%, #ffbf65 41%);
+}
+
+/* macOS: una ventana editorial sobre un fondo de seda y un dock compacto. */
+.tri__lamina {
+  position: absolute;
+  display: block;
+  width: 125%;
+  height: 67%;
+  border-radius: 72% 23% 52% 41%;
+  transform: rotate(-34deg);
+  background: radial-gradient(ellipse at 35% 22%, #ffece5, #f4a797 35%, #c56896 61%, #653f7e 93%);
+  box-shadow: inset 0 1px 3px #ffebe2ab, 0 .45rem 1.5rem #35193967;
+}
+.tri__lamina--posterior { top: 12%; left: 12%; }
+.tri__lamina--frontal { top: 48%; left: -27%; }
+
+.tri__ventana-mac {
+  position: absolute;
+  left: 13%;
+  right: 13%;
+  top: 26%;
+  bottom: 32%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(.18rem, 1vw, .8rem);
+  padding: clamp(.2rem, .9vw, .65rem);
+  border: 1px solid #ffe8eecc;
+  border-radius: clamp(.32rem, 1.1vw, .9rem);
+  background: linear-gradient(145deg, #f9e8eeec, #deb7cdd7);
+  box-shadow: 0 .55rem 1.8rem #38184086, inset 0 1px #fff;
+}
+
+.tri__controles-mac {
+  display: block;
+  width: clamp(.21rem, .46vw, .4rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f07172;
+  box-shadow: clamp(.29rem, .72vw, .63rem) 0 #efb84c, clamp(.58rem, 1.44vw, 1.26rem) 0 #70b97b;
+}
+
+.tri__lienzo-mac {
+  display: block;
+  width: 100%;
+  flex: 1;
+  border-radius: .22rem;
+  background:
+    linear-gradient(90deg, #e7cddd 0% 22%, transparent 22%),
+    radial-gradient(ellipse at 74% 31%, #ffe5cc, #f7bbb7 30%, transparent 65%),
+    linear-gradient(153deg, #805cae, #ba669b 85%);
+}
+
+.tri__dock-mac {
+  background: #ffecf2a6;
+  border-color: #ffe8efa6;
+  border-radius: .65rem;
+  box-shadow: 0 .25rem .7rem #5d304c77;
+}
+.tri__dock-mac i {
+  aspect-ratio: 1;
+  border-radius: 29%;
+  box-shadow: inset 0 1px #fff9;
+  background: linear-gradient(145deg, #d4f5ff, #4299ff 70%);
+}
+.tri__dock-mac i:nth-child(2) { background: linear-gradient(140deg, #f5f4fd, #b55bcb 68%); }
+.tri__dock-mac i:nth-child(3) { background: linear-gradient(140deg, #fff3d1, #fda28b 65%); }
+.tri__dock-mac i:nth-child(4) { background: linear-gradient(140deg, #e5ffe0, #61bc91 68%); }
+
+@keyframes tri-flotar-win {
+  from { translate: -2% 1%; }
+  to { translate: 2% -5%; }
+}
+.tri[data-animado] .tri__escritorio-win { animation: tri-flotar-win 4.4s ease-in-out infinite alternate; }
+.tri[data-animado] .tri__lamina { animation: tri-flotar 5.7s ease-in-out infinite alternate; }
+.tri[data-animado] .tri__lamina--frontal { animation-delay: -1.7s; }
+
+@keyframes tri-dock {
+  36% { translate: 0 -.18rem; }
+  64% { translate: 0 0; }
+}
+.tri[data-animado] .tri__ventana--mac[aria-pressed="true"] .tri__dock-mac i { animation: tri-dock .52s var(--curva-estandar) both; }
+.tri[data-animado] .tri__ventana--mac[aria-pressed="true"] .tri__dock-mac i:nth-child(2) { animation-delay: .065s; }
+.tri[data-animado] .tri__ventana--mac[aria-pressed="true"] .tri__dock-mac i:nth-child(3) { animation-delay: .13s; }
+.tri[data-animado] .tri__ventana--mac[aria-pressed="true"] .tri__dock-mac i:nth-child(4) { animation-delay: .195s; }
+
+@media (max-width: 767px) {
+  .tri__panorama-azul { inset: -17% -38% 56% -32%; }
+  .tri__panorama-coral { right: -51%; bottom: -9%; width: 154%; height: 55%; }
+  .tri__panorama-ciruela { inset: 8% -45% 4% -35%; }
+  .tri__panorama::after {
+    background:
+      radial-gradient(ellipse at 16% 46%, #080b16d6 12%, transparent 84%),
+      linear-gradient(0deg, var(--color-lienzo), transparent 29%);
+  }
+  .tri__marca-windows { inline-size: .95rem; }
+  .tri__escritorio-win { inset: 27% 11% 27% 11%; }
+  .tri__ventana-mac { top: 27%; bottom: 27%; left: 13%; right: 13%; }
+  .tri__barra-windows, .tri__dock-mac { bottom: 9%; }
+}
+
+.tri[data-animado]:not([data-en-pantalla]) .tri__ventana :is(.tri__escritorio-win, .tri__lamina, .tri__dock-mac i, .tri__terminal i) { animation-play-state: paused; }
+
+/* Atmósferas de borde a borde y frente de onda. */
+.tri__escenario {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+}
+
+.tri__escena {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.tri__escena[data-escena-visible] { z-index: 1; visibility: visible; }
+.tri__escena[data-escena-entrante] { z-index: 2; visibility: visible; }
+
+.tri__escena:not(.tri__escena--mixto)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, var(--color-lienzo), transparent 23%),
+    radial-gradient(ellipse at 18% 51%, #080a1694, transparent 68%),
+    linear-gradient(180deg, #090c19a0, transparent 22%);
+}
+
+.tri__escena--mixto {
+  background:
+    radial-gradient(ellipse at 70% 12%, #243d76, transparent 57%),
+    radial-gradient(ellipse at 91% 72%, #533256, transparent 66%),
+    linear-gradient(135deg, #0c152d 3%, #171328 60%, #271a2f);
+}
+
+.tri__escena--windows {
+  background:
+    radial-gradient(ellipse at 71% 5%, #459bfb 0%, transparent 56%),
+    radial-gradient(ellipse at 55% 78%, #123f8b 0%, transparent 57%),
+    linear-gradient(139deg, #080d21 14%, #0d234d 58%, #0c1d3b);
+}
+
+.tri__vidrio {
+  position: absolute;
+  inset: -38% -12% 8% 13%;
+  display: grid;
+  grid-template-columns: 1fr 1.38fr;
+  grid-template-rows: 1fr .9fr;
+  gap: clamp(.32rem, 1vw, 1rem);
+  transform: translate3d(calc(var(--tri-mx) * -38px), calc(var(--tri-my) * -26px), 0) rotate(-26deg) skewX(10deg);
+  will-change: transform;
+}
+
+.tri__vidrio i {
+  border: 1px solid #a6e9ff75;
+  border-radius: clamp(1.25rem, 4vw, 4rem);
+  background:
+    linear-gradient(155deg, #97e7ff81, #2d8ef84a 28%, #1561b940 51%, #061e5b72),
+    repeating-linear-gradient(95deg, transparent 0 2.8rem, #b7dfff13 2.9rem 3rem);
+  box-shadow: inset 0 1px 6px #ddf7ff65, inset 0 -2.2rem 4rem #06184762, 0 1.3rem 4rem #06133279;
+}
+
+.tri__vidrio i:nth-child(2) {
+  background: linear-gradient(151deg, #d8ffff9e, #509ef478 40%, #104bb379 76%);
+  transform: translate3d(calc(var(--tri-mx) * -12px), calc(var(--tri-my) * -8px), 0);
+}
+.tri__vidrio i:nth-child(3) {
+  background: linear-gradient(154deg, #65a5ef80, #1d489275 45%, #10264d96);
+  transform: translate3d(calc(var(--tri-mx) * 8px), calc(var(--tri-my) * 6px), 0);
+}
+.tri__vidrio i:nth-child(4) {
+  background: linear-gradient(159deg, #91dcff89, #3a88e978 40%, #143980aa);
+  transform: translate3d(calc(var(--tri-mx) * -10px), calc(var(--tri-my) * -6px), 0);
+}
+
+/* Linux: capas de ciruela, cuadrícula inclinada y un símbolo de terminal. */
+/* Linux: el símbolo de terminal se extiende hacia el espacio libre. */
+.tri__escena--linux {
+  background:
+    radial-gradient(ellipse at 64% 13%, #794052 0%, #482440 34%, transparent 65%),
+    radial-gradient(ellipse at 40% 79%, #5b3153 0%, transparent 64%),
+    linear-gradient(137deg, #1b1227 12%, #2c1935 53%, #3b203d);
+}
+
+.tri__rejilla-linux {
+  position: absolute;
+  inset: 27% -29% -39% -22%;
+  transform: translate3d(calc(var(--tri-mx) * 18px), calc(var(--tri-my) * 12px), 0) perspective(62rem) rotateX(44deg) rotate(-19deg);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 3.5rem, #eea68065 3.55rem 3.6rem),
+    repeating-linear-gradient(90deg, transparent 0 3.5rem, #cf94cc56 3.55rem 3.6rem);
+  mask-image: radial-gradient(ellipse at 49% 48%, #000 18%, #000b 45%, transparent 73%);
+  will-change: transform;
+}
+
+.tri__placa-linux {
+  position: absolute;
+  inset: -39% -10% 15% 24%;
+  transform: translate3d(calc(var(--tri-mx) * -18px), calc(var(--tri-my) * -12px), 0) rotate(-26deg);
+  clip-path: polygon(22% 0, 100% 0, 100% 57%, 74% 100%, 0 100%, 0 24%);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 2.7rem, #ffb48f19 2.73rem 2.78rem),
+    linear-gradient(147deg, #dc7b5e38 2%, #82446714 25%, #d88d6a48 50%, #743e65a0 66%, #2c193eab 94%);
+  will-change: transform;
+}
+
+.tri__simbolo-linux {
+  position: absolute;
+  top: -11%;
+  left: 4%;
+  width: 75%;
+  height: 106%;
+  transform: translate3d(calc(var(--tri-mx) * -42px), calc(var(--tri-my) * -28px), 0) rotate(-13deg);
+  filter: drop-shadow(0 0 1.35rem #eb84454a);
+  will-change: transform;
+}
+
+.tri__simbolo-linux::before,
+.tri__simbolo-linux::after {
+  position: absolute;
+  display: block;
+  content: "";
+}
+
+.tri__simbolo-linux::before {
+  inset: 0 5% 7% 0;
+  clip-path: polygon(8% 4%, 92% 47%, 24% 97%, 18% 85%, 67% 48%, 3% 16%);
+  background: linear-gradient(136deg, #693758 3%, #96526a 32%, #c06d5f 49%, #f7a369 64%, #7c4058 94%);
+  box-shadow: inset 0 0 4rem #ffa2668a;
+}
+
+.tri__simbolo-linux::after {
+  inset: 66% -9% 4% 58%;
+  clip-path: polygon(9% 47%, 100% 47%, 100% 63%, 0 63%);
+  background: linear-gradient(90deg, #8c466680, #e69167cc 53%, #ffb37b36);
+}
+
+.tri__trazo-linux {
+  position: absolute;
+  inset: 26% -12% 5% -15%;
+  transform: translate3d(calc(var(--tri-mx) * 26px), calc(var(--tri-my) * 16px), 0) rotate(-18deg);
+  background: linear-gradient(105deg, #d27b96 5%, #ff9f67 46%, #ffc58f 68%, #e6744f00 94%);
+  clip-path: polygon(0 91%, 20% 91%, 26% 77%, 53% 77%, 66% 44%, 90% 44%,
+    90% 44.5%, 66% 44.5%, 53% 77.5%, 26% 77.5%, 20% 91.5%, 0 91.5%);
+  opacity: .83;
+  will-change: transform;
+}
+
+.tri__escena:not(.tri__escena--mixto).tri__escena--linux::after {
+  background:
+    linear-gradient(0deg, var(--color-lienzo), transparent 22%),
+    radial-gradient(ellipse at 17% 49%, #120e1cde 5%, #160f20ad 24%, #1f142665 45%, transparent 73%),
+    linear-gradient(180deg, #100d1b9e, transparent 19%);
+}
+
+/* macOS: pliegues amplios de seda que cruzan la portada en diagonal. */
+.tri__escena--mac {
+  background:
+    radial-gradient(ellipse at 51% 8%, #7c4c76, transparent 63%),
+    radial-gradient(ellipse at 95% 56%, #a35a6e, #653953 42%, transparent 66%),
+    linear-gradient(139deg, #221429, #432647 64%, #662e56);
+}
+
+.tri__seda {
+  position: absolute;
+  left: -23%;
+  bottom: -43%;
+  width: 164%;
+  height: 92%;
+  border-radius: 58% 36% 36% 47% / 61% 55% 43% 45%;
+  transform: translate3d(calc(var(--tri-mx) * 44px), calc(var(--tri-my) * 28px), 0) rotate(-22deg);
+  border-top: 1px solid #ffddc8b3;
+  background:
+    radial-gradient(ellipse at 59% 0%, #ffd4b29c, transparent 57%),
+    linear-gradient(159deg, #f5ab96ed 0%, #cd7697cc 24%, #814d7aa4 46%, #322445a8 75%);
+  box-shadow:
+    inset 0 1.1rem 2.9rem #ffc5ab70,
+    0 -1rem 0 -.36rem #ffcdb32e,
+    0 -2.55rem 0 -.77rem #db93b336,
+    0 -4.35rem 0 -1.24rem #926f9d4d;
+  will-change: transform;
+}
+
+.tri__seda--posterior {
+  left: -27%;
+  bottom: -18%;
+  width: 152%;
+  height: 86%;
+  transform: translate3d(calc(var(--tri-mx) * 18px), calc(var(--tri-my) * 12px), 0) rotate(-23deg);
+  border-radius: 48% 45% 60% 36% / 57% 49% 45% 56%;
+  opacity: .83;
+  background:
+    radial-gradient(ellipse at 62% 9%, #f6adc983, transparent 61%),
+    linear-gradient(165deg, #ba76a1ae 1%, #915c9678 28%, #4d315f5e 62%);
+  box-shadow: inset 0 1rem 3.1rem #ffc2de2d, 0 -.7rem 0 -.31rem #f2b6ce42;
+  will-change: transform;
+}
+
+.tri__seda--halo {
+  left: 4%;
+  bottom: 42%;
+  width: 126%;
+  height: 66%;
+  transform: translate3d(calc(var(--tri-mx) * -22px), calc(var(--tri-my) * -14px), 0) rotate(-27deg);
+  border: 0;
+  border-bottom: 1px solid #f7b7d08a;
+  border-radius: 52% 56% 55% 43%;
+  background:
+    radial-gradient(ellipse at 60% 102%, #f6a9bd63, transparent 59%),
+    linear-gradient(156deg, #81568b00 25%, #8d5a9073 67%, #d38fa679 97%);
+  box-shadow: inset 0 -1.55rem 4rem #efadbe42, 0 .95rem 0 -.35rem #c98eaf2b;
+  will-change: transform;
+}
+
+.tri__escena:not(.tri__escena--mixto).tri__escena--mac::after {
+  background:
+    linear-gradient(0deg, var(--color-lienzo), transparent 21%),
+    radial-gradient(ellipse at 19% 50%, #1a0f26e6 4%, #20132ba0 27%, #2b173359 45%, transparent 72%),
+    linear-gradient(180deg, #190f25ad, transparent 20%);
+}
+
+.tri__onda {
+  position: absolute;
+  z-index: 4;
+  display: none;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--tri-accent), #fff 24%);
+  box-shadow: 0 0 1.15rem var(--tri-accent), inset 0 0 .75rem var(--tri-accent);
+  pointer-events: none;
+}
+
+.tri__onda[data-onda-activa] { display: block; }
+.tri__onda::after {
+  content: "";
+  position: absolute;
+  inset: 2.2%;
+  border-radius: inherit;
+  border: 1px solid var(--tri-accent);
+  opacity: .44;
+}
+
+@media (min-width: 768px) {
+  .tri:is([data-modo="windows"], [data-modo="linux"], [data-modo="mac"]) .tri__interior {
+    grid-template-columns: minmax(0, 1.17fr) minmax(0, .83fr);
+  }
+
+  .tri:is([data-modo="windows"], [data-modo="linux"], [data-modo="mac"]) .tri__entornos {
+    min-height: clamp(17.5rem, 28vw, 24.5rem);
+    grid-template-rows: minmax(7.4rem, .9fr) minmax(7rem, 1.04fr) auto;
+  }
+
+  .tri[data-modo="linux"] .tri__entornos { grid-template-columns: minmax(0, 1.35fr) minmax(0, .88fr); }
+  .tri[data-modo="mac"] .tri__entornos { grid-template-columns: minmax(0, .89fr) minmax(0, 1.33fr); }
+
+  .tri:is([data-modo="windows"], [data-modo="linux"], [data-modo="mac"]) .tri__escritorio-win {
+    inset: 25% 13% 42% 10%;
+  }
+  .tri:is([data-modo="windows"], [data-modo="linux"], [data-modo="mac"]) .tri__barra-windows { bottom: 36%; }
+
+  .tri[data-en-movimiento] .tri__interior { transition: grid-template-columns .74s var(--curva-estandar); }
+  .tri[data-en-movimiento] .tri__entornos {
+    transition: grid-template-columns .74s var(--curva-estandar), grid-template-rows .74s var(--curva-estandar),
+      min-height .74s var(--curva-estandar);
+  }
+}
+
+@media (min-width: 1024px) {
+  .tri:is([data-modo="windows"], [data-modo="linux"], [data-modo="mac"]) .tri__interior {
+    grid-template-columns: minmax(0, 1.28fr) minmax(0, .72fr);
+  }
+}
+
+.tri__acciones .boton--primario { transition-property: transform, box-shadow; }
+
+@media (max-width: 767px) {
+  .tri__vidrio { inset: -29% -61% 25% 1%; }
+  .tri__rejilla-linux { inset: 34% -52% -22% -41%; }
+  .tri__placa-linux { inset: -18% -47% 13% 9%; }
+  .tri__simbolo-linux { top: 3%; left: -21%; width: 146%; height: 91%; }
+  .tri__trazo-linux { inset: 38% -54% 9% -30%; }
+  .tri__seda { left: -43%; bottom: -36%; width: 214%; height: 84%; }
+  .tri__seda--posterior { left: -52%; bottom: -9%; width: 219%; height: 75%; }
+  .tri__seda--halo { left: -21%; bottom: 40%; width: 182%; height: 62%; }
+}
+
+@keyframes tri-deriva {
+  from { translate: 0 0; }
+  to { translate: -2% 1.2%; }
+}
+
+@keyframes tri-luz-terminal {
+  from { opacity: .54; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tri[data-animado] .tri__escena[data-escena-visible] .tri__vidrio {
+    animation: tri-deriva 9s ease-in-out infinite alternate;
+  }
+  .tri[data-animado] .tri__escena[data-escena-visible] .tri__trazo-linux {
+    animation: tri-luz-terminal 3.8s ease-in-out infinite alternate;
+  }
+  .tri[data-animado] .tri__escena[data-escena-visible] .tri__seda:not(.tri__seda--posterior, .tri__seda--halo) {
+    animation: tri-deriva 8s ease-in-out infinite alternate;
+  }
+  .tri[data-animado]:not([data-en-pantalla]) .tri__escena[data-escena-visible] :is(.tri__vidrio, .tri__trazo-linux, .tri__seda) {
+    animation-play-state: paused;
+  }
+}
+
+/* El frente de onda deja un reflejo breve al alcanzar cada cuadro. */
+.tri__reflejo {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border: 1px solid color-mix(in srgb, var(--tri-accent), transparent 22%);
+  border-radius: inherit;
+  background: linear-gradient(calc(var(--tri-ang-reflejo, 0rad) + 90deg),
+    color-mix(in srgb, var(--tri-accent), transparent 48%), transparent 68%);
+  box-shadow: inset 0 0 1.35rem color-mix(in srgb, var(--tri-accent), transparent 43%);
+  opacity: 0;
+}
+
+.tri[data-modo="windows"] .tri__onda {
+  border-color: #e5f8ff;
+  box-shadow: 0 0 1.1rem #75d5ff, inset 0 0 1.55rem #a1dfff;
+}
+.tri[data-modo="windows"] .tri__onda::after { inset: 1.3%; opacity: .66; }
+
+.tri[data-modo="linux"] .tri__onda {
+  border-color: #ffd396;
+  box-shadow: 0 0 1.6rem #ee965e, inset 0 0 .55rem #ffd3af;
+}
+.tri[data-modo="linux"] .tri__onda::after { inset: 1.5%; border-style: dashed; opacity: .75; }
+
+.tri[data-modo="mac"] .tri__onda {
+  border-color: #ffe7ec;
+  box-shadow: 0 0 1.45rem .4rem #ffd0e1, inset 0 0 2.2rem #ffbddc;
+}
+.tri[data-modo="mac"] .tri__onda::after {
+  inset: 2.4%;
+  border-color: #ffe4eb;
+  box-shadow: 0 0 1.2rem #f6b3d8;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tri[data-animado] .tri__escena--mixto[data-escena-visible] :is(.tri__panorama-azul, .tri__panorama-coral) {
+    animation: tri-deriva 12s ease-in-out infinite alternate;
+  }
+  .tri[data-animado] .tri__escena--mixto[data-escena-visible] .tri__panorama-coral {
+    animation-duration: 15s;
+    animation-direction: alternate-reverse;
+  }
+  .tri[data-animado]:not([data-en-pantalla]) .tri__escena--mixto[data-escena-visible] :is(.tri__panorama-azul, .tri__panorama-coral) {
+    animation-play-state: paused;
+  }
+}

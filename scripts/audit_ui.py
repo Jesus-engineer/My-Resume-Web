@@ -37,6 +37,19 @@ CONTRAST_METHOD = ('Nine background samples per text bounding box with only the 
     'This is targeted sampling, not a complete contrast audit.')
 
 MEASURE_HERO_TITLE = r"""() => {
+  const tri = document.querySelector('.tri__titulo');
+  if (tri) {
+    const media = document.querySelector('.tri__entornos').getBoundingClientRect();
+    const column = document.querySelector('.tri__contenido').getBoundingClientRect();
+    return [...tri.querySelectorAll('.tri__nombre, .tri__apellido')].map(e => {
+      const r = e.getBoundingClientRect();
+      return {text:e.textContent.trim(), left:r.left, right:r.right, top:r.top, bottom:r.bottom,
+        columnRight:column.right, profileLeft:media.left,
+        exceedsColumn:r.right > column.right + 1,
+        overlapsProfile:r.right > media.left && r.left < media.right &&
+          r.top < media.bottom && r.bottom > media.top};
+    });
+  }
   const profile = document.querySelector('.hero__perfil').getBoundingClientRect();
   const text = document.querySelector('.hero__texto');
   const column = (getComputedStyle(text).display === 'contents'
@@ -86,12 +99,14 @@ MEASURE = r"""() => {
     .filter(e => visible(e) && !e.closest('.sr-only'))
     .map(e => ({selector: e.className, label: label(e), ...box(e)}));
   const contentSelectors = [
+    '.tri__contenido', '.tri__entornos', '.tri__pie',
     '.hero__contenido', '.hero__herramientas', '.hero__pie',
     '.proyecto-destacado', '.proyectos__grid', '.sobre-mi__cuerpo',
     '.entornos__grid', '.finder', '.certificaciones', '.contacto__grid', '.pie__interno',
   ];
   const hero = document.querySelector('#inicio').getBoundingClientRect();
-  const heroFooter = document.querySelector('.hero__pie').getBoundingClientRect();
+  const heroFooterEl = document.querySelector('.tri__pie, .hero__pie');
+  const heroFooter = heroFooterEl ? heroFooterEl.getBoundingClientRect() : hero;
   return {
     viewport: {width: innerWidth, height: innerHeight, dpr: devicePixelRatio},
     document: {width: document.documentElement.scrollWidth, height: document.documentElement.scrollHeight,

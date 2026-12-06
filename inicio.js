@@ -4,6 +4,8 @@
   const portada = document.querySelector('.tri');
   if (!portada) return;
 
+  const escenario = portada.querySelector('.tri__escenario');
+  const grupoEntornos = portada.querySelector('.tri__entornos');
   const entornos = [...portada.querySelectorAll('[data-entorno]')];
   const comando = portada.querySelector('[data-comando]');
   const salida = portada.querySelector('[data-salida]');
@@ -17,10 +19,11 @@
   const cursorNombre = document.createElement('span');
   cursorNombre.className = 'tri__cursor-nombre';
   apellido.append(cursorNombre);
-  const acentos = [...portada.querySelectorAll('[data-tri-color]')];
   const reflejos = [...portada.querySelectorAll('.tri__reflejo')];
+
   // Cada tramo vincula la fracción de tiempo con el radio alcanzado.
   const recorrido = [[0, 0], [.18, .10], [.72, .83], [1, 1]];
+  const opacidadesOnda = [.88, 1, .58, 0];
   const terminal = [
     ['python -V', 'Python 3'],
     ['git status', '✔'],
@@ -35,17 +38,26 @@
   let linea = 0;
   let letra = terminal[0][0].length;
   let espera = 40;
+  let timerIntro = 0;
   const tactil = window.matchMedia('(pointer: coarse)');
-  const movilLigero = () => tactil.matches || window.innerWidth <= 767;
   const puntero = { x: 0, y: 0, tx: 0, ty: 0, raf: 0 };
+  let marcoPortada = null;
+  const invalidadoresDestello = [];
+
+  function invalidarMarcos() {
+    marcoPortada = null;
+    for (const limpiar of invalidadoresDestello) limpiar();
+  }
 
   function aplicarPuntero() {
-    portada.style.setProperty('--tri-mx', puntero.x.toFixed(4));
-    portada.style.setProperty('--tri-my', puntero.y.toFixed(4));
+    if (!escenario) return;
+    escenario.style.setProperty('--tri-mx', puntero.x.toFixed(4));
+    escenario.style.setProperty('--tri-my', puntero.y.toFixed(4));
   }
 
   function animarPuntero() {
     puntero.raf = 0;
+    if (transicion) return;
     puntero.x += (puntero.tx - puntero.x) * .09;
     puntero.y += (puntero.ty - puntero.y) * .09;
     aplicarPuntero();
@@ -63,7 +75,7 @@
   }
 
   function programarPuntero() {
-    if (!puntero.raf && activo && visible && !document.hidden && !reduce.matches) {
+    if (!puntero.raf && !transicion && activo && visible && !document.hidden && !reduce.matches) {
       puntero.raf = window.requestAnimationFrame(animarPuntero);
     }
   }
@@ -86,9 +98,9 @@
 
   function prepararNombre() {
     const segmentos = [];
-    for (const linea of portada.querySelectorAll('.tri__titulo > [aria-hidden]')) {
-      const palabras = linea.textContent.trim().split(/\s+/);
-      const apellido = linea.classList.contains('tri__apellido');
+    for (const lineaTexto of portada.querySelectorAll('.tri__titulo > [aria-hidden]')) {
+      const palabras = lineaTexto.textContent.trim().split(/\s+/);
+      const esApellido = lineaTexto.classList.contains('tri__apellido');
       const contenido = document.createDocumentFragment();
 
       for (const [indice, palabra] of palabras.entries()) {
@@ -97,17 +109,18 @@
         grupo.className = 'tri__palabra';
 
         for (const caracter of palabra) {
-          const letra = document.createElement('span');
-          letra.className = 'tri__letra';
-          letra.dataset.triLetra = apellido ? 'apellido' : 'nombre';
-          letra.style.setProperty('--tri-letra-orden', String(segmentos.length));
-          letra.textContent = caracter;
-          grupo.append(letra);
-          segmentos.push(letra);
+          const nodoLetra = document.createElement('span');
+          nodoLetra.className = 'tri__letra';
+          nodoLetra.dataset.triLetra = esApellido ? 'apellido' : 'nombre';
+          nodoLetra.dataset.letra = caracter;
+          nodoLetra.style.setProperty('--tri-letra-orden', String(segmentos.length));
+          nodoLetra.textContent = caracter;
+          grupo.append(nodoLetra);
+          segmentos.push(nodoLetra);
         }
         contenido.append(grupo);
       }
-      linea.replaceChildren(contenido);
+      lineaTexto.replaceChildren(contenido);
     }
     return segmentos;
   }
@@ -139,12 +152,42 @@
     portada.toggleAttribute('data-en-pantalla', animar);
     if (animar) portada.setAttribute('data-animado', '');
 
-    if (animar && !ciclo) ciclo = window.setInterval(actualizarTerminal, movilLigero() ? 95 : 62);
+    if (animar && !ciclo) ciclo = window.setInterval(actualizarTerminal, 72);
     if (!animar && ciclo) {
       window.clearInterval(ciclo);
       ciclo = 0;
     }
     if (!animar) reiniciarPuntero(true);
+  }
+
+  function precalentarEscenas() {
+    if (!activo || !visible || document.hidden || reduce.matches || transicion) return;
+    const inactivas = [...escenas.entries()]
+      .filter(([nombre]) => nombre !== ambiente)
+      .map(([, escena]) => escena);
+    if (!inactivas.length) return;
+
+    for (const escena of inactivas) {
+      escena.setAttribute('data-precalentando', '');
+    }
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        for (const escena of inactivas) {
+          escena.removeAttribute('data-precalentando');
+        }
+      });
+    });
+  }
+
+  function medirEscena() {
+    const rectPortada = portada.getBoundingClientRect();
+    const rectApellido = apellido.getBoundingClientRect();
+    const radioBase = (onda.offsetWidth || 512) / 2;
+    const mediciones = [...letras, ...reflejos].map(elemento => {
+      const rect = elemento.getBoundingClientRect();
+      return { elemento, x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+    });
+    return { rectPortada, rectApellido, radioBase, mediciones };
   }
 
   function fijarAmbiente() {
@@ -155,32 +198,27 @@
       transicion = null;
     }
 
+    portada.removeAttribute('data-en-transicion');
     for (const [nombre, escena] of escenas) {
       escena.toggleAttribute('data-escena-visible', nombre === ambiente);
       escena.removeAttribute('data-escena-entrante');
+      escena.removeAttribute('data-precalentando');
     }
     onda.removeAttribute('data-onda-activa');
   }
 
-  function medirElementos() {
-    return [...letras, ...acentos, ...reflejos].map(elemento => {
-      const rect = elemento.getBoundingClientRect();
-      return { elemento, x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
-    });
-  }
-
   function llegadaOnda(distancia, radio, duracion) {
     const avance = Math.min(distancia / radio, 1);
-    const i = recorrido.findIndex(([tiempo, radioTramo], paso) => paso > 0 && avance <= radioTramo);
+    const i = recorrido.findIndex(([, radioTramo], paso) => paso > 0 && avance <= radioTramo);
     const [tiempoInicio, radioInicio] = recorrido[i - 1];
     const [tiempoFin, radioFin] = recorrido[i];
     const parte = (avance - radioInicio) / (radioFin - radioInicio);
     return (tiempoInicio + (tiempoFin - tiempoInicio) * parte) * duracion;
   }
 
-  function animarCursorLinux(mediciones, duracion) {
+  function animarCursorLinux(mediciones, duracion, rectApellido) {
     const letrasApellido = mediciones.filter(({ elemento }) => elemento.dataset.triLetra === 'apellido');
-    const rect = apellido.getBoundingClientRect();
+    if (!letrasApellido.length) return null;
     const demora = duracion * .19;
     const recorridoCursor = duracion * .62;
     const paso = recorridoCursor / letrasApellido.length;
@@ -189,7 +227,7 @@
       tiempos.set(elemento, demora + paso * indice);
       return {
         offset: indice / letrasApellido.length,
-        transform: `translate(${x - rect.left}px, ${y - rect.top}px) translate(-50%, -50%)`,
+        transform: `translate3d(${x - rectApellido.left}px, ${y - rectApellido.top}px, 0) translate(-50%, -50%)`,
         opacity: .94,
         easing: 'steps(1, end)',
       };
@@ -201,99 +239,117 @@
     return { tiempos, animacion };
   }
 
-  function animarLetra(elemento, sistema, colores, opciones) {
-    const esApellido = elemento.dataset.triLetra === 'apellido';
-    const inicio = esApellido ? colores.anterior : '#f7f7fd';
-    const final = esApellido ? colores.nuevo : '#f7f7fd';
-    const enReposo = { transform: 'none', textShadow: '0 0 0 transparent' };
-    let centro = { transform: 'translateY(-.1em)', textShadow: `0 0 .16em ${colores.nuevo}`, offset: .34 };
+  function animarLetra(elemento, sistema, opciones) {
+    let pico = .34;
+    let transformPico = 'translate3d(0, -.1em, 0)';
     let easing = 'ease-out';
 
     if (sistema === 'windows') {
-      centro = { transform: 'translate(-.11em, .045em) scaleX(.93)',
-        textShadow: `0 0 .16em ${colores.nuevo}`, offset: .28 };
+      pico = .28;
+      transformPico = 'translate3d(-.11em, .045em, 0) scaleX(.93)';
       easing = 'cubic-bezier(.3, .15, .25, 1)';
     } else if (sistema === 'linux') {
-      centro = { ...enReposo, textShadow: '0 0 .28em #ffc785', offset: .25 };
+      pico = .25;
+      transformPico = 'translate3d(0, -.045em, 0)';
     } else if (sistema === 'mac') {
-      centro = { transform: 'translateY(-.16em) scale(1.055)',
-        textShadow: '0 0 .34em #ffc1d9', offset: .45 };
+      pico = .45;
+      transformPico = 'translate3d(0, -.16em, 0) scale(1.055)';
       easing = 'cubic-bezier(.42, 0, .36, 1)';
     }
 
-    return elemento.animate([
-      { ...enReposo, color: inicio },
-      { ...centro, color: colores.nuevo },
-      { ...enReposo, color: final },
-    ], { ...opciones, easing, fill: 'backwards' });
+    const animaciones = [
+      elemento.animate([
+        { transform: 'translate3d(0, 0, 0)' },
+        { transform: transformPico, offset: pico },
+        { transform: 'translate3d(0, 0, 0)' },
+      ], { ...opciones, easing }),
+    ];
+
+    try {
+      animaciones.push(
+        elemento.animate([
+          { opacity: 0 },
+          { opacity: .95, offset: pico },
+          { opacity: 0 },
+        ], { ...opciones, easing, pseudoElement: '::after' })
+      );
+    } catch {}
+
+    return animaciones;
   }
 
-  function animarReaccion(mediciones, punto, radio, duracion, colores, sistema) {
-    const cursor = sistema === 'linux' ? animarCursorLinux(mediciones, duracion) : null;
+  function animarReaccion(mediciones, punto, radio, duracion, sistema, rectApellido) {
+    const cursor = sistema === 'linux' ? animarCursorLinux(mediciones, duracion, rectApellido) : null;
     const centros = sistema === 'windows'
       ? mediciones.filter(({ elemento }) => elemento.dataset.triLetra).map(({ x }) => x)
       : [];
-    const inicioBarrido = Math.min(...centros);
-    const anchoBarrido = Math.max(...centros) - inicioBarrido;
+    const inicioBarrido = centros.length ? Math.min(...centros) : 0;
+    const anchoBarrido = centros.length ? Math.max(...centros) - inicioBarrido : 1;
 
-    const efectos = mediciones.map(({ elemento, x, y }) => {
+    const efectos = [];
+    for (const { elemento, x, y } of mediciones) {
       const dx = x - punto.x;
       const dy = y - punto.y;
-      const llegada = Math.min(llegadaOnda(Math.hypot(dx, dy), radio, duracion), duracion - 145);
-      const opciones = { delay: llegada, duration: Math.min(320, duracion - llegada), easing: 'ease-out' };
+      const llegada = Math.max(0, Math.min(llegadaOnda(Math.hypot(dx, dy), radio, duracion), duracion - 150));
+      const opciones = { delay: llegada, duration: Math.max(140, Math.min(320, duracion - llegada)), easing: 'ease-out' };
 
       if (elemento.dataset.triLetra) {
         if (sistema === 'windows') {
           const progreso = (x - inicioBarrido) / Math.max(anchoBarrido, 1);
           opciones.delay = duracion * (.13 + .53 * progreso);
-          opciones.duration = Math.min(255, duracion - opciones.delay);
+          opciones.duration = Math.max(140, Math.min(255, duracion - opciones.delay));
         } else if (cursor?.tiempos.has(elemento)) {
           opciones.delay = cursor.tiempos.get(elemento);
-          opciones.duration = Math.min(175, duracion - opciones.delay);
+          opciones.duration = Math.max(130, Math.min(175, duracion - opciones.delay));
         } else if (sistema === 'mac') {
-          opciones.duration = Math.min(430, duracion - llegada);
+          opciones.duration = Math.max(160, Math.min(430, duracion - llegada));
         }
-        return animarLetra(elemento, sistema, colores, opciones);
-      }
-
-      const propiedad = elemento.dataset.triColor;
-      if (propiedad) {
-        return elemento.animate([
-          { [propiedad]: colores.anterior },
-          { [propiedad]: colores.nuevo },
-        ], { ...opciones, fill: 'backwards' });
+        efectos.push(...animarLetra(elemento, sistema, opciones));
+        continue;
       }
 
       elemento.style.setProperty('--tri-ang-reflejo', `${Math.atan2(dy, dx)}rad`);
-      return elemento.animate([
-        { opacity: 0, transform: 'scale(.94)' },
-        { opacity: .68, transform: 'scale(1)', offset: .32 },
-        { opacity: 0, transform: 'scale(1.045)' },
-      ], opciones);
-    });
+      efectos.push(
+        elemento.animate([
+          { opacity: 0, transform: 'scale(.94)' },
+          { opacity: .68, transform: 'scale(1)', offset: .32 },
+          { opacity: 0, transform: 'scale(1.045)' },
+        ], opciones)
+      );
+    }
     if (cursor) efectos.push(cursor.animacion);
     return efectos;
   }
 
   function cambiarAmbiente(destino, punto, nombre = '') {
     if (destino === ambiente) return;
-    // La última selección queda como base si se pulsa otro cuadro durante la onda.
-    fijarAmbiente();
-    const rect = portada.getBoundingClientRect();
-    const x = punto.x - rect.left;
-    const y = punto.y - rect.top;
+
+    // Fase 1 (LECTURA PURA): leer geometría antes de mutar el DOM.
+    const { rectPortada, rectApellido, radioBase, mediciones } = medirEscena();
+    const x = punto.x - rectPortada.left;
+    const y = punto.y - rectPortada.top;
     const siguiente = escenas.get(destino);
-    const dentro = x >= 0 && x <= rect.width && y >= 0 && y <= rect.height;
-    const animar = dentro && activo && !reduce.matches && typeof siguiente.animate === 'function';
-    const anterior = animar ? getComputedStyle(portada).getPropertyValue('--tri-accent').trim() : '';
-    const mediciones = animar ? medirElementos() : [];
+    const dentro = x >= 0 && x <= rectPortada.width && y >= 0 && y <= rectPortada.height;
+    const animar = dentro && activo && !reduce.matches && typeof siguiente?.animate === 'function';
+
+    // Fase 2 (ESCRITURA PURA): cancelar intro o transición previa y actualizar atributos en bloque.
+    if (timerIntro) {
+      window.clearTimeout(timerIntro);
+      timerIntro = 0;
+    }
+    portada.removeAttribute('data-intro');
+    fijarAmbiente();
+    if (puntero.raf) {
+      window.cancelAnimationFrame(puntero.raf);
+      puntero.raf = 0;
+    }
 
     ambiente = destino;
     portada.dataset.modo = ambiente;
+    invalidarMarcos();
     for (const boton of entornos) {
       boton.setAttribute('aria-pressed', String(boton.dataset.entorno === ambiente));
     }
-
     aviso.textContent = ambiente === 'mixto' ? aviso.dataset.mixto : `${aviso.dataset.mensaje}: ${nombre}.`;
 
     if (!animar) {
@@ -301,54 +357,96 @@
       return;
     }
 
-    /* En movil: fundido GPU limpio sin clip-path circular, sin anillo gigante ni 30 letras animadas */
-    if (movilLigero()) {
-      siguiente.setAttribute('data-escena-entrante', '');
-      const revelado = siguiente.animate(
-        [{ opacity: 0 }, { opacity: 1 }],
-        { duration: 320, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'both' }
-      );
-      transicion = { revelado, efectos: [] };
-      revelado.onfinish = () => fijarAmbiente();
-      return;
-    }
-
-    const radio = Math.hypot(Math.max(x, rect.width - x), Math.max(y, rect.height - y)) + 36;
-    const dimension = `${radio * 2}px`;
-    Object.assign(onda.style, { left: `${x}px`, top: `${y}px`, width: dimension, height: dimension });
+    portada.setAttribute('data-en-transicion', '');
     siguiente.setAttribute('data-escena-entrante', '');
     onda.setAttribute('data-onda-activa', '');
 
-    const centro = `at ${x}px ${y}px`;
-    const duracion = Math.max(720, Math.min(1080, radio * .88));
-    const ritmo = { duration: duracion, easing: 'linear', fill: 'both' };
-    const revelado = siguiente.animate(recorrido.map(([offset, avance]) => ({
-      offset, clipPath: `circle(${radio * avance}px ${centro})`,
-    })), ritmo);
-    const opacidades = [.86, 1, .62, 0];
-    const anillo = onda.animate(recorrido.map(([offset, avance], i) => ({
-      offset, transform: `scale(${Math.max(.006, avance)})`, opacity: opacidades[i],
-    })), ritmo);
-    const nuevo = getComputedStyle(portada).getPropertyValue('--tri-accent').trim();
+    const radio = Math.hypot(Math.max(x, rectPortada.width - x), Math.max(y, rectPortada.height - y)) + 36;
+    const duracion = Math.max(640, Math.min(920, radio * .78));
+    const ox = x.toFixed(1);
+    const oy = y.toFixed(1);
+
+    const revelado = siguiente.animate(
+      [
+        { opacity: 0, offset: 0 },
+        { opacity: .18, offset: .18 },
+        { opacity: .94, offset: .72 },
+        { opacity: 1, offset: 1 },
+      ],
+      { duration: duracion, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'both' }
+    );
+
+    const anillo = onda.animate(
+      recorrido.map(([offset, avance], i) => ({
+        offset,
+        transform: `translate3d(${ox}px, ${oy}px, 0) translate(-50%, -50%) scale(${Math.max(.015, (radio * avance) / radioBase).toFixed(4)})`,
+        opacity: opacidadesOnda[i],
+      })),
+      { duration: duracion, easing: 'linear', fill: 'both' }
+    );
+
     transicion = {
       revelado,
-      efectos: [anillo, ...animarReaccion(mediciones, punto, radio, duracion, { anterior, nuevo }, destino)],
+      efectos: [anillo, ...animarReaccion(mediciones, punto, radio, duracion, destino, rectApellido)],
     };
     revelado.onfinish = () => fijarAmbiente();
   }
 
-  for (const ventana of entornos) {
-    let temporizadorToque = 0;
-    ventana.addEventListener('pointerdown', evento => {
-      if (!activo || evento.pointerType !== 'touch') return;
-      const marco = ventana.getBoundingClientRect();
-      if (!marco.width || !marco.height) return;
-      ventana.style.setProperty('--brillo-x', `${100 * (evento.clientX - marco.left) / marco.width}%`);
-      ventana.style.setProperty('--brillo-y', `${100 * (evento.clientY - marco.top) / marco.height}%`);
-      ventana.setAttribute('data-toque', '');
-      window.clearTimeout(temporizadorToque);
-      temporizadorToque = window.setTimeout(() => ventana.removeAttribute('data-toque'), 260);
+  /* Destello especular en tarjetas por GPU (translate3d en rAF con rect cacheado). */
+  function vincularDestelloTarjeta(tarjeta) {
+    let rect = null;
+    let raf = 0;
+    let px = 0;
+    let py = 0;
+    let timerToque = 0;
+
+    invalidadoresDestello.push(() => { rect = null; });
+
+    function aplicarDestello() {
+      raf = 0;
+      tarjeta.style.setProperty('--brillo-px', `${px.toFixed(1)}px`);
+      tarjeta.style.setProperty('--brillo-py', `${py.toFixed(1)}px`);
+    }
+
+    tarjeta.addEventListener('pointerenter', evento => {
+      if (!activo || reduce.matches || evento.pointerType === 'touch') return;
+      rect = tarjeta.getBoundingClientRect();
     }, { passive: true });
+
+    tarjeta.addEventListener('pointermove', evento => {
+      if (!activo || reduce.matches || evento.pointerType === 'touch') return;
+      if (!rect) rect = tarjeta.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const sx = (tarjeta.offsetWidth || rect.width) / rect.width;
+      const sy = (tarjeta.offsetHeight || rect.height) / rect.height;
+      px = (evento.clientX - rect.left) * sx;
+      py = (evento.clientY - rect.top) * sy;
+      if (!raf) raf = window.requestAnimationFrame(aplicarDestello);
+    }, { passive: true });
+
+    tarjeta.addEventListener('pointerleave', () => {
+      rect = null;
+      if (raf) {
+        window.cancelAnimationFrame(raf);
+        raf = 0;
+      }
+    }, { passive: true });
+
+    tarjeta.addEventListener('pointerdown', evento => {
+      if (!activo || reduce.matches || evento.pointerType !== 'touch') return;
+      const marco = tarjeta.getBoundingClientRect();
+      if (!marco.width || !marco.height) return;
+      px = evento.clientX - marco.left;
+      py = evento.clientY - marco.top;
+      aplicarDestello();
+      tarjeta.setAttribute('data-toque', '');
+      window.clearTimeout(timerToque);
+      timerToque = window.setTimeout(() => tarjeta.removeAttribute('data-toque'), 320);
+    }, { passive: true });
+  }
+
+  for (const ventana of entornos) {
+    vincularDestelloTarjeta(ventana);
 
     ventana.addEventListener('click', evento => {
       const origen = ventana.getBoundingClientRect();
@@ -363,40 +461,54 @@
       }
       cambiarAmbiente(destino, punto, nombre);
     });
-    ventana.addEventListener('pointermove', evento => {
-      if (!activo || evento.pointerType === 'touch') return;
-      const marco = ventana.getBoundingClientRect();
-      ventana.style.setProperty('--brillo-x', `${100 * (evento.clientX - marco.left) / marco.width}%`);
-      ventana.style.setProperty('--brillo-y', `${100 * (evento.clientY - marco.top) / marco.height}%`);
-    });
-
-    ventana.addEventListener('pointerleave', () => {
-      ventana.style.removeProperty('--brillo-x');
-      ventana.style.removeProperty('--brillo-y');
-    });
   }
 
+  portada.addEventListener('pointerenter', evento => {
+    if (evento.pointerType === 'touch') return;
+    marcoPortada = portada.getBoundingClientRect();
+  }, { passive: true });
+
   portada.addEventListener('pointermove', evento => {
-    if (!activo || !visible || reduce.matches || evento.pointerType === 'touch' || movilLigero()) return;
-    const marco = portada.getBoundingClientRect();
-    if (!marco.width || !marco.height) return;
-    const rx = Math.max(0, Math.min(1, (evento.clientX - marco.left) / marco.width));
-    const ry = Math.max(0, Math.min(1, (evento.clientY - marco.top) / marco.height));
+    if (!activo || !visible || transicion || reduce.matches || evento.pointerType === 'touch' || tactil.matches) return;
+    if (!marcoPortada) marcoPortada = portada.getBoundingClientRect();
+    if (!marcoPortada.width || !marcoPortada.height) return;
+    const rx = Math.max(0, Math.min(1, (evento.clientX - marcoPortada.left) / marcoPortada.width));
+    const ry = Math.max(0, Math.min(1, (evento.clientY - marcoPortada.top) / marcoPortada.height));
     puntero.tx = rx * 2 - 1;
     puntero.ty = ry * 2 - 1;
     programarPuntero();
-  });
+  }, { passive: true });
 
-  portada.addEventListener('pointerleave', () => reiniciarPuntero(false));
+  portada.addEventListener('pointerleave', () => {
+    marcoPortada = null;
+    reiniciarPuntero(false);
+  }, { passive: true });
 
   document.addEventListener('click', evento => {
-    if (!evento.detail || evento.target.closest('.tri [data-entorno]')) return;
+    if (!evento.detail || !evento.target.closest('.tri')) return;
+    if (evento.target.closest('.tri [data-entorno], a[href], button, .cabecera, .dock-movil')) return;
     cambiarAmbiente('mixto', { x: evento.clientX, y: evento.clientY });
   }, { capture: true });
+
+  if (grupoEntornos) {
+    grupoEntornos.addEventListener('transitionend', evento => {
+      if (evento.target === grupoEntornos && evento.propertyName === 'transform') invalidarMarcos();
+    }, { passive: true });
+  }
+
+  window.addEventListener('scroll', invalidarMarcos, { passive: true });
+  window.addEventListener('resize', invalidarMarcos, { passive: true });
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(invalidarMarcos).observe(portada);
+  }
 
   reduce.addEventListener('change', evento => {
     activo = !evento.matches;
     if (!activo) {
+      if (timerIntro) {
+        window.clearTimeout(timerIntro);
+        timerIntro = 0;
+      }
       portada.removeAttribute('data-intro');
       fijarAmbiente();
     }
@@ -411,30 +523,47 @@
   }
 
   document.addEventListener('visibilitychange', sincronizar);
-  if (activo) portada.setAttribute('data-intro', '');
+  if (activo) {
+    portada.setAttribute('data-intro', '');
+    timerIntro = window.setTimeout(() => {
+      timerIntro = 0;
+      portada.removeAttribute('data-intro');
+    }, 1850);
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(precalentarEscenas, { timeout: 600 });
+    } else {
+      window.setTimeout(precalentarEscenas, 320);
+    }
+  }
   sincronizar();
 
-  /* Cierre Tri-OS (#contacto): parallax sutil del horizonte y destello tactil/cursor solo en tarjetas */
+  /* Cierre Tri-OS (#contacto): paralaje sutil del horizonte y destello GPU solo en tarjetas */
   const contacto = document.getElementById('contacto');
   if (contacto) {
+    const panoramaContacto = contacto.querySelector('.contacto__panorama');
     const tarjetasContacto = [...contacto.querySelectorAll('.contacto__fila--correo, .contacto__item--linkedin, .contacto__item--github')];
     const pContacto = { x: 0, y: 0, tx: 0, ty: 0, raf: 0 };
     let contactoVisible = false;
+    let marcoContacto = null;
+
+    function aplicarContacto() {
+      if (!panoramaContacto) return;
+      panoramaContacto.style.setProperty('--contacto-mx', pContacto.x.toFixed(4));
+      panoramaContacto.style.setProperty('--contacto-my', pContacto.y.toFixed(4));
+    }
 
     function animarContacto() {
       pContacto.raf = 0;
       pContacto.x += (pContacto.tx - pContacto.x) * .085;
       pContacto.y += (pContacto.ty - pContacto.y) * .085;
-      contacto.style.setProperty('--contacto-mx', pContacto.x.toFixed(4));
-      contacto.style.setProperty('--contacto-my', pContacto.y.toFixed(4));
+      aplicarContacto();
       const pendiente = Math.abs(pContacto.tx - pContacto.x) > .001 || Math.abs(pContacto.ty - pContacto.y) > .001;
       if (pendiente && activo && contactoVisible && !document.hidden && !reduce.matches) {
         pContacto.raf = window.requestAnimationFrame(animarContacto);
       } else if (!pendiente) {
         pContacto.x = pContacto.tx;
         pContacto.y = pContacto.ty;
-        contacto.style.setProperty('--contacto-mx', pContacto.x.toFixed(4));
-        contacto.style.setProperty('--contacto-my', pContacto.y.toFixed(4));
+        aplicarContacto();
       }
     }
 
@@ -454,44 +583,32 @@
       }).observe(contacto);
     }
 
+    window.addEventListener('scroll', () => { marcoContacto = null; }, { passive: true });
+    window.addEventListener('resize', () => { marcoContacto = null; }, { passive: true });
+
+    contacto.addEventListener('pointerenter', evento => {
+      if (evento.pointerType === 'touch') return;
+      marcoContacto = contacto.getBoundingClientRect();
+    }, { passive: true });
+
     contacto.addEventListener('pointermove', evento => {
-      if (!activo || !contactoVisible || reduce.matches || evento.pointerType === 'touch') return;
-      const marco = contacto.getBoundingClientRect();
-      if (!marco.width || !marco.height) return;
-      pContacto.tx = Math.max(-1, Math.min(1, ((evento.clientX - marco.left) / marco.width) * 2 - 1));
-      pContacto.ty = Math.max(-1, Math.min(1, ((evento.clientY - marco.top) / marco.height) * 2 - 1));
+      if (!activo || !contactoVisible || reduce.matches || evento.pointerType === 'touch' || tactil.matches) return;
+      if (!marcoContacto) marcoContacto = contacto.getBoundingClientRect();
+      if (!marcoContacto.width || !marcoContacto.height) return;
+      pContacto.tx = Math.max(-1, Math.min(1, ((evento.clientX - marcoContacto.left) / marcoContacto.width) * 2 - 1));
+      pContacto.ty = Math.max(-1, Math.min(1, ((evento.clientY - marcoContacto.top) / marcoContacto.height) * 2 - 1));
       programarContacto();
-    });
+    }, { passive: true });
 
     contacto.addEventListener('pointerleave', () => {
+      marcoContacto = null;
       pContacto.tx = 0;
       pContacto.ty = 0;
       programarContacto();
-    });
+    }, { passive: true });
 
     for (const tarjeta of tarjetasContacto) {
-      let timer = 0;
-      tarjeta.addEventListener('pointermove', evento => {
-        if (!activo || reduce.matches || evento.pointerType === 'touch') return;
-        const marco = tarjeta.getBoundingClientRect();
-        if (!marco.width || !marco.height) return;
-        tarjeta.style.setProperty('--brillo-x', `${100 * (evento.clientX - marco.left) / marco.width}%`);
-        tarjeta.style.setProperty('--brillo-y', `${100 * (evento.clientY - marco.top) / marco.height}%`);
-      });
-      tarjeta.addEventListener('pointerdown', evento => {
-        if (!activo || reduce.matches || evento.pointerType !== 'touch') return;
-        const marco = tarjeta.getBoundingClientRect();
-        if (!marco.width || !marco.height) return;
-        tarjeta.style.setProperty('--brillo-x', `${100 * (evento.clientX - marco.left) / marco.width}%`);
-        tarjeta.style.setProperty('--brillo-y', `${100 * (evento.clientY - marco.top) / marco.height}%`);
-        tarjeta.setAttribute('data-toque', '');
-        window.clearTimeout(timer);
-        timer = window.setTimeout(() => tarjeta.removeAttribute('data-toque'), 260);
-      }, { passive: true });
-      tarjeta.addEventListener('pointerleave', () => {
-        tarjeta.style.removeProperty('--brillo-x');
-        tarjeta.style.removeProperty('--brillo-y');
-      });
+      vincularDestelloTarjeta(tarjeta);
     }
   }
 

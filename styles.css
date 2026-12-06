@@ -308,8 +308,8 @@ a:hover {
   background: var(--superficie-mica-fuerte);
   border-bottom-color: var(--borde-luz);
   box-shadow: inset 0 -1px 0 rgb(255 255 255 / 4%), 0 12px 32px -24px rgb(2 6 14 / 85%);
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(10px) saturate(120%);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
 }
 
 .cabecera__marca {
@@ -638,15 +638,11 @@ html.no-js .hero {
 
 @keyframes derivarContacto {
   0% {
-    transform: translate3d(-0.8%, 0.35%, 0) scale(1.05);
-  }
-
-  50% {
-    transform: translate3d(0.25%, -0.4%, 0) scale(1.07);
+    translate: 0 0;
   }
 
   100% {
-    transform: translate3d(0.8%, 0.25%, 0) scale(1.06);
+    translate: -1.8% 1.1%;
   }
 }
 
@@ -743,12 +739,21 @@ html.no-js .hero {
     animation: derivar 26s ease-in-out infinite alternate-reverse;
   }
 
-  .seccion--contacto .seccion__fondo:where(:not(.fondo--fuera)) svg {
-    animation: derivarContacto 22s ease-in-out infinite alternate;
+  .seccion--contacto .seccion__fondo:where(:not(.fondo--fuera)) :is(.contacto__capa--azul, .contacto__capa--coral) {
+    animation: derivarContacto 13s ease-in-out infinite alternate;
+  }
+
+  .seccion--contacto .seccion__fondo:where(:not(.fondo--fuera)) .contacto__capa--coral {
+    animation-duration: 16s;
+    animation-direction: alternate-reverse;
   }
 
   :where(.seccion--certificaciones .seccion__fondo:not(.fondo--fuera)) .certificaciones__puente--agua {
     filter: url("#filtro-agua-bahia") sepia(0.06) hue-rotate(-10deg) saturate(1.08);
+  }
+
+  :where(.seccion--certificaciones .seccion__fondo:not(.fondo--fuera)) .bahia-ola {
+    will-change: transform;
   }
 
   :where(.seccion--certificaciones .seccion__fondo:not(.fondo--fuera)) .bahia-ola--1 {
@@ -1362,8 +1367,8 @@ html.no-js .hero {
   border-radius: var(--radius-lg);
   background: linear-gradient(155deg, rgb(16 27 50 / 82%), rgb(10 17 34 / 90%));
   box-shadow: var(--luz-especular), var(--sombra-superficie);
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   margin-bottom: clamp(1.25rem, 2.2vw, 1.75rem);
   transition: border-color var(--transicion-rapida), box-shadow var(--transicion-rapida);
 }
@@ -1434,8 +1439,8 @@ html.no-js .hero {
   border-radius: var(--radius-lg);
   background: var(--superficie-mica);
   box-shadow: var(--luz-especular-suave), var(--sombra-superficie);
-  backdrop-filter: blur(18px) saturate(135%);
-  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   transition: border-color var(--transicion-rapida), transform var(--transicion-rapida), box-shadow var(--transicion-rapida);
 }
 
@@ -1720,10 +1725,9 @@ html.no-js .hero {
 .sobre-mi__arte::before {
   content: "";
   position: absolute;
-  inset: 10% 14%;
+  inset: 2% 6%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgb(240 100 68 / 22%) 0%, rgb(168 54 78 / 12%) 46%, transparent 74%);
-  filter: blur(22px);
+  background: radial-gradient(circle, rgb(240 100 68 / 20%) 0%, rgb(168 54 78 / 11%) 38%, rgb(168 54 78 / 4%) 58%, transparent 74%);
   pointer-events: none;
 }
 
@@ -1745,8 +1749,8 @@ html.no-js .hero {
   border-radius: var(--radius-lg);
   background: linear-gradient(155deg, rgb(41 20 39 / 84%), rgb(26 13 28 / 90%));
   box-shadow: inset 0 1px 0 rgb(255 224 180 / 12%), var(--sombra-superficie);
-  backdrop-filter: blur(16px) saturate(125%);
-  -webkit-backdrop-filter: blur(16px) saturate(125%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .habilidades__titulo {
@@ -1882,7 +1886,6 @@ html.no-js .hero {
 
 .certificaciones__agua .bahia-ola {
   transform-box: view-box;
-  will-change: transform;
 }
 
 .seccion--certificaciones .seccion__cabecera {
@@ -1912,8 +1915,8 @@ html.no-js .hero {
   border-radius: 18px;
   background: var(--finder-superficie);
   box-shadow: inset 0 1px 0 rgb(255 245 240 / 10%), var(--sombra-elevada);
-  backdrop-filter: blur(18px) saturate(125%);
-  -webkit-backdrop-filter: blur(18px) saturate(125%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   overflow: hidden;
 }
 
@@ -2169,9 +2172,6 @@ html.no-js .hero {
 /* ---------- Contacto (Cierre Tri-OS sincronizado con #inicio) ---------- */
 
 .seccion--contacto {
-  --contacto-mx: 0;
-  --contacto-my: 0;
-
   display: flex;
   align-items: center;
   min-height: clamp(34rem, 66dvh, 42rem);
@@ -2185,6 +2185,8 @@ html.no-js .hero {
 }
 
 .contacto__panorama {
+  --contacto-mx: 0;
+  --contacto-my: 0;
   position: absolute;
   inset: 0;
   overflow: hidden;
@@ -2194,12 +2196,11 @@ html.no-js .hero {
 .contacto__capa {
   position: absolute;
   display: block;
-  will-change: transform;
 }
 
 .contacto__capa--azul {
   inset: -28% -14% 48% 12%;
-  transform: translate3d(calc(var(--contacto-mx) * -32px), calc(var(--contacto-my) * -20px), 0) rotate(-17deg);
+  transform: rotate(-17deg);
   border-radius: 34% 26% 52% 42% / 36% 32% 66% 48%;
   border-bottom: 1px solid #a9ddff78;
   background:
@@ -2207,16 +2208,14 @@ html.no-js .hero {
     linear-gradient(158deg, #101d3b 16%, #1f2a5755 46%, #283f8978 72%, #3380c548);
   box-shadow:
     inset 0 -1rem 3rem #73aaff48,
-    0 .75rem 0 -.12rem #79b1f224,
-    0 2.2rem 0 -.55rem #596ebf22,
-    0 3.8rem 0 -1.05rem #6768b51c;
+    0 1.2rem 0 -.32rem #6b99e024;
   mask-image: linear-gradient(108deg, transparent 4%, #000 32% 84%, #0004 100%);
   -webkit-mask-image: linear-gradient(108deg, transparent 4%, #000 32% 84%, #0004 100%);
 }
 
 .contacto__capa--ciruela {
   inset: 6% -12% 2% 4%;
-  transform: translate3d(calc(var(--contacto-mx) * 20px), calc(var(--contacto-my) * 14px), 0) rotate(-15deg);
+  transform: rotate(-15deg);
   background:
     repeating-radial-gradient(ellipse at 74% 46%,
       transparent 0 1.25rem, #eeabde2b 1.3rem 1.35rem, transparent 1.4rem 1.78rem),
@@ -2230,7 +2229,7 @@ html.no-js .hero {
   bottom: -28%;
   width: 108%;
   height: 68%;
-  transform: translate3d(calc(var(--contacto-mx) * 38px), calc(var(--contacto-my) * 24px), 0) rotate(-19deg);
+  transform: rotate(-19deg);
   border-radius: 56% 36% 44% 24% / 62% 40% 56% 32%;
   border-top: 1px solid #ffd2ba9e;
   background:
@@ -2238,11 +2237,21 @@ html.no-js .hero {
     linear-gradient(166deg, #db819bd4, #9b527e92 26%, #57345b72 54%, #2d213d);
   box-shadow:
     inset 0 .75rem 3rem #ffbea859,
-    0 -.82rem 0 -.24rem #ffb5ad3a,
-    0 -2.2rem 0 -.54rem #c577ab3c,
-    0 -4.1rem 0 -.96rem #896abc32;
+    0 -1.35rem 0 -.42rem #cf85ad38;
   mask-image: linear-gradient(104deg, transparent 4%, #000a 28%, #000 54%);
   -webkit-mask-image: linear-gradient(104deg, transparent 4%, #000a 28%, #000 54%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .contacto__capa--azul {
+    transform: translate3d(calc(var(--contacto-mx) * -32px), calc(var(--contacto-my) * -20px), 0) rotate(-17deg);
+  }
+  .contacto__capa--ciruela {
+    transform: translate3d(calc(var(--contacto-mx) * 20px), calc(var(--contacto-my) * 14px), 0) rotate(-15deg);
+  }
+  .contacto__capa--coral {
+    transform: translate3d(calc(var(--contacto-mx) * 38px), calc(var(--contacto-my) * 24px), 0) rotate(-19deg);
+  }
 }
 
 .seccion--contacto .seccion__fondo::after {
@@ -2369,8 +2378,6 @@ html.no-js .hero {
 .contacto__fila--correo,
 .contacto__item--linkedin,
 .contacto__item--github {
-  --brillo-x: 72%;
-  --brillo-y: 28%;
   --canal-acento: #9fd9ff;
 
   position: relative;
@@ -2378,12 +2385,12 @@ html.no-js .hero {
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--canal-acento), transparent 72%);
   border-radius: 1.05rem;
-  background: linear-gradient(150deg, rgb(16 24 44 / 78%), rgb(10 15 30 / 90%));
+  background: linear-gradient(150deg, rgb(16 24 44 / 82%), rgb(10 15 30 / 92%));
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 12%),
     0 18px 36px -24px rgb(2 6 14 / 92%);
-  backdrop-filter: blur(16px) saturate(130%);
-  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   transition: border-color var(--transicion-rapida), box-shadow var(--transicion-rapida), transform var(--transicion-rapida);
 }
 
@@ -2400,12 +2407,16 @@ html.no-js .hero {
 .contacto__item--github::after {
   content: "";
   position: absolute;
-  inset: 0;
+  left: 0;
+  top: 0;
+  width: 16rem;
+  height: 16rem;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(ellipse at var(--brillo-x) var(--brillo-y),
+  background: radial-gradient(circle,
     color-mix(in srgb, var(--canal-acento), #ffffff 22%) 0%,
-    transparent 62%);
+    transparent 68%);
+  transform: translate3d(var(--brillo-px, 9rem), var(--brillo-py, 2.5rem), 0) translate(-50%, -50%);
   opacity: 0.1;
   transition: opacity 0.22s ease;
 }
@@ -3201,7 +3212,7 @@ html.visor-abierto {
     -webkit-backdrop-filter: blur(8px);
   }
 
-  /* Rendimiento movil: evita saturacion GPU por blurs apilados, filtros SVG y derivas continuas */
+  /* Rendimiento movil: aligera blurs apilados y filtro de desplazamiento SVG conservando todas las animaciones */
   .cabecera {
     background: rgb(11 14 22 / 90%);
     backdrop-filter: blur(8px);
@@ -3266,36 +3277,19 @@ html.visor-abierto {
   .contacto__fila--correo[data-toque]::after,
   .contacto__item--linkedin[data-toque]::after,
   .contacto__item--github[data-toque]::after {
-    opacity: 0.2;
+    opacity: 0.28;
   }
 
   .sobre-mi__arte::before {
-    filter: none;
-    opacity: 0.55;
+    opacity: 0.72;
   }
 
   .penguino {
     filter: none;
   }
 
-  .hero__fondo svg,
-  .seccion--proyectos .seccion__fondo svg,
-  .seccion--sobre-mi .seccion__fondo svg,
-  .seccion--contacto .seccion__fondo svg,
-  .bahia-ola--1,
-  .bahia-ola--2,
-  .bahia-ola--3,
-  .certificaciones__curva {
-    animation: none !important;
-  }
-
   .certificaciones__puente--agua {
     filter: sepia(0.06) hue-rotate(-10deg) saturate(1.04) !important;
-  }
-
-  .contacto__capa,
-  .certificaciones__curva {
-    will-change: auto;
   }
 
   .dock-movil__lista {

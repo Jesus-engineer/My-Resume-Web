@@ -53,9 +53,13 @@
   height: auto;
   aspect-ratio: 1;
   object-fit: cover;
+  filter: brightness(.94) contrast(1.04) saturate(.98);
   border: 1px solid color-mix(in srgb, var(--tri-accent), transparent 35%);
   border-radius: .85rem;
-  transition: border-color .36s ease;
+  box-shadow:
+    0 10px 24px -12px rgb(2 6 18 / 82%),
+    0 0 22px -8px color-mix(in srgb, var(--tri-accent), transparent 54%);
+  transition: border-color .36s ease, box-shadow .36s ease;
 }
 
 .tri__rol,
@@ -72,6 +76,10 @@
 .tri__ubicacion {
   color: #aeb9d0;
   margin-top: .19rem;
+}
+
+.tri__estado-inline {
+  display: none;
 }
 
 .tri__titulo {
@@ -167,12 +175,71 @@
   background: #f5f7ff;
 }
 
+.tri__flecha-cta {
+  width: .92rem;
+  height: .92rem;
+  rotate: 90deg;
+  transition: translate .22s var(--curva-estandar);
+}
+
+.tri__acciones .boton--primario:is(:hover, :focus-visible) .tri__flecha-cta {
+  translate: 3px 0;
+}
+
+.cabecera__enlace--inicio::after {
+  transition: opacity var(--transicion-rapida), transform var(--transicion-rapida), background-color .36s ease, box-shadow .36s ease;
+}
+
+body:has(.tri[data-modo="windows"]) .cabecera__enlace--inicio {
+  --acento-nav: #9fd9ff;
+}
+
+body:has(.tri[data-modo="linux"]) .cabecera__enlace--inicio {
+  --acento-nav: #ffc48c;
+}
+
+body:has(.tri[data-modo="mac"]) .cabecera__enlace--inicio {
+  --acento-nav: #ffd4de;
+}
+
 .tri__acciones .boton--secundario {
   color: #f1f4ff;
   background: #121827;
   border-color: #a4b4d451;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
+}
+
+.tri__redes {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+}
+
+.tri__red {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.85rem;
+  min-height: 2.85rem;
+  border: 1px solid #a4b4d440;
+  border-radius: var(--radius-sm);
+  background: #121827cc;
+  color: #d6e0f5;
+  text-decoration: none;
+  transition: color .2s ease, border-color .24s ease, background-color .24s ease, transform .2s var(--curva-estandar);
+}
+
+.tri__red .icono {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.tri__red:is(:hover, :focus-visible) {
+  color: #ffffff;
+  border-color: color-mix(in srgb, var(--tri-accent), transparent 32%);
+  background: #1a243b;
+  transform: translateY(-1px);
 }
 
 .tri__entornos {
@@ -284,6 +351,7 @@
   font-size: .78rem;
   font-weight: 550;
   background: linear-gradient(0deg, #090b1b8f, transparent);
+  transition: opacity .26s ease;
 }
 
 .tri__imagen {
@@ -333,6 +401,19 @@
   color: #c6cce1;
   font-size: .875rem;
   line-height: 1.4;
+  transition: opacity .4s ease;
+}
+
+.tri__instruccion-movil {
+  display: none;
+}
+
+.tri[data-explorado][data-modo="mixto"] .tri__instruccion {
+  opacity: .64;
+}
+
+.tri[data-explorado]:not([data-modo="mixto"]) .tri__instruccion {
+  opacity: .84;
 }
 
 .tri__pie {
@@ -350,12 +431,49 @@
 }
 
 .tri__estado {
-  display: flex;
+  display: inline-flex;
   gap: .48rem;
   align-items: center;
+  min-height: 2.75rem;
+  padding-inline: .2rem;
+  color: #d4dff3;
+  text-decoration: none;
+  transition: color .22s ease;
 }
 
-.tri__estado::before {
+.tri__estado:is(:hover, :focus-visible) {
+  color: #ffffff;
+}
+
+.tri__explorar {
+  display: inline-flex;
+  align-items: center;
+  gap: .44rem;
+  min-height: 2.75rem;
+  padding-inline: .2rem;
+  color: #aebbd4;
+  text-decoration: none;
+  transition: color .22s ease;
+}
+
+.tri__explorar .icono {
+  width: .95rem;
+  height: .95rem;
+  color: var(--tri-accent);
+  rotate: 180deg;
+  transition: translate .24s var(--curva-estandar), color .36s ease;
+}
+
+.tri__explorar:is(:hover, :focus-visible) {
+  color: #ffffff;
+}
+
+.tri__explorar:is(:hover, :focus-visible) .icono {
+  translate: 0 3px;
+}
+
+.tri__estado::before,
+.tri__estado-inline::before {
   content: "";
   width: .4rem;
   aspect-ratio: 1;
@@ -501,38 +619,45 @@
   }
 }
 
-.tri[data-animado] .tri__estado::before {
+.tri[data-animado] :is(.tri__estado, .tri__estado-inline)::before {
   animation: tri-pulso-estado 2.4s ease-in-out infinite;
 }
 
-.tri[data-animado]:not([data-en-pantalla]) .tri__estado::before {
+.tri[data-animado]:not([data-en-pantalla]) :is(.tri__estado, .tri__estado-inline)::before {
   animation-play-state: paused;
 }
 
 @media (max-width: 767px) {
-  body:has(.tri[data-modo="windows"]) .dock-movil__enlace--inicio {
+  body:has(.tri[data-modo="windows"]) .dock-movil__enlace--inicio,
+  body:has(.tri[data-modo="windows"]) .dock-movil:is([data-seccion="inicio"], :not([data-seccion])) {
     --acento-dock: #9fd9ff;
+    --dock-acento: #9fd9ff;
   }
 
-  body:has(.tri[data-modo="linux"]) .dock-movil__enlace--inicio {
+  body:has(.tri[data-modo="linux"]) .dock-movil__enlace--inicio,
+  body:has(.tri[data-modo="linux"]) .dock-movil:is([data-seccion="inicio"], :not([data-seccion])) {
     --acento-dock: #ffc48c;
+    --dock-acento: #ffc48c;
   }
 
-  body:has(.tri[data-modo="mac"]) .dock-movil__enlace--inicio {
+  body:has(.tri[data-modo="mac"]) .dock-movil__enlace--inicio,
+  body:has(.tri[data-modo="mac"]) .dock-movil:is([data-seccion="inicio"], :not([data-seccion])) {
     --acento-dock: #ffd4de;
+    --dock-acento: #ffd4de;
   }
 
   .tri__interior {
     display: flex;
     flex-direction: column;
+    justify-content: center;
     min-height: 100svh;
-    padding-block: calc(var(--alto-cabecera) + .85rem) calc(4.85rem + env(safe-area-inset-bottom));
-    gap: clamp(.95rem, 2.7svh, 1.45rem);
+    padding-block: calc(var(--alto-cabecera) + .85rem) calc(5.15rem + env(safe-area-inset-bottom));
+    gap: clamp(1rem, 2.8svh, 1.5rem);
   }
 
   .tri__contenido {
     padding: 0;
-    margin-top: auto;
+    margin-top: 0;
   }
 
   .tri__perfil {
@@ -546,7 +671,8 @@
     border-color: color-mix(in srgb, var(--tri-accent), transparent 32%);
     box-shadow:
       0 10px 26px -12px rgb(2 6 18 / 88%),
-      0 0 0 1px color-mix(in srgb, var(--tri-accent), transparent 76%);
+      0 0 0 1px color-mix(in srgb, var(--tri-accent), transparent 76%),
+      0 0 22px -8px color-mix(in srgb, var(--tri-accent), transparent 52%);
   }
 
   .tri__rol {
@@ -555,9 +681,27 @@
   }
 
   .tri__ubicacion {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .22rem .5rem;
     font-size: .8125rem;
     color: #bac6dd;
-    margin-top: .12rem;
+    margin-top: .14rem;
+  }
+
+  .tri__estado-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: .32rem;
+    padding: .1rem .5rem;
+    border: 1px solid rgb(153 225 186 / 28%);
+    border-radius: 999px;
+    background: rgb(14 33 30 / 65%);
+    color: #d8f5e5;
+    font-size: .75rem;
+    font-weight: 560;
+    line-height: 1.3;
   }
 
   .tri__titulo {
@@ -607,6 +751,10 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: .62rem;
     margin-top: 1.05rem;
+  }
+
+  .tri__redes {
+    display: none;
   }
 
   .tri__acciones .boton {
@@ -748,23 +896,16 @@
     margin-top: .12rem;
   }
 
-  .tri__pie {
-    width: 100%;
-    justify-content: center;
-    margin-top: auto;
-    padding-top: 0;
-    min-height: auto;
-    border-top: 0;
-    font-size: .8125rem;
+  .tri__instruccion-escritorio {
+    display: none;
   }
 
-  .tri__estado {
-    padding: .36rem .88rem;
-    border: 1px solid rgb(204 218 247 / 16%);
-    border-radius: 999px;
-    background: rgb(11 17 31 / 84%);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 10%);
-    color: #dce4f4;
+  .tri__instruccion-movil {
+    display: inline;
+  }
+
+  .tri__pie {
+    display: none;
   }
 
   html.no-js .tri__interior {
@@ -776,8 +917,9 @@
 (max-width: 767px) and (max-height: 640px) {
   .tri__interior {
     min-height: auto;
-    padding-top: calc(var(--alto-cabecera) + .4rem);
-    gap: .55rem;
+    padding-top: calc(var(--alto-cabecera) + .12rem);
+    padding-bottom: calc(4.2rem + env(safe-area-inset-bottom));
+    gap: .4rem;
   }
 
   .tri__contenido {
@@ -785,12 +927,12 @@
   }
 
   .tri__perfil {
-    margin-bottom: .42rem;
-    gap: .58rem;
+    margin-bottom: .36rem;
+    gap: .55rem;
   }
 
   .tri__perfil img {
-    width: 2.35rem;
+    width: 2.3rem;
     border-radius: .7rem;
   }
 
@@ -800,43 +942,43 @@
   }
 
   .tri__titulo {
-    font-size: 2.15rem;
+    font-size: 2.1rem;
   }
 
   .tri__descripcion {
-    margin-top: .42rem;
-    font-size: .86rem;
-    line-height: 1.38;
+    margin-top: .36rem;
+    font-size: .85rem;
+    line-height: 1.36;
   }
 
   .tri__tecnologias {
-    margin-top: .42rem;
-    gap: .32rem;
+    margin-top: .36rem;
+    gap: .3rem;
     font-size: .75rem;
   }
 
   .tri__tecnologias li {
-    padding: .18rem .55rem;
+    padding: .16rem .52rem;
   }
 
   .tri__acciones {
-    margin-top: .55rem;
-    gap: .45rem;
+    margin-top: .48rem;
+    gap: .42rem;
   }
 
   .tri__acciones .boton {
     min-height: 2.75rem;
-    padding: .45rem .5rem;
+    padding: .42rem .5rem;
     font-size: .8125rem;
   }
 
   .tri__entornos {
-    grid-template-rows: 5.25rem auto auto;
-    gap: .42rem;
+    grid-template-rows: 4.85rem auto auto;
+    gap: .36rem;
   }
 
   .tri__ventana--linux {
-    min-height: 4.25rem;
+    min-height: 3.95rem;
   }
 
   .tri__cabecera {
@@ -871,6 +1013,12 @@
 
   .tri__ventana,
   .tri__acciones .boton,
+  .tri__red,
+  .tri__flecha-cta,
+  .tri__explorar .icono,
+  .tri__instruccion,
+  .tri__leyenda,
+  .tri__perfil img,
   .tri__rol,
   .tri__apellido,
   .tri__tecnologias,
@@ -880,12 +1028,15 @@
 
   .tri__ventana:hover,
   .tri__ventana:active,
-  .tri__acciones .boton:active {
+  .tri__acciones .boton:active,
+  .tri__red:is(:hover, :focus-visible),
+  .tri__acciones .boton--primario:is(:hover, :focus-visible) .tri__flecha-cta,
+  .tri__explorar:is(:hover, :focus-visible) .icono {
     translate: none;
     transform: none;
   }
 
-  .tri[data-animado] .tri__estado::before {
+  .tri[data-animado] :is(.tri__estado, .tri__estado-inline)::before {
     animation: none;
   }
 }
@@ -902,6 +1053,17 @@
   .tri__tecnologias {
     color: #111;
     background: none;
+  }
+
+  .tri__perfil img {
+    filter: none;
+    box-shadow: none;
+  }
+
+  .tri__estado-inline {
+    color: #111;
+    background: none;
+    border-color: #111;
   }
 
   .tri__escenario,
@@ -1534,8 +1696,8 @@
   box-shadow: inset 0 -1.5rem 3.6rem #efadbe42;
 }
 
-/* Paralaje puro por mouse en escritorio, mantenido en ambas escenas para evitar saltos durante la onda. */
-@media (hover: hover) and (pointer: fine) {
+/* Paralaje GPU por puntero en escritorio y giroscopio en móvil, mantenido en ambas escenas sin saltos. */
+@media (prefers-reduced-motion: no-preference) {
   .tri__escena:is([data-escena-visible], [data-escena-entrante]) .tri__panorama-azul {
     transform: translate3d(calc(var(--tri-mx) * -36px), calc(var(--tri-my) * -22px), 0) rotate(-19deg);
   }
@@ -1658,8 +1820,22 @@
     opacity: 1;
   }
 
+  .tri:is([data-modo="windows"], [data-modo="linux"], [data-modo="mac"]) .tri__leyenda {
+    opacity: 0;
+  }
+
   .tri__ventana[aria-pressed="true"] {
     translate: 0 -4px;
+  }
+
+  .tri__ventana[aria-pressed="true"] .tri__cabecera::after {
+    content: "";
+    margin-left: auto;
+    width: .45rem;
+    height: .45rem;
+    border-radius: 50%;
+    background: var(--ventana-acento);
+    box-shadow: 0 0 10px var(--ventana-acento);
   }
 }
 

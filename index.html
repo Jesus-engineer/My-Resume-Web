@@ -28,13 +28,14 @@
   <meta name="twitter:description"
     content="Desarrollador de software especializado en backend con Python, SQL y APIs, e interfaces con React y Flutter. Diseño y construyo sistemas modulares y aplicaciones web.">
   <meta name="twitter:image" content="https://jesus-engineer.github.io/My-Resume-Web/assets/og-image.png">
-  <meta name="twitter:image:alt" content="Jesús David Velásquez Mercado, desarrollador de software backend y full stack">
+  <meta name="twitter:image:alt"
+    content="Jesús David Velásquez Mercado, desarrollador de software backend y full stack">
   <meta name="theme-color" content="#070b14">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="alternate icon" href="assets/favicon.ico" type="image/x-icon">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=tri-gpu-2">
-  <link rel="stylesheet" href="inicio.css?v=18">
+  <link rel="stylesheet" href="styles.css?v=tri-gpu-5">
+  <link rel="stylesheet" href="inicio.css?v=22">
   <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script type="application/ld+json">
@@ -75,8 +76,8 @@
       document.documentElement.classList.add("js");
     })();
   </script>
-  <script src="app.js?v=f884fce199" defer></script>
-  <script src="inicio.js?v=13" defer></script>
+  <script src="app.js?v=dock-2" defer></script>
+  <script src="inicio.js?v=16" defer></script>
 </head>
 
 <body>
@@ -329,11 +330,10 @@
       <div class="tri__interior">
         <div class="tri__contenido">
           <div class="tri__perfil">
-            <img src="assets/foto-224.webp?v=2" width="224" height="224"
-              fetchpriority="high" decoding="async" alt="">
+            <img src="assets/foto-224.webp?v=2" width="224" height="224" fetchpriority="high" decoding="async" alt="">
             <div>
               <p class="tri__rol">Desarrollador backend</p>
-              <p class="tri__ubicacion">Medellín, Colombia</p>
+              <p class="tri__ubicacion">Medellín, Colombia <span class="tri__estado-inline">Disponible</span></p>
             </div>
           </div>
           <h1 class="tri__titulo" id="hero-titulo">
@@ -341,14 +341,20 @@
             <span class="tri__nombre" aria-hidden="true">Jesús David</span>
             <span class="tri__apellido" aria-hidden="true">Velásquez Mercado</span>
           </h1>
-          <p class="tri__descripcion">Diseño <strong>APIs</strong>, modelo <strong>bases de datos</strong> e integro servicios web.</p>
+          <p class="tri__descripcion">Diseño <strong>APIs</strong>, modelo <strong>bases de datos</strong> e integro
+            servicios web.</p>
           <ul class="tri__tecnologias" aria-label="Tecnologías">
             <li>Python</li>
             <li>SQL</li>
             <li>Docker</li>
           </ul>
           <div class="tri__acciones">
-            <a class="boton boton--primario" href="#proyectos">Ver proyectos</a>
+            <a class="boton boton--primario" href="#proyectos">
+              <span>Ver proyectos</span>
+              <svg class="icono tri__flecha-cta" aria-hidden="true" focusable="false">
+                <use href="#icono-flecha" />
+              </svg>
+            </a>
             <a class="boton boton--secundario" href="assets/cv-jesus-velasquez.pdf"
               download="CV-Jesus-David-Velasquez-Mercado.pdf">
               <svg class="icono" aria-hidden="true" focusable="false">
@@ -356,6 +362,20 @@
               </svg>
               Descargar CV
             </a>
+            <div class="tri__redes">
+              <a class="tri__red" href="https://github.com/Jesus-engineer" target="_blank" rel="noopener noreferrer"
+                aria-label="GitHub (abre en una pestaña nueva)">
+                <svg class="icono" aria-hidden="true" focusable="false">
+                  <use href="#icono-github" />
+                </svg>
+              </a>
+              <a class="tri__red" href="https://www.linkedin.com/in/jesus-david-velasquez-mercado-dev" target="_blank"
+                rel="noopener noreferrer" aria-label="LinkedIn (abre en una pestaña nueva)">
+                <svg class="icono" aria-hidden="true" focusable="false">
+                  <use href="#icono-linkedin" />
+                </svg>
+              </a>
+            </div>
           </div>
         </div>
 
@@ -375,7 +395,8 @@
                 </span>
               </span>
               <span class="tri__barra-windows">
-                <i class="tri__inicio-windows"></i><i class="tri__busqueda-windows"></i><i class="tri__archivo-windows"></i>
+                <i class="tri__inicio-windows"></i><i class="tri__busqueda-windows"></i><i
+                  class="tri__archivo-windows"></i>
               </span>
             </span>
             <span class="tri__reflejo" aria-hidden="true"></span>
@@ -384,19 +405,23 @@
 
           <button class="tri__ventana tri__ventana--linux" type="button" data-entorno="linux" aria-pressed="false">
             <span class="tri__cabecera">
-              <svg class="icono" aria-hidden="true" focusable="false"><use href="#icono-tux" /></svg>
+              <svg class="icono" aria-hidden="true" focusable="false">
+                <use href="#icono-tux" />
+              </svg>
               <span>Linux</span>
             </span>
             <span class="tri__terminal" aria-hidden="true">
-              <span class="tri__terminal-linea"><b>~</b> <span data-comando>python -V</span><i></i></span>
-              <span class="tri__terminal-salida" data-salida>Python 3</span>
+              <span class="tri__terminal-linea"><b>~</b> <span data-comando>uvicorn api:app</span><i></i></span>
+              <span class="tri__terminal-salida" data-salida>200 OK · 14ms</span>
             </span>
             <span class="tri__reflejo" aria-hidden="true"></span>
           </button>
 
           <button class="tri__ventana tri__ventana--mac" type="button" data-entorno="mac" aria-pressed="false">
             <span class="tri__cabecera">
-              <svg class="icono" aria-hidden="true" focusable="false"><use href="#icono-apple" /></svg>
+              <svg class="icono" aria-hidden="true" focusable="false">
+                <use href="#icono-apple" />
+              </svg>
               <span>macOS</span>
             </span>
             <span class="tri__imagen tri__imagen--mac" aria-hidden="true">
@@ -411,12 +436,22 @@
             <span class="tri__reflejo" aria-hidden="true"></span>
             <span class="tri__leyenda">Seda y luz coral</span>
           </button>
-          <p class="tri__instruccion">Pulsa un cuadro. Pulsa fuera para volver.</p>
-          <p class="sr-only" role="status" data-tri-estado data-mixto="Ambiente mixto." data-mensaje="Ambiente seleccionado"></p>
+          <p class="tri__instruccion">
+            <span class="tri__instruccion-escritorio">Pulsa un cuadro · Esc o clic fuera para volver</span>
+            <span class="tri__instruccion-movil">Toca un entorno · Toca fuera para volver</span>
+          </p>
+          <p class="sr-only" role="status" data-tri-estado data-mixto="Ambiente mixto."
+            data-mensaje="Ambiente seleccionado"></p>
         </div>
 
         <div class="tri__pie">
-          <p class="tri__estado">Disponible para trabajar</p>
+          <a class="tri__estado" href="#contacto">Disponible para trabajar</a>
+          <a class="tri__explorar" href="#proyectos">
+            <span>Explorar proyectos</span>
+            <svg class="icono" aria-hidden="true" focusable="false">
+              <use href="#icono-flecha" />
+            </svg>
+          </a>
         </div>
       </div>
     </section>
@@ -538,158 +573,35 @@
       <p id="proyectos-estado" class="sr-only" role="status" aria-live="polite"></p>
 
       <div class="proyectos__pista" id="pista-proyectos">
-      <article class="proyecto-destacado revelar" aria-labelledby="proyecto-savio-titulo">
-        <div class="proyecto-destacado__texto">
-          <div class="proyecto-destacado__cabecera">
-            <h3 id="proyecto-savio-titulo">Savio AI</h3>
-            <span class="badge badge--curso">
-              <svg class="icono" aria-hidden="true">
-                <use href="#icono-matraz" />
-              </svg>
-              Investigación aplicada
-            </span>
-          </div>
-          <p class="proyecto__meta">Proyecto académico en equipo de la UTB</p>
-          <p class="proyecto-destacado__descripcion">El equipo desarrolló un prototipo para Savio (Moodle) que usa un modelo de lenguaje pequeño
-            para interpretar puntuaciones de cuestionarios de orientación vocacional, personalidad y estilos de aprendizaje.</p>
-          <dl class="proyecto-ficha">
-            <dt>Mi aporte</dt>
-            <dd>Implementé el backend de inferencia local en Python con Ollama, evalué el modelo cuantizado en CPU
-              e integré tres bloques de cuestionarios en Moodle con Docker.</dd>
-          </dl>
-          <ul class="chips" aria-label="Tecnologías del proyecto">
-            <li class="chip">Python</li>
-            <li class="chip">Ollama</li>
-            <li class="chip">Moodle</li>
-            <li class="chip">Docker</li>
-          </ul>
-          <a class="proyecto__enlace proyecto__enlace--boton"
-            href="https://github.com/ISCOUTB/savio-ai-recommender" target="_blank"
-            rel="noopener noreferrer">
-            <svg class="icono" aria-hidden="true">
-              <use href="#icono-github" />
-            </svg>
-            Ver repositorio
-            <svg class="icono proyecto__enlace-ext" aria-hidden="true">
-              <use href="#icono-externo" />
-            </svg>
-            <span class="sr-only"> en GitHub (abre en una pestaña nueva)</span>
-          </a>
-        </div>
-        <div class="proyecto__visual proyecto__visual--imagen">
-          <img src="assets/proyectos/savio-ai-portada.webp" alt="Ilustración de cuestionarios que pasan por un procesador de IA para generar un informe de orientación"
-            width="1119" height="630" loading="lazy" decoding="async">
-        </div>
-      </article>
-
-      <div class="proyectos__grid">
-        <article class="proyecto proyecto--con-imagen revelar" aria-labelledby="proyecto-sipiit-titulo">
-          <div class="proyecto__cuerpo">
-            <div class="proyecto__cabecera">
-              <h3 id="proyecto-sipiit-titulo">Intelligent IT Incident Prioritization System (SIPIIT)</h3>
-              <span class="badge badge--terminado">
+        <article class="proyecto-destacado revelar" aria-labelledby="proyecto-savio-titulo">
+          <div class="proyecto-destacado__texto">
+            <div class="proyecto-destacado__cabecera">
+              <h3 id="proyecto-savio-titulo">Savio AI</h3>
+              <span class="badge badge--curso">
                 <svg class="icono" aria-hidden="true">
-                  <use href="#icono-check" />
-                </svg>Terminado
+                  <use href="#icono-matraz" />
+                </svg>
+                Investigación aplicada
               </span>
             </div>
-            <p class="proyecto__meta">Proyecto en equipo · <time datetime="2026-02">febrero de 2026</time> -
-              <time datetime="2026-05">mayo de 2026</time></p>
-            <p class="proyecto__descripcion">Desarrollamos una plataforma ITSM para gestionar y priorizar incidentes de TI,
-              con un backend en Python.</p>
+            <p class="proyecto__meta">Proyecto académico en equipo de la UTB</p>
+            <p class="proyecto-destacado__descripcion">El equipo desarrolló un prototipo para Savio (Moodle) que usa un
+              modelo de lenguaje pequeño
+              para interpretar puntuaciones de cuestionarios de orientación vocacional, personalidad y estilos de
+              aprendizaje.</p>
             <dl class="proyecto-ficha">
               <dt>Mi aporte</dt>
-              <dd>Diseñé y construí las pantallas y componentes de la interfaz en Flutter con una arquitectura modular,
-                gestión de estado con Riverpod y navegación por rol con go_router.</dd>
+              <dd>Implementé el backend de inferencia local en Python con Ollama, evalué el modelo cuantizado en CPU
+                e integré tres bloques de cuestionarios en Moodle con Docker.</dd>
             </dl>
             <ul class="chips" aria-label="Tecnologías del proyecto">
-              <li class="chip">Flutter</li>
-              <li class="chip">Dart</li>
-              <li class="chip">Riverpod</li>
-              <li class="chip">go_router</li>
-              <li class="chip">Git</li>
-            </ul>
-            <a class="proyecto__enlace proyecto__enlace--boton"
-              href="https://github.com/Oyhs-co/Intelligent-IT-incident-prioritization-system" target="_blank"
-              rel="noopener noreferrer">
-              <svg class="icono" aria-hidden="true">
-                <use href="#icono-github" />
-              </svg>
-              Ver repositorio
-              <svg class="icono proyecto__enlace-ext" aria-hidden="true">
-                <use href="#icono-externo" />
-              </svg>
-              <span class="sr-only"> en GitHub (abre en una pestaña nueva)</span>
-            </a>
-          </div>
-          <div class="proyecto__visual proyecto__visual--imagen">
-            <img src="assets/proyectos/sipiit-portada.webp"
-              srcset="assets/proyectos/sipiit-portada-448.webp 448w, assets/proyectos/sipiit-portada-800.webp 800w, assets/proyectos/sipiit-portada.webp 1280w"
-              sizes="(max-width: 899px) calc(100vw - clamp(2.5rem, 9vw, 9rem) - 2rem), 40rem"
-              alt="Ilustración de un portátil que muestra una cola de incidentes informáticos ordenados por prioridad" width="1280" height="720" loading="lazy" decoding="async">
-          </div>
-        </article>
-
-        <article class="proyecto revelar" aria-labelledby="proyecto-gyr-titulo">
-          <div class="proyecto__cuerpo">
-            <div class="proyecto__cabecera">
-              <h3 id="proyecto-gyr-titulo">GyR Barber</h3>
-              <span class="badge badge--progreso">
-                <svg class="icono" aria-hidden="true">
-                  <use href="#icono-calendario" />
-                </svg>En progreso
-              </span>
-            </div>
-            <p class="proyecto__meta">Aplicación web · Reservas y servicios</p>
-            <p class="proyecto__descripcion">Plataforma full-stack de reservas, agenda y gestión de servicios.</p>
-            <p class="proyecto__descripcion">Construyo la lógica backend en Python, el modelo relacional en PostgreSQL/Supabase y la interfaz web en React y
-              Tailwind CSS.</p>
-            <ul class="chips" aria-label="Tecnologías del proyecto">
-              <li class="chip">React</li>
               <li class="chip">Python</li>
-              <li class="chip">Supabase</li>
-              <li class="chip">PostgreSQL</li>
-              <li class="chip">Tailwind CSS</li>
+              <li class="chip">Ollama</li>
+              <li class="chip">Moodle</li>
+              <li class="chip">Docker</li>
             </ul>
-          </div>
-          <div class="proyecto__visual proyecto__visual--imagen proyecto__visual--completa">
-            <img src="assets/proyectos/gyr-barber-portada.webp" alt="Ilustración de una agenda de citas en un teléfono junto a unas tijeras y un peine de barbería"
-              width="1120" height="630" loading="lazy" decoding="async">
-          </div>
-          <p class="proyecto__nota">Sin repositorio público</p>
-        </article>
-
-        <article class="proyecto revelar" aria-labelledby="proyecto-pocketrepro-titulo">
-          <div class="proyecto__cuerpo">
-            <div class="proyecto__cabecera">
-              <h3 id="proyecto-pocketrepro-titulo">PocketRepro</h3>
-              <span class="badge badge--terminado">
-                <svg class="icono" aria-hidden="true">
-                  <use href="#icono-check" />
-                </svg>v0.1.0
-              </span>
-            </div>
-            <p class="proyecto__meta">Plugin de Vite · Depuración web móvil</p>
-            <p class="proyecto__descripcion">Desarrollé un plugin que conecta un teléfono real al servidor de desarrollo
-              mediante un QR de un solo uso. Permite revisar las acciones autorizadas y los errores de JavaScript antes de guardar
-              <code>bug.md</code> y <code>bug.json</code> en el proyecto local.</p>
-            <p class="proyecto__descripcion">Captura las acciones autorizadas, el navegador y el tamaño de pantalla. Excluye valores de
-              formularios y cookies.</p>
-            <p class="proyecto__meta">Probado con Chrome en Android y Windows 11. Solo para desarrollo. Licencia MIT.</p>
-            <ul class="chips" aria-label="Tecnologías del proyecto">
-              <li class="chip">TypeScript</li>
-              <li class="chip">Vite 8</li>
-              <li class="chip">Node.js</li>
-              <li class="chip">Playwright</li>
-            </ul>
-          </div>
-          <div class="proyecto__visual proyecto__visual--imagen">
-            <img src="assets/proyectos/pocketrepro-portada.webp" alt="Un teléfono conectado a un PC que muestra los reportes bug.md y bug.json"
-              width="960" height="403" loading="lazy" decoding="async">
-          </div>
-          <div class="proyecto__acciones">
-            <a class="proyecto__enlace proyecto__enlace--boton" href="https://github.com/Jesus-engineer/PocketRepro" target="_blank"
-              rel="noopener noreferrer">
+            <a class="proyecto__enlace proyecto__enlace--boton" href="https://github.com/ISCOUTB/savio-ai-recommender"
+              target="_blank" rel="noopener noreferrer">
               <svg class="icono" aria-hidden="true">
                 <use href="#icono-github" />
               </svg>
@@ -699,38 +611,178 @@
               </svg>
               <span class="sr-only"> en GitHub (abre en una pestaña nueva)</span>
             </a>
-            <a class="proyecto__enlace" href="https://www.npmjs.com/package/vite-plugin-pocketrepro" target="_blank" rel="noopener noreferrer"
-              aria-label="Paquete de PocketRepro en npm (abre en una pestaña nueva)">npm</a>
+          </div>
+          <div class="proyecto__visual proyecto__visual--imagen">
+            <img src="assets/proyectos/savio-ai-portada.webp"
+              alt="Ilustración de cuestionarios que pasan por un procesador de IA para generar un informe de orientación"
+              width="1119" height="630" loading="lazy" decoding="async">
           </div>
         </article>
 
-        <article class="proyecto proyecto--con-imagen revelar" aria-labelledby="proyecto-recap-titulo">
-          <div class="proyecto__cuerpo">
-            <div class="proyecto__cabecera">
-              <h3 id="proyecto-recap-titulo">RECAP</h3>
-              <span class="badge badge--progreso">
+        <div class="proyectos__grid">
+          <article class="proyecto proyecto--con-imagen revelar" aria-labelledby="proyecto-sipiit-titulo">
+            <div class="proyecto__cuerpo">
+              <div class="proyecto__cabecera">
+                <h3 id="proyecto-sipiit-titulo">Intelligent IT Incident Prioritization System (SIPIIT)</h3>
+                <span class="badge badge--terminado">
+                  <svg class="icono" aria-hidden="true">
+                    <use href="#icono-check" />
+                  </svg>Terminado
+                </span>
+              </div>
+              <p class="proyecto__meta">Proyecto en equipo · <time datetime="2026-02">febrero de 2026</time> -
+                <time datetime="2026-05">mayo de 2026</time>
+              </p>
+              <p class="proyecto__descripcion">Desarrollamos una plataforma ITSM para gestionar y priorizar incidentes
+                de TI,
+                con un backend en Python.</p>
+              <dl class="proyecto-ficha">
+                <dt>Mi aporte</dt>
+                <dd>Diseñé y construí las pantallas y componentes de la interfaz en Flutter con una arquitectura
+                  modular,
+                  gestión de estado con Riverpod y navegación por rol con go_router.</dd>
+              </dl>
+              <ul class="chips" aria-label="Tecnologías del proyecto">
+                <li class="chip">Flutter</li>
+                <li class="chip">Dart</li>
+                <li class="chip">Riverpod</li>
+                <li class="chip">go_router</li>
+                <li class="chip">Git</li>
+              </ul>
+              <a class="proyecto__enlace proyecto__enlace--boton"
+                href="https://github.com/Oyhs-co/Intelligent-IT-incident-prioritization-system" target="_blank"
+                rel="noopener noreferrer">
                 <svg class="icono" aria-hidden="true">
-                  <use href="#icono-calendario" />
-                </svg>En planificación
-              </span>
+                  <use href="#icono-github" />
+                </svg>
+                Ver repositorio
+                <svg class="icono proyecto__enlace-ext" aria-hidden="true">
+                  <use href="#icono-externo" />
+                </svg>
+                <span class="sr-only"> en GitHub (abre en una pestaña nueva)</span>
+              </a>
             </div>
-            <p class="proyecto__meta">Extensión de Chrome (Manifest V3) · Proyecto en equipo</p>
-            <p class="proyecto__descripcion">Diseñamos una extensión para las fichas de producto de Mercado Libre Colombia.
-              El alcance previsto incluye historial de precios en COP con filtros por periodo y valores mínimos y máximos,
-              alertas por precio objetivo y comparación por vendedor y variante.</p>
-            <dl class="proyecto-ficha">
-              <dt>Mi aporte</dt>
-              <dd>Documenté la hoja de ruta y el flujo de colaboración en GitHub, y preparé las plantillas
-                de issues y pull requests.</dd>
-            </dl>
-            <p class="proyecto__nota">Repositorio privado</p>
-          </div>
-          <div class="proyecto__visual proyecto__visual--imagen">
-            <img src="assets/proyectos/recap-portada.webp" alt="Ilustración de unos audífonos junto a un gráfico de historial de precios con una alerta"
-              width="1120" height="630" loading="lazy" decoding="async">
-          </div>
-        </article>
-      </div>
+            <div class="proyecto__visual proyecto__visual--imagen">
+              <img src="assets/proyectos/sipiit-portada.webp"
+                srcset="assets/proyectos/sipiit-portada-448.webp 448w, assets/proyectos/sipiit-portada-800.webp 800w, assets/proyectos/sipiit-portada.webp 1280w"
+                sizes="(max-width: 899px) calc(100vw - clamp(2.5rem, 9vw, 9rem) - 2rem), 40rem"
+                alt="Ilustración de un portátil que muestra una cola de incidentes informáticos ordenados por prioridad"
+                width="1280" height="720" loading="lazy" decoding="async">
+            </div>
+          </article>
+
+          <article class="proyecto revelar" aria-labelledby="proyecto-gyr-titulo">
+            <div class="proyecto__cuerpo">
+              <div class="proyecto__cabecera">
+                <h3 id="proyecto-gyr-titulo">GyR Barber</h3>
+                <span class="badge badge--progreso">
+                  <svg class="icono" aria-hidden="true">
+                    <use href="#icono-calendario" />
+                  </svg>En progreso
+                </span>
+              </div>
+              <p class="proyecto__meta">Aplicación web · Reservas y servicios</p>
+              <p class="proyecto__descripcion">Plataforma full-stack de reservas, agenda y gestión de servicios.</p>
+              <p class="proyecto__descripcion">Construyo la lógica backend en Python, el modelo relacional en
+                PostgreSQL/Supabase y la interfaz web en React y
+                Tailwind CSS.</p>
+              <ul class="chips" aria-label="Tecnologías del proyecto">
+                <li class="chip">React</li>
+                <li class="chip">Python</li>
+                <li class="chip">Supabase</li>
+                <li class="chip">PostgreSQL</li>
+                <li class="chip">Tailwind CSS</li>
+              </ul>
+            </div>
+            <div class="proyecto__visual proyecto__visual--imagen proyecto__visual--completa">
+              <img src="assets/proyectos/gyr-barber-portada.webp"
+                alt="Ilustración de una agenda de citas en un teléfono junto a unas tijeras y un peine de barbería"
+                width="1120" height="630" loading="lazy" decoding="async">
+            </div>
+            <p class="proyecto__nota">Sin repositorio público</p>
+          </article>
+
+          <article class="proyecto revelar" aria-labelledby="proyecto-pocketrepro-titulo">
+            <div class="proyecto__cuerpo">
+              <div class="proyecto__cabecera">
+                <h3 id="proyecto-pocketrepro-titulo">PocketRepro</h3>
+                <span class="badge badge--terminado">
+                  <svg class="icono" aria-hidden="true">
+                    <use href="#icono-check" />
+                  </svg>v0.1.0
+                </span>
+              </div>
+              <p class="proyecto__meta">Plugin de Vite · Depuración web móvil</p>
+              <p class="proyecto__descripcion">Desarrollé un plugin que conecta un teléfono real al servidor de
+                desarrollo
+                mediante un QR de un solo uso. Permite revisar las acciones autorizadas y los errores de JavaScript
+                antes de guardar
+                <code>bug.md</code> y <code>bug.json</code> en el proyecto local.
+              </p>
+              <p class="proyecto__descripcion">Captura las acciones autorizadas, el navegador y el tamaño de pantalla.
+                Excluye valores de
+                formularios y cookies.</p>
+              <p class="proyecto__meta">Probado con Chrome en Android y Windows 11. Solo para desarrollo. Licencia MIT.
+              </p>
+              <ul class="chips" aria-label="Tecnologías del proyecto">
+                <li class="chip">TypeScript</li>
+                <li class="chip">Vite 8</li>
+                <li class="chip">Node.js</li>
+                <li class="chip">Playwright</li>
+              </ul>
+            </div>
+            <div class="proyecto__visual proyecto__visual--imagen">
+              <img src="assets/proyectos/pocketrepro-portada.webp"
+                alt="Un teléfono conectado a un PC que muestra los reportes bug.md y bug.json" width="960" height="403"
+                loading="lazy" decoding="async">
+            </div>
+            <div class="proyecto__acciones">
+              <a class="proyecto__enlace proyecto__enlace--boton" href="https://github.com/Jesus-engineer/PocketRepro"
+                target="_blank" rel="noopener noreferrer">
+                <svg class="icono" aria-hidden="true">
+                  <use href="#icono-github" />
+                </svg>
+                Ver repositorio
+                <svg class="icono proyecto__enlace-ext" aria-hidden="true">
+                  <use href="#icono-externo" />
+                </svg>
+                <span class="sr-only"> en GitHub (abre en una pestaña nueva)</span>
+              </a>
+              <a class="proyecto__enlace" href="https://www.npmjs.com/package/vite-plugin-pocketrepro" target="_blank"
+                rel="noopener noreferrer" aria-label="Paquete de PocketRepro en npm (abre en una pestaña nueva)">npm</a>
+            </div>
+          </article>
+
+          <article class="proyecto proyecto--con-imagen revelar" aria-labelledby="proyecto-recap-titulo">
+            <div class="proyecto__cuerpo">
+              <div class="proyecto__cabecera">
+                <h3 id="proyecto-recap-titulo">RECAP</h3>
+                <span class="badge badge--progreso">
+                  <svg class="icono" aria-hidden="true">
+                    <use href="#icono-calendario" />
+                  </svg>En planificación
+                </span>
+              </div>
+              <p class="proyecto__meta">Extensión de Chrome (Manifest V3) · Proyecto en equipo</p>
+              <p class="proyecto__descripcion">Diseñamos una extensión para las fichas de producto de Mercado Libre
+                Colombia.
+                El alcance previsto incluye historial de precios en COP con filtros por periodo y valores mínimos y
+                máximos,
+                alertas por precio objetivo y comparación por vendedor y variante.</p>
+              <dl class="proyecto-ficha">
+                <dt>Mi aporte</dt>
+                <dd>Documenté la hoja de ruta y el flujo de colaboración en GitHub, y preparé las plantillas
+                  de issues y pull requests.</dd>
+              </dl>
+              <p class="proyecto__nota">Repositorio privado</p>
+            </div>
+            <div class="proyecto__visual proyecto__visual--imagen">
+              <img src="assets/proyectos/recap-portada.webp"
+                alt="Ilustración de unos audífonos junto a un gráfico de historial de precios con una alerta"
+                width="1120" height="630" loading="lazy" decoding="async">
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -818,7 +870,8 @@
               <dt>Investigación</dt>
               <dd>
                 <span class="camino__titulo">Savio AI · Proyecto académico en equipo</span>
-                <span class="camino__meta">Inferencia local y evaluación en CPU · Universidad Tecnológica de Bolívar</span>
+                <span class="camino__meta">Inferencia local y evaluación en CPU · Universidad Tecnológica de
+                  Bolívar</span>
               </dd>
             </div>
             <div class="camino__hito">

@@ -3193,27 +3193,81 @@ html.visor-abierto {
     display: none;
   }
 
+  @keyframes dock-icono-pop {
+    0% {
+      transform: scale(0.82);
+    }
+
+    54% {
+      transform: scale(1.16) translateY(-1px);
+    }
+
+    100% {
+      transform: scale(1) translateY(0);
+    }
+  }
+
   .dock-movil {
+    --dock-acento: #cee2ff;
+    --dock-luz-x: 56px;
+
     display: block;
     position: fixed;
     left: 50%;
-    bottom: max(0.65rem, env(safe-area-inset-bottom));
+    bottom: max(0.85rem, env(safe-area-inset-bottom));
     transform: translateX(-50%);
     z-index: 48;
-    width: min(calc(100% - 1rem), 26.5rem);
-    padding: 4px;
-    border: 1px solid rgb(219 228 242 / 18%);
-    border-radius: 18px;
-    background: linear-gradient(155deg, rgb(11 19 36 / 94%), rgb(8 13 26 / 96%));
+    width: fit-content;
+    max-width: calc(100% - 1rem);
+    padding: 6px;
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 13%);
+    border-radius: 999px;
+    background:
+      linear-gradient(180deg, rgb(255 255 255 / 8%) 0%, rgb(255 255 255 / 1%) 42%, transparent 100%),
+      rgb(9 13 24 / 76%);
     box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 12%),
-      0 14px 30px -16px rgb(2 6 14 / 94%);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+      inset 0 1px 0 rgb(255 255 255 / 22%),
+      inset 0 -1px 0 rgb(255 255 255 / 4%),
+      0 18px 42px -10px rgb(0 0 0 / 82%),
+      0 4px 14px -2px rgb(0 0 0 / 48%);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+  }
+
+  .dock-movil::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -10px;
+    width: 112px;
+    height: 78px;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 55%, color-mix(in srgb, var(--dock-acento), transparent 68%) 0%, transparent 72%);
+    transform: translate3d(var(--dock-luz-x), 0, 0) translateX(-50%);
+    transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease;
+    will-change: transform;
+  }
+
+  .dock-movil[data-seccion="proyectos"] {
+    --dock-acento: var(--color-azul-claro);
+  }
+
+  .dock-movil[data-seccion="sobre-mi"] {
+    --dock-acento: var(--color-oro);
+  }
+
+  .dock-movil[data-seccion="certificaciones"] {
+    --dock-acento: #e9b8a8;
+  }
+
+  .dock-movil[data-seccion="contacto"] {
+    --dock-acento: #cee2ff;
   }
 
   /* Rendimiento movil: aligera blurs apilados y filtro de desplazamiento SVG conservando todas las animaciones */
-  .cabecera {
+  .cabecera--compacta {
     background: rgb(11 14 22 / 90%);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
@@ -3293,44 +3347,79 @@ html.visor-abierto {
   }
 
   .dock-movil__lista {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 2px;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 4px;
     list-style: none;
   }
 
-  .dock-movil__enlace {
-    --acento-dock: var(--color-azul-claro);
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-    min-width: 44px;
-    min-height: 48px;
-    padding: 0.35rem 0.15rem;
-    border: 1px solid transparent;
-    border-radius: 13px;
-    color: #c6cedb;
-    font-size: 0.75rem;
-    font-weight: 500;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    text-decoration: none;
-    white-space: nowrap;
-    transition: color var(--transicion-rapida), background-color var(--transicion-rapida), border-color var(--transicion-rapida);
-  }
-
-  .dock-movil__enlace .icono {
-    width: 1.125rem;
-    height: 1.125rem;
+  .dock-movil__lista li {
     flex: none;
   }
 
+  .dock-movil__enlace {
+    --acento-dock: #cee2ff;
+
+    position: relative;
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    min-width: 46px;
+    height: 46px;
+    padding: 0 13px;
+    border: 0;
+    border-radius: 999px;
+    color: #93a1b9;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.015em;
+    text-decoration: none;
+    white-space: nowrap;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      padding 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.24s ease,
+      background-color 0.28s ease,
+      box-shadow 0.3s ease,
+      transform 0.16s var(--curva-estandar);
+  }
+
+  .dock-movil__enlace .icono {
+    width: 1.2rem;
+    height: 1.2rem;
+    flex: none;
+    transition: color 0.26s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .dock-movil__enlace span {
+    display: inline-block;
+    max-width: 0;
+    margin-left: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateX(-6px);
+    transition:
+      max-width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+      margin-left 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.2s ease,
+      transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .dock-movil__enlace:active {
+    transform: scale(0.91);
+  }
+
   .dock-movil__enlace--inicio,
-  .dock-movil__enlace--proyectos,
   .dock-movil__enlace--contacto {
+    --acento-dock: #cee2ff;
+  }
+
+  .dock-movil__enlace--proyectos {
     --acento-dock: var(--color-azul-claro);
   }
 
@@ -3344,19 +3433,62 @@ html.visor-abierto {
 
   .dock-movil__enlace:hover,
   .dock-movil__enlace:focus-visible {
-    color: #ffffff;
+    color: #f0f5ff;
     background: rgb(255 255 255 / 6%);
   }
 
   .dock-movil__enlace[aria-current="location"] {
+    padding: 0 16px 0 14px;
     color: #ffffff;
-    font-weight: 600;
-    background: rgb(255 255 255 / 9%);
-    border-color: rgb(255 255 255 / 14%);
+    background:
+      radial-gradient(circle at 22px 50%, color-mix(in srgb, var(--acento-dock), transparent 80%) 0%, transparent 66%),
+      linear-gradient(180deg, rgb(255 255 255 / 17%) 0%, rgb(255 255 255 / 7%) 100%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 30%),
+      inset 0 0 0 1px rgb(255 255 255 / 11%),
+      0 8px 20px -10px rgb(0 0 0 / 70%);
   }
 
   .dock-movil__enlace[aria-current="location"] .icono {
     color: var(--acento-dock);
+    animation: dock-icono-pop 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .dock-movil__enlace[aria-current="location"] span {
+    max-width: 6.5rem;
+    margin-left: 0.48rem;
+    opacity: 1;
+    transform: translateX(0);
+    transition:
+      max-width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+      margin-left 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.28s ease 0.08s,
+      transform 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.04s;
+  }
+
+  @media (max-width: 360px) {
+    .dock-movil {
+      padding: 5px;
+    }
+
+    .dock-movil__lista {
+      gap: 2px;
+    }
+
+    .dock-movil__enlace {
+      min-width: 44px;
+      height: 44px;
+      padding: 0 11px;
+      font-size: 0.78rem;
+    }
+
+    .dock-movil__enlace[aria-current="location"] {
+      padding: 0 13px 0 11px;
+    }
+
+    .dock-movil__enlace[aria-current="location"] span {
+      margin-left: 0.38rem;
+    }
   }
 
   .pie {

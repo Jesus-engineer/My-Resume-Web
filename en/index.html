@@ -33,8 +33,8 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="alternate icon" href="../assets/favicon.ico" type="image/x-icon">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="../styles.css?v=tri-gpu-2">
-  <link rel="stylesheet" href="../inicio.css?v=18">
+  <link rel="stylesheet" href="../styles.css?v=tri-gpu-5">
+  <link rel="stylesheet" href="../inicio.css?v=22">
   <link rel="preload" href="../assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script type="application/ld+json">
@@ -75,8 +75,8 @@
       document.documentElement.classList.add("js");
     })();
   </script>
-  <script src="../app.js?v=f884fce199" defer></script>
-  <script src="../inicio.js?v=13" defer></script>
+  <script src="../app.js?v=dock-2" defer></script>
+  <script src="../inicio.js?v=16" defer></script>
 </head>
 
 <body>
@@ -333,7 +333,7 @@
               fetchpriority="high" decoding="async" alt="">
             <div>
               <p class="tri__rol">Backend developer</p>
-              <p class="tri__ubicacion">Medellín, Colombia</p>
+              <p class="tri__ubicacion">Medellín, Colombia <span class="tri__estado-inline">Available</span></p>
             </div>
           </div>
           <h1 class="tri__titulo" id="hero-titulo">
@@ -348,7 +348,12 @@
             <li>Docker</li>
           </ul>
           <div class="tri__acciones">
-            <a class="boton boton--primario" href="#proyectos">View projects</a>
+            <a class="boton boton--primario" href="#proyectos">
+              <span>View projects</span>
+              <svg class="icono tri__flecha-cta" aria-hidden="true" focusable="false">
+                <use href="#icono-flecha" />
+              </svg>
+            </a>
             <a class="boton boton--secundario" href="../assets/cv-jesus-velasquez-en.pdf"
               download="CV-Jesus-David-Velasquez-Mercado-EN.pdf">
               <svg class="icono" aria-hidden="true" focusable="false">
@@ -356,6 +361,20 @@
               </svg>
               Download resume
             </a>
+            <div class="tri__redes">
+              <a class="tri__red" href="https://github.com/Jesus-engineer" target="_blank" rel="noopener noreferrer"
+                aria-label="GitHub (opens in a new tab)">
+                <svg class="icono" aria-hidden="true" focusable="false">
+                  <use href="#icono-github" />
+                </svg>
+              </a>
+              <a class="tri__red" href="https://www.linkedin.com/in/jesus-david-velasquez-mercado-dev" target="_blank"
+                rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">
+                <svg class="icono" aria-hidden="true" focusable="false">
+                  <use href="#icono-linkedin" />
+                </svg>
+              </a>
+            </div>
           </div>
         </div>
 
@@ -388,8 +407,8 @@
               <span>Linux</span>
             </span>
             <span class="tri__terminal" aria-hidden="true">
-              <span class="tri__terminal-linea"><b>~</b> <span data-comando>python -V</span><i></i></span>
-              <span class="tri__terminal-salida" data-salida>Python 3</span>
+              <span class="tri__terminal-linea"><b>~</b> <span data-comando>uvicorn api:app</span><i></i></span>
+              <span class="tri__terminal-salida" data-salida>200 OK · 14ms</span>
             </span>
             <span class="tri__reflejo" aria-hidden="true"></span>
           </button>
@@ -411,12 +430,21 @@
             <span class="tri__reflejo" aria-hidden="true"></span>
             <span class="tri__leyenda">Silk and coral light</span>
           </button>
-          <p class="tri__instruccion">Select a window. Click outside to reset.</p>
+          <p class="tri__instruccion">
+            <span class="tri__instruccion-escritorio">Select a window · Esc or click outside to reset</span>
+            <span class="tri__instruccion-movil">Tap an environment · Tap outside to reset</span>
+          </p>
           <p class="sr-only" role="status" data-tri-estado data-mixto="Mixed atmosphere." data-mensaje="Selected atmosphere"></p>
         </div>
 
         <div class="tri__pie">
-          <p class="tri__estado">Open to work</p>
+          <a class="tri__estado" href="#contacto">Open to work</a>
+          <a class="tri__explorar" href="#proyectos">
+            <span>Explore projects</span>
+            <svg class="icono" aria-hidden="true" focusable="false">
+              <use href="#icono-flecha" />
+            </svg>
+          </a>
         </div>
       </div>
     </section>

@@ -25,11 +25,13 @@
   const recorrido = [[0, 0], [.18, .10], [.72, .83], [1, 1]];
   const opacidadesOnda = [.88, 1, .58, 0];
   const terminal = [
-    ['python -V', 'Python 3'],
-    ['git status', '✔'],
-    ['ls', 'app.py  db.sql'],
+    ['uvicorn api:app', '200 OK · 14ms'],
+    ['psql db_prod', '✔ connected'],
+    ['docker compose up', '✔ 3/3 ready'],
+    ['pytest -q', '18 passed'],
   ];
 
+  const CLAVE_MODO = 'tri-modo';
   let activo = !reduce.matches;
   let ambiente = 'mixto';
   let transicion = null;
@@ -40,12 +42,25 @@
   let espera = 40;
   let timerIntro = 0;
   const tactil = window.matchMedia('(pointer: coarse)');
+  const soportaGiro = typeof window.DeviceOrientationEvent !== 'undefined';
+  const requierePermisoGiro = soportaGiro
+    && typeof window.DeviceOrientationEvent.requestPermission === 'function';
+  const giro = {
+    recibido: false,
+    denegado: false,
+    solicitado: false,
+    escuchando: false,
+    calibrado: false,
+    baseX: 0,
+    baseY: 0,
+  };
   const puntero = { x: 0, y: 0, tx: 0, ty: 0, raf: 0 };
   let marcoPortada = null;
   const invalidadoresDestello = [];
 
   function invalidarMarcos() {
     marcoPortada = null;
+    giro.calibrado = false;
     for (const limpiar of invalidadoresDestello) limpiar();
   }
 
@@ -146,10 +161,94 @@
     }
   }
 
+  function alOrientar(evento) {
+    if (!activo || !visible || document.hidden || reduce.matches || !tactil.matches) return;
+    if (typeof evento.beta !== 'number' || typeof evento.gamma !== 'number') return;
+    giro.recibido = true;
+    if (transicion) return;
+
+    const angulo = window.screen?.orientation?.angle ?? window.orientation ?? 0;
+    let ejeX = evento.gamma;
+    let ejeY = evento.beta;
+    if (angulo === 90) {
+      ejeX = evento.beta;
+      ejeY = -evento.gamma;
+    } else if (angulo === -90 || angulo === 270) {
+      ejeX = -evento.beta;
+      ejeY = evento.gamma;
+    }
+
+    if (!giro.calibrado) {
+      giro.baseX = ejeX;
+      giro.baseY = ejeY;
+      giro.calibrado = true;
+      return;
+    }
+
+    let dx = ejeX - giro.baseX;
+    let dy = ejeY - giro.baseY;
+    if (Math.abs(dx) > 75 || Math.abs(dy) > 75) {
+      giro.baseX = ejeX;
+      giro.baseY = ejeY;
+      return;
+    }
+
+    const RANGO = 18;
+    if (Math.abs(dx) > RANGO) giro.baseX += (dx - Math.sign(dx) * RANGO) * .08;
+    if (Math.abs(dy) > RANGO) giro.baseY += (dy - Math.sign(dy) * RANGO) * .08;
+    dx = ejeX - giro.baseX;
+    dy = ejeY - giro.baseY;
+
+    const tope = window.innerWidth <= 767 ? .65 : .82;
+    const limitar = valor => Math.max(-1, Math.min(1, valor));
+    const nx = limitar(dx / RANGO) * tope;
+    const ny = limitar(dy / RANGO) * tope;
+    if (Math.abs(nx - puntero.tx) < .012 && Math.abs(ny - puntero.ty) < .012) return;
+
+    puntero.tx = nx;
+    puntero.ty = ny;
+    programarPuntero();
+  }
+
+  function actualizarGiro(animar) {
+    const debeEscuchar = animar && tactil.matches && soportaGiro && !giro.denegado;
+    if (debeEscuchar && !giro.escuchando) {
+      giro.calibrado = false;
+      window.addEventListener('deviceorientation', alOrientar, { passive: true });
+      giro.escuchando = true;
+    } else if (!debeEscuchar && giro.escuchando) {
+      window.removeEventListener('deviceorientation', alOrientar);
+      giro.escuchando = false;
+      giro.calibrado = false;
+    }
+  }
+
+  function solicitarGiroscopio() {
+    if (!requierePermisoGiro || giro.recibido || giro.denegado || giro.solicitado || !activo || reduce.matches || !tactil.matches) return;
+    giro.solicitado = true;
+    try {
+      window.DeviceOrientationEvent.requestPermission()
+        .then(estado => {
+          if (estado === 'granted') {
+            if (giro.escuchando) {
+              window.removeEventListener('deviceorientation', alOrientar);
+              giro.escuchando = false;
+            }
+            sincronizar();
+          } else if (estado === 'denied') {
+            giro.denegado = true;
+            sincronizar();
+          }
+        })
+        .catch(() => {});
+    } catch {}
+  }
+
   function sincronizar() {
     const animar = activo && visible && !document.hidden;
     portada.toggleAttribute('data-en-movimiento', activo);
     portada.toggleAttribute('data-en-pantalla', animar);
+    actualizarGiro(animar);
     if (animar) portada.setAttribute('data-animado', '');
 
     if (animar && !ciclo) ciclo = window.setInterval(actualizarTerminal, 72);
@@ -346,6 +445,8 @@
 
     ambiente = destino;
     portada.dataset.modo = ambiente;
+    if (ambiente !== 'mixto') portada.setAttribute('data-explorado', '');
+    try { window.sessionStorage.setItem(CLAVE_MODO, ambiente); } catch {}
     invalidarMarcos();
     for (const boton of entornos) {
       boton.setAttribute('aria-pressed', String(boton.dataset.entorno === ambiente));
@@ -484,11 +585,24 @@
     reiniciarPuntero(false);
   }, { passive: true });
 
+  portada.addEventListener('click', solicitarGiroscopio, { passive: true });
+
   document.addEventListener('click', evento => {
     if (!evento.detail || !evento.target.closest('.tri')) return;
     if (evento.target.closest('.tri [data-entorno], a[href], button, .cabecera, .dock-movil')) return;
     cambiarAmbiente('mixto', { x: evento.clientX, y: evento.clientY });
   }, { capture: true });
+
+  document.addEventListener('keydown', evento => {
+    if (evento.key !== 'Escape' || ambiente === 'mixto' || evento.defaultPrevented) return;
+    if (document.querySelector('#visor-certificado[open], .cabecera--abierta')) return;
+    const activa = entornos.find(boton => boton.dataset.entorno === ambiente);
+    const origen = (activa || portada).getBoundingClientRect();
+    cambiarAmbiente('mixto', {
+      x: origen.left + origen.width / 2,
+      y: origen.top + origen.height / 2,
+    });
+  });
 
   if (grupoEntornos) {
     grupoEntornos.addEventListener('transitionend', evento => {
@@ -501,6 +615,8 @@
   if ('ResizeObserver' in window) {
     new ResizeObserver(invalidarMarcos).observe(portada);
   }
+
+  tactil.addEventListener('change', sincronizar);
 
   reduce.addEventListener('change', evento => {
     activo = !evento.matches;
@@ -521,6 +637,19 @@
       sincronizar();
     }).observe(portada);
   }
+
+  try {
+    const guardado = window.sessionStorage.getItem(CLAVE_MODO);
+    if (guardado && guardado !== 'mixto' && escenas.has(guardado)) {
+      ambiente = guardado;
+      portada.dataset.modo = ambiente;
+      portada.setAttribute('data-explorado', '');
+      for (const boton of entornos) {
+        boton.setAttribute('aria-pressed', String(boton.dataset.entorno === ambiente));
+      }
+      fijarAmbiente();
+    }
+  } catch {}
 
   document.addEventListener('visibilitychange', sincronizar);
   if (activo) {

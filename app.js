@@ -120,13 +120,68 @@ const seccionesNavegables = enlacesNav
   }))
   .filter(({ seccion }) => seccion);
 
+const dockMovil = document.querySelector('.dock-movil');
 let frameDesplazamiento = null;
 let geometriaNavegacion = null;
 let altoVentana = 0;
+let bloqueoDockHasta = 0;
 let indiceActivo = Math.max(
   0,
   seccionesNavegables.findIndex(({ enlace }) => enlace.getAttribute('aria-current') === 'location')
 );
+
+function posicionarLuzDock(indice) {
+  if (!dockMovil) return;
+  const enlaceDock = seccionesNavegables[indice]?.enlaces.find(el => el.classList.contains('dock-movil__enlace'));
+  if (!enlaceDock) return;
+  const marcoDock = dockMovil.getBoundingClientRect();
+  const marcoEnlace = enlaceDock.getBoundingClientRect();
+  if (!marcoDock.width || !marcoEnlace.width) return;
+  const centro = marcoEnlace.left - marcoDock.left + marcoEnlace.width / 2;
+  dockMovil.style.setProperty('--dock-luz-x', `${centro.toFixed(1)}px`);
+}
+
+function sincronizarDock(indice) {
+  if (!dockMovil) return;
+  const idSeccion = seccionesNavegables[indice]?.seccion?.id;
+  if (idSeccion) dockMovil.dataset.seccion = idSeccion;
+  requestAnimationFrame(() => posicionarLuzDock(indice));
+}
+
+function activarSeccion(indice) {
+  if (indice === indiceActivo) return;
+  for (const enlace of seccionesNavegables[indiceActivo]?.enlaces ?? []) {
+    enlace.removeAttribute('aria-current');
+  }
+  for (const enlace of seccionesNavegables[indice]?.enlaces ?? []) {
+    enlace.setAttribute('aria-current', 'location');
+  }
+  indiceActivo = indice;
+  sincronizarDock(indice);
+}
+
+sincronizarDock(indiceActivo);
+if (dockMovil) {
+  dockMovil.addEventListener('transitionend', evento => {
+    if (evento.propertyName === 'max-width' || evento.propertyName === 'padding-left') {
+      posicionarLuzDock(indiceActivo);
+    }
+  }, { passive: true });
+  window.addEventListener('resize', () => posicionarLuzDock(indiceActivo), { passive: true });
+}
+
+for (const [indice, { enlaces }] of seccionesNavegables.entries()) {
+  for (const enlace of enlaces) {
+    if (!enlace.classList.contains('dock-movil__enlace')) continue;
+    enlace.addEventListener('click', () => {
+      bloqueoDockHasta = performance.now() + 720;
+      activarSeccion(indice);
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        try { navigator.vibrate?.(6); } catch {}
+      }
+    });
+  }
+}
 
 function medirNavegacion(desplazamiento) {
   const limite = (cabecera?.getBoundingClientRect().height ?? 0) + 24;
@@ -145,7 +200,7 @@ function actualizarDesplazamiento() {
   if (!observadorGeometria && seccionesNavegables.length) medirNavegacion(desplazamiento);
 
   cabecera?.classList.toggle('cabecera--compacta', desplazamiento > 8);
-  if (!geometriaNavegacion) return;
+  if (!geometriaNavegacion || performance.now() < bloqueoDockHasta) return;
 
   const { inicios, altoDocumento } = geometriaNavegacion;
   const alFinal = desplazamiento > 0 && desplazamiento + altoVentana >= altoDocumento - 2;
@@ -154,14 +209,7 @@ function actualizarDesplazamiento() {
     if (alFinal || desplazamiento >= inicios[i]) indice = i;
   }
 
-  if (indice === indiceActivo) return;
-  for (const enlace of seccionesNavegables[indiceActivo]?.enlaces ?? []) {
-    enlace.removeAttribute('aria-current');
-  }
-  for (const enlace of seccionesNavegables[indice]?.enlaces ?? []) {
-    enlace.setAttribute('aria-current', 'location');
-  }
-  indiceActivo = indice;
+  activarSeccion(indice);
 }
 
 function programarDesplazamiento() {

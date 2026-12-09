@@ -22,6 +22,7 @@ const textos = idiomaIngles
     correoCopiado: 'Email copied to clipboard',
     correoNoCopiado: 'Could not copy email automatically',
     proyecto: 'Project',
+    todosProyectos: 'All projects gallery',
   }
   : {
     certificado: 'Certificado',
@@ -33,6 +34,7 @@ const textos = idiomaIngles
     correoCopiado: 'Correo copiado al portapapeles',
     correoNoCopiado: 'No se pudo copiar el correo automáticamente',
     proyecto: 'Proyecto',
+    todosProyectos: 'Galería de proyectos',
   };
 
 // Las anclas compartidas conservan la seccion al cambiar entre rutas ES / EN.
@@ -532,117 +534,316 @@ if (botonCopiarCorreo) {
   });
 }
 
-/* ---------- Carrusel tactil de proyectos (solo movil <= 767 px) ---------- */
+/* ---------- Proyectos: galeria interactiva y vista de detalle ---------- */
 
-const pistaProyectos = document.querySelector('#pista-proyectos');
-const tarjetasProyectos = pistaProyectos
-  ? [...pistaProyectos.querySelectorAll('.proyecto-destacado, .proyecto')]
+const seccionProyectos = document.querySelector('#proyectos');
+const detalleProyectos = seccionProyectos
+  ? seccionProyectos.querySelector('[data-proyectos-detalle]')
+  : null;
+const barraTabsProyectos = seccionProyectos
+  ? seccionProyectos.querySelector('.proyectos__tabs')
+  : null;
+const itemsGaleria = seccionProyectos
+  ? [...seccionProyectos.querySelectorAll('[data-proyecto-item]')]
   : [];
-const pasosProyectos = [...document.querySelectorAll('[data-proyectos-paso]')];
-const puntosProyectos = [...document.querySelectorAll('.proyectos__puntos i')];
-const conteoProyectos = document.querySelector('.proyectos__conteo');
+const imagenesPreview = seccionProyectos
+  ? [...seccionProyectos.querySelectorAll('[data-preview-img]')]
+  : [];
+const lienzoPreview = seccionProyectos
+  ? seccionProyectos.querySelector('[data-preview-lienzo]')
+  : null;
+const previewCat = seccionProyectos
+  ? seccionProyectos.querySelector('[data-preview-cat]')
+  : null;
+const previewTitulo = seccionProyectos
+  ? seccionProyectos.querySelector('[data-preview-titulo]')
+  : null;
+const previewDesc = seccionProyectos
+  ? seccionProyectos.querySelector('[data-preview-desc]')
+  : null;
+const previewEnlace = seccionProyectos
+  ? seccionProyectos.querySelector('[data-preview-enlace]')
+  : null;
+const tabsCaso = seccionProyectos
+  ? [...seccionProyectos.querySelectorAll('[data-caso-tab]')]
+  : [];
+const botonesVolverProyectos = seccionProyectos
+  ? [...seccionProyectos.querySelectorAll('[data-proyectos-volver]')]
+  : [];
+const enlaceSiguienteProyecto = seccionProyectos
+  ? seccionProyectos.querySelector('[data-proyectos-siguiente]')
+  : null;
+const tituloSiguienteProyecto = seccionProyectos
+  ? seccionProyectos.querySelector('[data-proyectos-siguiente-titulo]')
+  : null;
 const estadoProyectos = document.querySelector('#proyectos-estado');
 
-if (pistaProyectos && tarjetasProyectos.length) {
-  let indiceProyecto = 0;
-  let frameCarrusel = null;
+if (seccionProyectos && detalleProyectos && itemsGaleria.length && tabsCaso.length) {
+  const mapaItems = new Map(
+    itemsGaleria.map(item => [item.dataset.proyectoItem, item])
+  );
+  const ordenSlugs = itemsGaleria.map(item => item.dataset.proyectoItem);
+  const slugsValidos = new Set(mapaItems.keys());
+  let slugActivo = seccionProyectos.dataset.proyecto || itemsGaleria[0].dataset.proyectoItem;
 
-  function actualizarEstadoCarrusel(indice, anunciar = false) {
-    indiceProyecto = Math.max(0, Math.min(tarjetasProyectos.length - 1, indice));
-    if (conteoProyectos) {
-      conteoProyectos.textContent = `${indiceProyecto + 1} / ${tarjetasProyectos.length}`;
-    }
-    puntosProyectos.forEach((punto, i) => {
-      punto.classList.toggle('activo', i === indiceProyecto);
-    });
-    for (const boton of pasosProyectos) {
-      const limite = boton.dataset.proyectosPaso === '-1' ? 0 : tarjetasProyectos.length - 1;
-      boton.setAttribute('aria-disabled', String(indiceProyecto === limite));
-    }
-    if (anunciar && estadoProyectos) {
-      const titulo = tarjetasProyectos[indiceProyecto]?.querySelector('h3')?.textContent.trim() || '';
-      estadoProyectos.textContent = `${textos.proyecto} ${indiceProyecto + 1} ${textos.de} ${tarjetasProyectos.length}: ${titulo}`;
-    }
-  }
+  function previsualizarProyecto(slug) {
+    if (!slugsValidos.has(slug)) return;
+    slugActivo = slug;
+    seccionProyectos.dataset.proyecto = slug;
 
-  function detectarTarjetaActiva() {
-    frameCarrusel = null;
-    const inicioPista = pistaProyectos.getBoundingClientRect().left + parseFloat(getComputedStyle(pistaProyectos).paddingLeft);
-    let mejorIndice = 0;
-    let mejorDistancia = Infinity;
-    tarjetasProyectos.forEach((tarjeta, i) => {
-      const distancia = Math.abs(tarjeta.getBoundingClientRect().left - inicioPista);
-      if (distancia < mejorDistancia) {
-        mejorDistancia = distancia;
-        mejorIndice = i;
+    const item = mapaItems.get(slug);
+    for (const candidato of itemsGaleria) {
+      if (candidato === item) candidato.dataset.activo = 'true';
+      else delete candidato.dataset.activo;
+    }
+
+    for (const img of imagenesPreview) {
+      const esActiva = img.dataset.previewImg === slug;
+      if (esActiva) {
+        img.dataset.activa = 'true';
+        img.removeAttribute('aria-hidden');
+      } else {
+        delete img.dataset.activa;
+        img.setAttribute('aria-hidden', 'true');
       }
-    });
-    actualizarEstadoCarrusel(mejorIndice, false);
+    }
+
+    if (item) {
+      if (previewCat) previewCat.textContent = item.dataset.cat || '';
+      if (previewTitulo) previewTitulo.textContent = item.dataset.titulo || '';
+      if (previewDesc) previewDesc.textContent = item.dataset.desc || '';
+      if (previewEnlace) previewEnlace.setAttribute('href', `#caso-${slug}`);
+    }
   }
 
-  pistaProyectos.addEventListener('scroll', () => {
-    if (frameCarrusel === null) frameCarrusel = requestAnimationFrame(detectarTarjetaActiva);
-  }, { passive: true });
+  function centrarTabActivo(tab) {
+    if (!barraTabsProyectos || !tab) return;
+    if (barraTabsProyectos.scrollWidth <= barraTabsProyectos.clientWidth + 2) return;
+    const destino =
+      tab.offsetLeft -
+      (barraTabsProyectos.clientWidth - tab.offsetWidth) / 2;
+    barraTabsProyectos.scrollTo({
+      left: Math.max(0, destino),
+      behavior: movimientoReducido.matches ? 'auto' : 'smooth',
+    });
+  }
 
-  for (const boton of pasosProyectos) {
-    boton.addEventListener('click', () => {
-      const destino = Math.max(
-        0,
-        Math.min(tarjetasProyectos.length - 1, indiceProyecto + Number(boton.dataset.proyectosPaso))
-      );
-      const tarjeta = tarjetasProyectos[destino];
-      if (!tarjeta) return;
-      const desplazamiento =
-        tarjeta.getBoundingClientRect().left -
-        pistaProyectos.getBoundingClientRect().left +
-        pistaProyectos.scrollLeft -
-        parseFloat(getComputedStyle(pistaProyectos).paddingLeft || '0');
-      pistaProyectos.scrollTo({
-        left: Math.max(0, desplazamiento),
+  function desplazarASeccionSiConviene() {
+    const rect = seccionProyectos.getBoundingClientRect();
+    const margenCabecera = cabecera ? cabecera.offsetHeight + 12 : 76;
+    if (rect.top < margenCabecera - 24 || rect.top > window.innerHeight * 0.45) {
+      seccionProyectos.scrollIntoView({
         behavior: movimientoReducido.matches ? 'auto' : 'smooth',
+        block: 'start',
       });
-      actualizarEstadoCarrusel(destino, true);
+    }
+  }
+
+  function abrirCaso(slug, opciones = {}) {
+    const {
+      actualizarHash = true,
+      enfocarTab = false,
+      anunciar = true,
+      ajustarScroll = false,
+    } = opciones;
+    if (!slugsValidos.has(slug)) return;
+
+    previsualizarProyecto(slug);
+    seccionProyectos.dataset.vista = 'detalle';
+    detalleProyectos.dataset.casoActivo = slug;
+
+    let tabActiva = null;
+    for (const tab of tabsCaso) {
+      const esActiva = tab.dataset.casoTab === slug;
+      if (esActiva) {
+        tab.setAttribute('aria-current', 'location');
+        tabActiva = tab;
+      } else {
+        tab.removeAttribute('aria-current');
+      }
+    }
+
+    if (tabActiva) {
+      requestAnimationFrame(() => centrarTabActivo(tabActiva));
+      if (enfocarTab) tabActiva.focus({ preventScroll: true });
+    }
+
+    if (enlaceSiguienteProyecto && ordenSlugs.length > 1) {
+      const indiceActual = ordenSlugs.indexOf(slug);
+      const siguienteSlug = ordenSlugs[(indiceActual + 1) % ordenSlugs.length];
+      const siguienteItem = mapaItems.get(siguienteSlug);
+      enlaceSiguienteProyecto.dataset.siguienteSlug = siguienteSlug;
+      enlaceSiguienteProyecto.setAttribute('href', `#caso-${siguienteSlug}`);
+      if (tituloSiguienteProyecto && siguienteItem) {
+        tituloSiguienteProyecto.textContent = siguienteItem.dataset.titulo || siguienteSlug;
+      }
+    }
+
+    if (actualizarHash) {
+      const nuevoHash = `#caso-${slug}`;
+      if (window.location.hash !== nuevoHash && window.history?.replaceState) {
+        window.history.replaceState(null, '', nuevoHash);
+      }
+      actualizarEnlacesIdioma();
+    }
+
+    if (ajustarScroll) desplazarASeccionSiConviene();
+
+    if (anunciar && estadoProyectos) {
+      const titulo = mapaItems.get(slug)?.dataset.titulo || slug;
+      estadoProyectos.textContent = `${textos.proyecto}: ${titulo}`;
+    }
+  }
+
+  function volverAGaleria(opciones = {}) {
+    const {
+      actualizarHash = true,
+      enfocarItem = false,
+      anunciar = true,
+      ajustarScroll = false,
+    } = opciones;
+    seccionProyectos.dataset.galeriaAnimada = 'true';
+    seccionProyectos.dataset.vista = 'galeria';
+
+    if (actualizarHash) {
+      if (window.location.hash !== '#proyectos' && window.history?.replaceState) {
+        window.history.replaceState(null, '', '#proyectos');
+      }
+      actualizarEnlacesIdioma();
+    }
+
+    if (ajustarScroll) desplazarASeccionSiConviene();
+
+    if (enfocarItem) {
+      const itemActual = mapaItems.get(slugActivo);
+      if (itemActual) itemActual.focus({ preventScroll: true });
+    }
+
+    if (anunciar && estadoProyectos) {
+      estadoProyectos.textContent = textos.todosProyectos;
+    }
+  }
+
+  for (const item of itemsGaleria) {
+    const slug = item.dataset.proyectoItem;
+    item.addEventListener('mouseenter', () => previsualizarProyecto(slug));
+    item.addEventListener('focus', () => previsualizarProyecto(slug));
+    item.addEventListener('click', evento => {
+      if (evento.metaKey || evento.ctrlKey || evento.shiftKey || evento.altKey) return;
+      evento.preventDefault();
+      abrirCaso(slug, { ajustarScroll: true });
     });
   }
 
-  actualizarEstadoCarrusel(0, false);
-}
-
-/* ---------- Pestanas segmentadas en Sobre mi (solo movil <= 767 px) ---------- */
-
-const cuerpoSobreMi = document.querySelector('.sobre-mi__cuerpo[data-sobre-activa]');
-const tabsSobreMi = [...document.querySelectorAll('[data-sobre-tab]')];
-
-if (cuerpoSobreMi && tabsSobreMi.length) {
-  function activarTabSobreMi(indice, enfocar = false) {
-    const seguro = (indice + tabsSobreMi.length) % tabsSobreMi.length;
-    const activa = tabsSobreMi[seguro];
-    cuerpoSobreMi.dataset.sobreActiva = activa.dataset.sobreTab;
-    tabsSobreMi.forEach((tab, i) => {
-      const esActiva = i === seguro;
-      tab.setAttribute('aria-selected', String(esActiva));
-      tab.setAttribute('tabindex', esActiva ? '0' : '-1');
+  if (previewEnlace) {
+    previewEnlace.addEventListener('click', evento => {
+      if (evento.metaKey || evento.ctrlKey || evento.shiftKey || evento.altKey) return;
+      evento.preventDefault();
+      abrirCaso(slugActivo, { ajustarScroll: true });
     });
-    if (enfocar) activa.focus();
-    if (!observadorGeometria) programarDesplazamiento();
   }
 
-  tabsSobreMi.forEach((tab, indice) => {
-    tab.addEventListener('click', () => activarTabSobreMi(indice, false));
+  if (lienzoPreview) {
+    lienzoPreview.addEventListener('click', () => {
+      abrirCaso(slugActivo, { ajustarScroll: true });
+    });
+  }
+
+  tabsCaso.forEach((tab, indice) => {
+    const slug = tab.dataset.casoTab;
+    tab.addEventListener('click', evento => {
+      if (evento.metaKey || evento.ctrlKey || evento.shiftKey || evento.altKey) return;
+      evento.preventDefault();
+      abrirCaso(slug);
+    });
+
     tab.addEventListener('keydown', evento => {
       if (evento.key === 'ArrowRight') {
         evento.preventDefault();
-        activarTabSobreMi(indice + 1, true);
+        const siguiente = tabsCaso[(indice + 1) % tabsCaso.length];
+        abrirCaso(siguiente.dataset.casoTab, { enfocarTab: true });
       } else if (evento.key === 'ArrowLeft') {
         evento.preventDefault();
-        activarTabSobreMi(indice - 1, true);
+        const anterior = tabsCaso[(indice - 1 + tabsCaso.length) % tabsCaso.length];
+        abrirCaso(anterior.dataset.casoTab, { enfocarTab: true });
       } else if (evento.key === 'Home') {
         evento.preventDefault();
-        activarTabSobreMi(0, true);
+        abrirCaso(tabsCaso[0].dataset.casoTab, { enfocarTab: true });
       } else if (evento.key === 'End') {
         evento.preventDefault();
-        activarTabSobreMi(tabsSobreMi.length - 1, true);
+        abrirCaso(tabsCaso[tabsCaso.length - 1].dataset.casoTab, { enfocarTab: true });
       }
     });
   });
+
+  for (const botonVolver of botonesVolverProyectos) {
+    botonVolver.addEventListener('click', evento => {
+      if (evento.metaKey || evento.ctrlKey || evento.shiftKey || evento.altKey) return;
+      evento.preventDefault();
+      volverAGaleria({ enfocarItem: true, ajustarScroll: true });
+    });
+  }
+
+  if (enlaceSiguienteProyecto) {
+    enlaceSiguienteProyecto.addEventListener('click', evento => {
+      if (evento.metaKey || evento.ctrlKey || evento.shiftKey || evento.altKey) return;
+      evento.preventDefault();
+      const destino = enlaceSiguienteProyecto.dataset.siguienteSlug;
+      if (destino) abrirCaso(destino, { ajustarScroll: true });
+    });
+  }
+
+  for (const enlaceCaso of document.querySelectorAll('[data-abrir-caso]')) {
+    enlaceCaso.addEventListener('click', evento => {
+      if (evento.metaKey || evento.ctrlKey || evento.shiftKey || evento.altKey) return;
+      const destino = enlaceCaso.dataset.abrirCaso;
+      if (!slugsValidos.has(destino)) return;
+      evento.preventDefault();
+      abrirCaso(destino, { ajustarScroll: true });
+    });
+  }
+
+  document.addEventListener('keydown', evento => {
+    if (evento.key !== 'Escape') return;
+    if (menuAbierto) return;
+    if (visorCertificado?.open) return;
+    if (seccionProyectos.dataset.vista !== 'detalle') return;
+    if (seccionProyectos.contains(document.activeElement) || document.activeElement === document.body) {
+      evento.preventDefault();
+      volverAGaleria({ enfocarItem: true });
+    }
+  });
+
+  function sincronizarDesdeHash() {
+    const hash = window.location.hash;
+    const coincidencia = /^#caso-([a-z0-9-]+)$/i.exec(hash);
+    if (coincidencia && slugsValidos.has(coincidencia[1])) {
+      abrirCaso(coincidencia[1], { actualizarHash: false, anunciar: false });
+    } else if (hash === '#proyectos' && seccionProyectos.dataset.vista === 'detalle') {
+      volverAGaleria({ actualizarHash: false, anunciar: false });
+    }
+  }
+
+  window.addEventListener('hashchange', sincronizarDesdeHash);
+  previsualizarProyecto(slugActivo);
+  sincronizarDesdeHash();
+}
+
+/* ---------- Sobre mi: pausa animacion GPU de Tux fuera de pantalla ---------- */
+
+const seccionSobreMi = document.querySelector('#sobre-mi');
+if (seccionSobreMi) {
+  if ('IntersectionObserver' in window) {
+    const obsSobreMi = new IntersectionObserver(
+      entradas => {
+        for (const entrada of entradas) {
+          seccionSobreMi.dataset.enVista = entrada.isIntersecting ? 'true' : 'false';
+        }
+      },
+      { threshold: 0.05 }
+    );
+    obsSobreMi.observe(seccionSobreMi);
+  } else {
+    seccionSobreMi.dataset.enVista = 'true';
+  }
 }

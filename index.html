@@ -34,7 +34,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="alternate icon" href="assets/favicon.ico" type="image/x-icon">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=tri-gpu-5">
+  <link rel="stylesheet" href="styles.css?v=tux-movil-1">
   <link rel="stylesheet" href="inicio.css?v=22">
   <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -76,7 +76,7 @@
       document.documentElement.classList.add("js");
     })();
   </script>
-  <script src="app.js?v=dock-2" defer></script>
+  <script src="app.js?v=sobre-2" defer></script>
   <script src="inicio.js?v=16" defer></script>
 </head>
 
@@ -456,333 +456,515 @@
       </div>
     </section>
 
-    <section class="seccion seccion--proyectos" id="proyectos" aria-labelledby="proyectos-titulo">
+    <section class="seccion seccion--proyectos" id="proyectos" aria-labelledby="proyectos-titulo" data-vista="galeria"
+      data-proyecto="savio">
       <div class="seccion__fondo" aria-hidden="true">
-        <svg viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMin slice" focusable="false"
+        <svg viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid slice" focusable="false"
           xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <radialGradient id="proy-base" cx="66%" cy="8%" r="95%">
-              <stop stop-color="#0d315e" />
-              <stop offset=".42" stop-color="#0c1937" />
-              <stop offset=".78" stop-color="#0d1229" />
-              <stop offset="1" stop-color="#1b102c" />
+            <filter id="proy-sombra-suave" x="-15%" y="-15%" width="130%" height="130%">
+              <feGaussianBlur stdDeviation="24" />
+            </filter>
+            <radialGradient id="proy-ambiente-der" cx="76%" cy="46%" r="54%">
+              <stop offset="0" stop-color="#1247a1" stop-opacity=".52" />
+              <stop offset=".52" stop-color="#0a2356" stop-opacity=".28" />
+              <stop offset="1" stop-color="#070b14" stop-opacity="0" />
             </radialGradient>
-            <linearGradient id="proy-azul-fondo" x1="0" y1="0" x2=".8" y2="1">
-              <stop stop-color="#075caf" />
-              <stop offset=".35" stop-color="#00448c" />
-              <stop offset=".6" stop-color="#002c6c" />
-              <stop offset="1" stop-color="#021844" />
-            </linearGradient>
-            <linearGradient id="proy-pliegue" x1=".2" y1="0" x2=".8" y2="1">
-              <stop stop-color="#36aeff" />
-              <stop offset=".16" stop-color="#0878f9" />
-              <stop offset=".45" stop-color="#0057db" />
-              <stop offset=".72" stop-color="#002b82" />
-              <stop offset="1" stop-color="#001947" />
-            </linearGradient>
-            <linearGradient id="proy-claro" x1=".2" y1="0" x2=".6" y2="1">
-              <stop stop-color="#3dc4ff" />
-              <stop offset=".12" stop-color="#1488ff" />
-              <stop offset=".44" stop-color="#0062ed" />
-              <stop offset=".65" stop-color="#003fb3" />
-              <stop offset="1" stop-color="#001d60" />
-            </linearGradient>
-            <linearGradient id="proy-cinta" x1="0" y1=".2" x2="1" y2=".8">
-              <stop stop-color="#0e98ff" />
-              <stop offset=".12" stop-color="#0059f5" />
-              <stop offset=".4" stop-color="#00247e" />
-              <stop offset=".7" stop-color="#00134f" />
-              <stop offset=".92" stop-color="#1745da" />
-              <stop offset="1" stop-color="#5481ff" />
-            </linearGradient>
-            <linearGradient id="proy-borde" x1=".1" y1=".3" x2="1" y2=".5">
-              <stop stop-color="#3ebeff" stop-opacity="0" />
-              <stop offset=".5" stop-color="#3ebeff" />
-              <stop offset="1" stop-color="#b7efff" />
-            </linearGradient>
-            <radialGradient id="proy-purpura" cx="96%" cy="101%" r="68%">
-              <stop stop-color="#6a1b68" stop-opacity=".53" />
-              <stop offset=".6" stop-color="#4b1664" stop-opacity=".17" />
-              <stop offset="1" stop-color="#220f3b" stop-opacity="0" />
+            <radialGradient id="proy-ambiente-izq" cx="22%" cy="32%" r="48%">
+              <stop offset="0" stop-color="#0e316e" stop-opacity=".3" />
+              <stop offset=".6" stop-color="#091a3e" stop-opacity=".1" />
+              <stop offset="1" stop-color="#070b14" stop-opacity="0" />
             </radialGradient>
-            <linearGradient id="proy-sombra" x1="0" y1=".6" x2="1" y2=".2">
-              <stop stop-color="#080f24" stop-opacity=".6" />
-              <stop offset=".47" stop-color="#091326" stop-opacity=".3" />
-              <stop offset=".85" stop-color="#091326" stop-opacity="0" />
+            <linearGradient id="proy-ola-fondo" x1=".12" y1=".9" x2=".88" y2=".1">
+              <stop offset="0" stop-color="#071128" stop-opacity="0" />
+              <stop offset=".28" stop-color="#09296b" stop-opacity=".68" />
+              <stop offset=".65" stop-color="#0d57d4" stop-opacity=".82" />
+              <stop offset="1" stop-color="#35a6ff" stop-opacity=".78" />
+            </linearGradient>
+            <linearGradient id="proy-petalo-1" x1=".08" y1=".84" x2=".86" y2=".14">
+              <stop offset="0" stop-color="#07122a" stop-opacity="0" />
+              <stop offset=".24" stop-color="#092d78" stop-opacity=".74" />
+              <stop offset=".58" stop-color="#1162e4" stop-opacity=".88" />
+              <stop offset=".88" stop-color="#45b8ff" stop-opacity=".86" />
+              <stop offset="1" stop-color="#8ce0ff" stop-opacity=".7" />
+            </linearGradient>
+            <linearGradient id="proy-petalo-2" x1=".15" y1=".16" x2=".88" y2=".88">
+              <stop offset="0" stop-color="#58c4ff" stop-opacity=".84" />
+              <stop offset=".32" stop-color="#1368ea" stop-opacity=".88" />
+              <stop offset=".7" stop-color="#082e7e" stop-opacity=".72" />
+              <stop offset="1" stop-color="#070e22" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="proy-petalo-3" x1=".06" y1=".55" x2=".95" y2=".38">
+              <stop offset="0" stop-color="#07122a" stop-opacity="0" />
+              <stop offset=".3" stop-color="#0a3994" stop-opacity=".76" />
+              <stop offset=".68" stop-color="#1d7ff4" stop-opacity=".88" />
+              <stop offset="1" stop-color="#6ed0ff" stop-opacity=".8" />
+            </linearGradient>
+            <linearGradient id="proy-petalo-4" x1=".18" y1=".1" x2=".84" y2=".92">
+              <stop offset="0" stop-color="#2e96ff" stop-opacity=".76" />
+              <stop offset=".45" stop-color="#0c3ca0" stop-opacity=".72" />
+              <stop offset=".8" stop-color="#161b4f" stop-opacity=".38" />
+              <stop offset="1" stop-color="#070b14" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="proy-filo-seda" x1="0" y1=".85" x2="1" y2=".15">
+              <stop offset="0" stop-color="#3bb6ff" stop-opacity="0" />
+              <stop offset=".38" stop-color="#7fd8ff" stop-opacity=".68" />
+              <stop offset=".72" stop-color="#c6f1ff" stop-opacity=".84" />
+              <stop offset="1" stop-color="#58c4ff" stop-opacity="0" />
             </linearGradient>
           </defs>
-          <rect width="1536" height="1024" fill="url(#proy-base)" />
-          <path d="M798 0c-45 56-73 84-119 108-43 60-2 77 84 57 89-21 151-73 238-52l180 79L1353 0Z"
-            fill="url(#proy-azul-fondo)" />
-          <path d="M746 65c-43 7-79 36-83 64-5 25 34 38 80 31-25-20-17-61 3-95Z" fill="#004994" />
-          <path d="M797 0c-50 51-86 114-59 158 49-4 114-44 187-47 92-6 177 47 220 111l69-222Z"
-            fill="url(#proy-azul-fondo)" stroke="#0875ba" stroke-width=".8" />
-          <path d="M739 158c72-3 120-48 203-48 82 1 131 29 203 112" fill="none" stroke="#4092f5" stroke-width="2"
-            opacity=".75" />
-          <path d="M923 306c4-104 57-197 128-239 43-26 89-48 141-67h196c-151 75-208 155-239 285Z"
-            fill="url(#proy-pliegue)" stroke="#3daaff" stroke-width=".8" />
-          <path d="M1096 222c44-93 82-156 157-222h170c-116 63-193 135-248 243Z" fill="#0042bc" />
-          <path d="M923 306c65-134 158-185 274-219 45-13 76-6 95 10-62 40-105 101-131 183l-133 112Z"
-            fill="url(#proy-claro)" stroke="#42b8ff" stroke-width="1" />
-          <path d="M1181 244c48-115 97-195 170-244h185v270l-184 70Z" fill="url(#proy-pliegue)" />
-          <path d="M1181 244c87-118 205-180 355-180v223c-130-70-263-82-355-43Z" fill="url(#proy-claro)" stroke="#278dff"
-            stroke-width="1" />
+
+          <rect width="1536" height="1024" fill="#070b14" />
+          <rect width="1536" height="1024" fill="url(#proy-ambiente-der)" />
+          <rect width="1536" height="1024" fill="url(#proy-ambiente-izq)" />
+
+          <!-- Resplandor difuso base para profundidad de tela -->
           <path
-            d="M990 356c104-112 221-175 368-155 83 12 133 59 151 147 14 71 27 140 27 236-49-52-67-119-106-175-34-51-74-105-126-138-87-57-191-33-314 85Z"
-            fill="url(#proy-cinta)" />
-          <path d="M1032 304c101-72 211-116 326-103 83 12 133 59 151 147 14 71 27 140 27 236" fill="none"
-            stroke="url(#proy-borde)" stroke-width="2" />
-          <path d="M1497 305c17 34 25 80 39 118v161c-30-67-38-124-49-179-13-61-30-108-57-139 35 11 55 28 67 39Z"
-            fill="#0958ff" opacity=".42" />
-          <rect width="1536" height="1024" fill="url(#proy-sombra)" />
-          <rect width="1536" height="1024" fill="url(#proy-purpura)" />
+            d="M 760 580 C 860 320, 1080 155, 1345 190 C 1495 210, 1520 420, 1410 615 C 1295 820, 1020 885, 845 775 C 745 712, 718 656, 760 580 Z"
+            fill="url(#proy-ola-fondo)" opacity=".52" filter="url(#proy-sombra-suave)" />
+
+          <!-- Pliegue 1: ala superior en S-curva (Windows 11 Bloom, sin tocar y=0) -->
+          <path
+            d="M 760 475 C 835 315, 995 142, 1215 126 C 1360 116, 1460 198, 1445 318 C 1430 434, 1270 438, 1140 468 C 985 504, 865 568, 760 475 Z"
+            fill="url(#proy-petalo-1)" />
+
+          <!-- Sombra suave entre pliegues 1 y 2 -->
+          <path
+            d="M 850 515 C 975 395, 1195 320, 1395 365 C 1455 378, 1475 462, 1415 545 C 1320 676, 1085 695, 920 615 C 845 578, 818 545, 850 515 Z"
+            fill="#040c22" opacity=".48" filter="url(#proy-sombra-suave)" />
+
+          <!-- Pliegue 2: banda diagonal principal envolvente -->
+          <path
+            d="M 705 632 C 772 448, 976 306, 1212 292 C 1388 282, 1498 374, 1468 514 C 1436 664, 1252 678, 1094 654 C 928 628, 774 716, 705 632 Z"
+            fill="url(#proy-petalo-2)" />
+
+          <!-- Pliegue 3: cresta central de seda plegada en S -->
+          <path
+            d="M 848 564 C 918 424, 1096 356, 1268 398 C 1396 428, 1448 532, 1382 628 C 1316 724, 1144 720, 1022 666 C 918 620, 816 626, 848 564 Z"
+            fill="url(#proy-petalo-3)" />
+
+          <!-- Pliegue 4: cinta inferior suave que se disuelve hacia Sobre mi -->
+          <path
+            d="M 825 718 C 938 618, 1168 594, 1334 676 C 1432 724, 1434 842, 1306 896 C 1168 954, 962 912, 858 824 C 804 778, 788 750, 825 718 Z"
+            fill="url(#proy-petalo-4)" />
+
+          <!-- Filos de luz en las crestas (se desvanecen a 0 en ambos extremos) -->
+          <path d="M 808 422 C 892 268, 1044 134, 1232 126 C 1344 122, 1424 176, 1444 268" fill="none"
+            stroke="url(#proy-filo-seda)" stroke-width="1.65" stroke-linecap="round" />
+          <path d="M 744 584 C 836 414, 1026 300, 1236 294 C 1362 290, 1450 344, 1472 442" fill="none"
+            stroke="url(#proy-filo-seda)" stroke-width="1.5" stroke-linecap="round" opacity=".86" />
+          <path d="M 868 544 C 948 418, 1114 366, 1272 402 C 1358 422, 1408 486, 1402 562" fill="none"
+            stroke="url(#proy-filo-seda)" stroke-width="1.35" stroke-linecap="round" opacity=".78" />
         </svg>
       </div>
 
-      <header class="seccion__cabecera revelar">
-        <p class="seccion__etiqueta">
-          <svg class="icono" aria-hidden="true">
+      <header class="proyectos__encabezado revelar">
+        <div class="proyectos__marca">
+          <svg class="icono proyectos__icono" aria-hidden="true" focusable="false">
             <use href="#icono-cuadricula" />
           </svg>
-          01 / Proyectos
-        </p>
-        <h2 class="seccion__titulo" id="proyectos-titulo">Proyectos seleccionados</h2>
-        <p class="seccion__subtitulo">Sistemas, arquitectura backend e interfaces que diseño y construyo.</p>
+          <h2 class="proyectos__titulo" id="proyectos-titulo">Proyectos</h2>
+        </div>
+        <p class="proyectos__intro">IA aplicada, aplicaciones web y herramientas para desarrollo.</p>
+        <a class="proyectos__volver" href="#proyectos" data-proyectos-volver>Todos los proyectos</a>
       </header>
 
-      <div class="proyectos__controles" role="group" aria-label="Navegación de proyectos">
-        <button class="proyectos__nav-btn" type="button" data-proyectos-paso="-1" aria-label="Proyecto anterior"
-          aria-controls="pista-proyectos" aria-disabled="true">
-          <svg class="icono" aria-hidden="true">
-            <use href="#icono-flecha" />
-          </svg>
-        </button>
-        <div class="proyectos__indicador" aria-hidden="true">
-          <span class="proyectos__puntos">
-            <i class="activo"></i><i></i><i></i><i></i><i></i>
-          </span>
-          <span class="proyectos__conteo">1 / 5</span>
-        </div>
-        <button class="proyectos__nav-btn" type="button" data-proyectos-paso="1" aria-label="Proyecto siguiente"
-          aria-controls="pista-proyectos" aria-disabled="false">
-          <svg class="icono" aria-hidden="true">
-            <use href="#icono-flecha" />
-          </svg>
-        </button>
-      </div>
       <p id="proyectos-estado" class="sr-only" role="status" aria-live="polite"></p>
 
-      <div class="proyectos__pista" id="pista-proyectos">
-        <article class="proyecto-destacado revelar" aria-labelledby="proyecto-savio-titulo">
-          <div class="proyecto-destacado__texto">
-            <div class="proyecto-destacado__cabecera">
-              <h3 id="proyecto-savio-titulo">Savio AI</h3>
-              <span class="badge badge--curso">
-                <svg class="icono" aria-hidden="true">
-                  <use href="#icono-matraz" />
-                </svg>
-                Investigación aplicada
-              </span>
-            </div>
-            <p class="proyecto__meta">Proyecto académico en equipo de la UTB</p>
-            <p class="proyecto-destacado__descripcion">El equipo desarrolló un prototipo para Savio (Moodle) que usa un
-              modelo de lenguaje pequeño
-              para interpretar puntuaciones de cuestionarios de orientación vocacional, personalidad y estilos de
-              aprendizaje.</p>
-            <dl class="proyecto-ficha">
-              <dt>Mi aporte</dt>
-              <dd>Implementé el backend de inferencia local en Python con Ollama, evalué el modelo cuantizado en CPU
-                e integré tres bloques de cuestionarios en Moodle con Docker.</dd>
-            </dl>
-            <ul class="chips" aria-label="Tecnologías del proyecto">
-              <li class="chip">Python</li>
-              <li class="chip">Ollama</li>
-              <li class="chip">Moodle</li>
-              <li class="chip">Docker</li>
-            </ul>
-            <a class="proyecto__enlace proyecto__enlace--boton" href="https://github.com/ISCOUTB/savio-ai-recommender"
-              target="_blank" rel="noopener noreferrer">
-              <svg class="icono" aria-hidden="true">
-                <use href="#icono-github" />
-              </svg>
-              Ver repositorio
-              <svg class="icono proyecto__enlace-ext" aria-hidden="true">
-                <use href="#icono-externo" />
-              </svg>
-              <span class="sr-only"> en GitHub (abre en una pestaña nueva)</span>
-            </a>
-          </div>
-          <div class="proyecto__visual proyecto__visual--imagen">
-            <img src="assets/proyectos/savio-ai-portada.webp"
+      <div class="proyectos__galeria" data-proyectos-galeria>
+        <div class="proyectos__escenario">
+          <div class="proyectos__lienzo" data-preview-lienzo>
+            <img class="proyectos__preview-img" data-preview-img="savio" data-activa="true"
+              src="assets/proyectos/savio-ai-portada.webp"
               alt="Ilustración de cuestionarios que pasan por un procesador de IA para generar un informe de orientación"
               width="1119" height="630" loading="lazy" decoding="async">
+            <img class="proyectos__preview-img" data-preview-img="sipiit"
+              src="assets/proyectos/sipiit-portada.webp"
+              srcset="assets/proyectos/sipiit-portada-448.webp 448w, assets/proyectos/sipiit-portada-800.webp 800w, assets/proyectos/sipiit-portada.webp 1280w"
+              sizes="(max-width: 959px) 100vw, 44rem"
+              alt="Ilustración de un portátil que muestra una cola de incidentes informáticos ordenados por prioridad"
+              width="1280" height="720" loading="lazy" decoding="async" aria-hidden="true">
+            <img class="proyectos__preview-img" data-preview-img="gyr"
+              src="assets/proyectos/gyr-barber-portada.webp"
+              alt="Ilustración de una agenda de citas en un teléfono junto a unas tijeras y un peine de barbería"
+              width="1120" height="630" loading="lazy" decoding="async" aria-hidden="true">
+            <img class="proyectos__preview-img" data-preview-img="pocketrepro" data-fit="contain"
+              src="assets/proyectos/pocketrepro-portada.webp"
+              alt="Un teléfono conectado a un PC que muestra los reportes bug.md y bug.json"
+              width="960" height="403" loading="lazy" decoding="async" aria-hidden="true">
+            <img class="proyectos__preview-img" data-preview-img="recap"
+              src="assets/proyectos/recap-portada.webp"
+              alt="Ilustración de unos audífonos junto a un gráfico de historial de precios con una alerta"
+              width="1120" height="630" loading="lazy" decoding="async" aria-hidden="true">
+            <span class="proyectos__lienzo-cta" aria-hidden="true">
+              <span>Abrir caso</span>
+              <svg class="icono" focusable="false">
+                <use href="#icono-flecha" />
+              </svg>
+            </span>
           </div>
-        </article>
 
-        <div class="proyectos__grid">
-          <article class="proyecto proyecto--con-imagen revelar" aria-labelledby="proyecto-sipiit-titulo">
-            <div class="proyecto__cuerpo">
-              <div class="proyecto__cabecera">
-                <h3 id="proyecto-sipiit-titulo">Intelligent IT Incident Prioritization System (SIPIIT)</h3>
-                <span class="badge badge--terminado">
-                  <svg class="icono" aria-hidden="true">
-                    <use href="#icono-check" />
-                  </svg>Terminado
-                </span>
+          <div class="proyectos__resumen">
+            <p class="proyectos__cat" data-preview-cat>IA aplicada</p>
+            <div class="proyectos__resumen-fila">
+              <div class="proyectos__resumen-texto">
+                <h3 class="proyectos__resumen-titulo" data-preview-titulo>Savio AI</h3>
+                <p class="proyectos__resumen-desc" data-preview-desc>Inferencia local para la orientación estudiantil en
+                  Moodle.</p>
               </div>
-              <p class="proyecto__meta">Proyecto en equipo · <time datetime="2026-02">febrero de 2026</time> -
-                <time datetime="2026-05">mayo de 2026</time>
-              </p>
-              <p class="proyecto__descripcion">Desarrollamos una plataforma ITSM para gestionar y priorizar incidentes
-                de TI,
-                con un backend en Python.</p>
-              <dl class="proyecto-ficha">
-                <dt>Mi aporte</dt>
-                <dd>Diseñé y construí las pantallas y componentes de la interfaz en Flutter con una arquitectura
-                  modular,
-                  gestión de estado con Riverpod y navegación por rol con go_router.</dd>
-              </dl>
-              <ul class="chips" aria-label="Tecnologías del proyecto">
-                <li class="chip">Flutter</li>
-                <li class="chip">Dart</li>
-                <li class="chip">Riverpod</li>
-                <li class="chip">go_router</li>
-                <li class="chip">Git</li>
-              </ul>
-              <a class="proyecto__enlace proyecto__enlace--boton"
-                href="https://github.com/Oyhs-co/Intelligent-IT-incident-prioritization-system" target="_blank"
-                rel="noopener noreferrer">
-                <svg class="icono" aria-hidden="true">
-                  <use href="#icono-github" />
+              <a class="proyectos__ver" href="#caso-savio" data-preview-enlace>
+                <span>Ver proyecto</span>
+                <svg class="icono" aria-hidden="true" focusable="false">
+                  <use href="#icono-flecha" />
                 </svg>
-                Ver repositorio
-                <svg class="icono proyecto__enlace-ext" aria-hidden="true">
-                  <use href="#icono-externo" />
-                </svg>
-                <span class="sr-only"> en GitHub (abre en una pestaña nueva)</span>
               </a>
             </div>
-            <div class="proyecto__visual proyecto__visual--imagen">
-              <img src="assets/proyectos/sipiit-portada.webp"
-                srcset="assets/proyectos/sipiit-portada-448.webp 448w, assets/proyectos/sipiit-portada-800.webp 800w, assets/proyectos/sipiit-portada.webp 1280w"
-                sizes="(max-width: 899px) calc(100vw - clamp(2.5rem, 9vw, 9rem) - 2rem), 40rem"
-                alt="Ilustración de un portátil que muestra una cola de incidentes informáticos ordenados por prioridad"
-                width="1280" height="720" loading="lazy" decoding="async">
+          </div>
+        </div>
+
+        <ul class="proyectos__lista" aria-label="Lista de proyectos">
+          <li>
+            <a class="proyectos__item" href="#caso-savio" data-proyecto-item="savio" data-activo="true"
+              data-cat="IA aplicada" data-titulo="Savio AI"
+              data-desc="Inferencia local para la orientación estudiantil en Moodle.">
+              <span class="proyectos__item-texto">
+                <span class="proyectos__item-titulo">Savio AI</span>
+                <span class="proyectos__item-cat">IA aplicada</span>
+              </span>
+              <span class="proyectos__item-destino">
+                <span class="proyectos__thumb">
+                  <img src="assets/proyectos/savio-ai-portada.webp" alt="" width="1119" height="630" loading="lazy"
+                    decoding="async">
+                </span>
+                <svg class="icono proyectos__item-flecha" aria-hidden="true" focusable="false">
+                  <use href="#icono-flecha" />
+                </svg>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="proyectos__item" href="#caso-sipiit" data-proyecto-item="sipiit"
+              data-cat="Gestión de incidentes" data-titulo="SIPIIT"
+              data-desc="Una plataforma para gestionar y priorizar incidentes de TI.">
+              <span class="proyectos__item-texto">
+                <span class="proyectos__item-titulo">SIPIIT</span>
+                <span class="proyectos__item-cat">Gestión de incidentes</span>
+              </span>
+              <span class="proyectos__item-destino">
+                <span class="proyectos__thumb">
+                  <img src="assets/proyectos/sipiit-portada-448.webp" alt="" width="448" height="252" loading="lazy"
+                    decoding="async">
+                </span>
+                <svg class="icono proyectos__item-flecha" aria-hidden="true" focusable="false">
+                  <use href="#icono-flecha" />
+                </svg>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="proyectos__item" href="#caso-gyr" data-proyecto-item="gyr"
+              data-cat="Aplicación full-stack" data-titulo="GyR Barber"
+              data-desc="Una plataforma web para reservar citas y gestionar una barbería.">
+              <span class="proyectos__item-texto">
+                <span class="proyectos__item-titulo">GyR Barber</span>
+                <span class="proyectos__item-cat">Aplicación full-stack</span>
+              </span>
+              <span class="proyectos__item-destino">
+                <span class="proyectos__thumb">
+                  <img src="assets/proyectos/gyr-barber-portada.webp" alt="" width="1120" height="630" loading="lazy"
+                    decoding="async">
+                </span>
+                <svg class="icono proyectos__item-flecha" aria-hidden="true" focusable="false">
+                  <use href="#icono-flecha" />
+                </svg>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="proyectos__item" href="#caso-pocketrepro" data-proyecto-item="pocketrepro"
+              data-cat="Herramienta de desarrollo" data-titulo="PocketRepro"
+              data-desc="Un plugin de Vite para registrar errores web desde el teléfono.">
+              <span class="proyectos__item-texto">
+                <span class="proyectos__item-titulo">PocketRepro</span>
+                <span class="proyectos__item-cat">Herramienta de desarrollo</span>
+              </span>
+              <span class="proyectos__item-destino">
+                <span class="proyectos__thumb" data-fit="contain">
+                  <img src="assets/proyectos/pocketrepro-portada.webp" alt="" width="960" height="403" loading="lazy"
+                    decoding="async">
+                </span>
+                <svg class="icono proyectos__item-flecha" aria-hidden="true" focusable="false">
+                  <use href="#icono-flecha" />
+                </svg>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="proyectos__item" href="#caso-recap" data-proyecto-item="recap"
+              data-cat="Extensión de Chrome" data-titulo="RECAP"
+              data-desc="Una extensión planteada para consultar el historial de precios de Mercado Libre en Colombia.">
+              <span class="proyectos__item-texto">
+                <span class="proyectos__item-titulo">RECAP</span>
+                <span class="proyectos__item-cat">Extensión de Chrome</span>
+              </span>
+              <span class="proyectos__item-destino">
+                <span class="proyectos__thumb">
+                  <img src="assets/proyectos/recap-portada.webp" alt="" width="1120" height="630" loading="lazy"
+                    decoding="async">
+                </span>
+                <svg class="icono proyectos__item-flecha" aria-hidden="true" focusable="false">
+                  <use href="#icono-flecha" />
+                </svg>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="proyectos__detalle" data-proyectos-detalle data-caso-activo="savio">
+        <nav class="proyectos__tabs" aria-label="Selector de proyectos">
+          <a class="proyectos__tab" href="#caso-savio" data-caso-tab="savio" aria-current="location">Savio AI</a>
+          <a class="proyectos__tab" href="#caso-sipiit" data-caso-tab="sipiit">SIPIIT</a>
+          <a class="proyectos__tab" href="#caso-gyr" data-caso-tab="gyr">GyR Barber</a>
+          <a class="proyectos__tab" href="#caso-pocketrepro" data-caso-tab="pocketrepro">PocketRepro</a>
+          <a class="proyectos__tab" href="#caso-recap" data-caso-tab="recap">RECAP</a>
+        </nav>
+
+        <div class="proyectos__casos">
+          <article class="caso" id="caso-savio" data-caso="savio" aria-labelledby="caso-savio-titulo">
+            <div class="caso__narrativa">
+              <div class="caso__meta-linea">
+                <p class="caso__meta">Proyecto académico en equipo · UTB</p>
+                <span class="caso__estado" data-tono="azul">Investigación aplicada</span>
+              </div>
+              <h3 class="caso__titulo" id="caso-savio-titulo">Savio AI</h3>
+              <p class="caso__descripcion">Construimos un prototipo para Savio (Moodle) con un modelo de lenguaje
+                pequeño que interpreta resultados de cuestionarios de orientación vocacional, personalidad y estilos de
+                aprendizaje.</p>
+              <div class="caso__aporte">
+                <h4 class="caso__aporte-titulo">Mi aporte</h4>
+                <p class="caso__aporte-texto">Implementé el backend de inferencia local en Python con Ollama, evalué el
+                  modelo cuantizado en CPU e integré tres bloques de cuestionarios en Moodle con Docker.</p>
+              </div>
+            </div>
+
+            <div class="caso__panel">
+              <div class="caso__visual">
+                <img src="assets/proyectos/savio-ai-portada.webp"
+                  alt="Ilustración de cuestionarios que pasan por un procesador de IA para generar un informe de orientación"
+                  width="1119" height="630" loading="lazy" decoding="async">
+              </div>
+              <div class="caso__tec">
+                <p class="caso__tec-titulo">Tecnologías</p>
+                <ul class="caso__chips" aria-label="Tecnologías del proyecto">
+                  <li class="caso__chip">Python</li>
+                  <li class="caso__chip">Ollama</li>
+                  <li class="caso__chip">Moodle</li>
+                  <li class="caso__chip">Docker</li>
+                </ul>
+              </div>
+              <div class="caso__acciones">
+                <a class="caso__boton caso__boton--primario" href="https://github.com/ISCOUTB/savio-ai-recommender"
+                  target="_blank" rel="noopener noreferrer">
+                  <svg class="icono" aria-hidden="true" focusable="false">
+                    <use href="#icono-github" />
+                  </svg>
+                  <span>Ver repositorio</span>
+                  <span class="sr-only"> en GitHub (abre en una pestaña nueva)</span>
+                </a>
+              </div>
             </div>
           </article>
 
-          <article class="proyecto revelar" aria-labelledby="proyecto-gyr-titulo">
-            <div class="proyecto__cuerpo">
-              <div class="proyecto__cabecera">
-                <h3 id="proyecto-gyr-titulo">GyR Barber</h3>
-                <span class="badge badge--progreso">
-                  <svg class="icono" aria-hidden="true">
-                    <use href="#icono-calendario" />
-                  </svg>En progreso
-                </span>
+          <article class="caso" id="caso-sipiit" data-caso="sipiit" aria-labelledby="caso-sipiit-titulo">
+            <div class="caso__narrativa">
+              <div class="caso__meta-linea">
+                <p class="caso__meta">Proyecto en equipo · <time datetime="2026-02">feb. 2026</time> –
+                  <time datetime="2026-05">may. 2026</time>
+                </p>
+                <span class="caso__estado" data-tono="verde">Terminado</span>
               </div>
-              <p class="proyecto__meta">Aplicación web · Reservas y servicios</p>
-              <p class="proyecto__descripcion">Plataforma full-stack de reservas, agenda y gestión de servicios.</p>
-              <p class="proyecto__descripcion">Construyo la lógica backend en Python, el modelo relacional en
-                PostgreSQL/Supabase y la interfaz web en React y
-                Tailwind CSS.</p>
-              <ul class="chips" aria-label="Tecnologías del proyecto">
-                <li class="chip">React</li>
-                <li class="chip">Python</li>
-                <li class="chip">Supabase</li>
-                <li class="chip">PostgreSQL</li>
-                <li class="chip">Tailwind CSS</li>
-              </ul>
+              <h3 class="caso__titulo" id="caso-sipiit-titulo">SIPIIT</h3>
+              <p class="caso__descripcion">Desarrollamos una plataforma ITSM con backend en Python para registrar,
+                clasificar y priorizar incidentes de TI según su impacto operativo.</p>
+              <div class="caso__aporte">
+                <h4 class="caso__aporte-titulo">Mi aporte</h4>
+                <p class="caso__aporte-texto">Diseñé y construí las pantallas y componentes de la interfaz en Flutter
+                  con arquitectura modular, gestión de estado con Riverpod y navegación por rol con go_router.</p>
+              </div>
             </div>
-            <div class="proyecto__visual proyecto__visual--imagen proyecto__visual--completa">
-              <img src="assets/proyectos/gyr-barber-portada.webp"
-                alt="Ilustración de una agenda de citas en un teléfono junto a unas tijeras y un peine de barbería"
-                width="1120" height="630" loading="lazy" decoding="async">
+
+            <div class="caso__panel">
+              <div class="caso__visual">
+                <img src="assets/proyectos/sipiit-portada.webp"
+                  srcset="assets/proyectos/sipiit-portada-448.webp 448w, assets/proyectos/sipiit-portada-800.webp 800w, assets/proyectos/sipiit-portada.webp 1280w"
+                  sizes="(max-width: 959px) 100vw, 40rem"
+                  alt="Ilustración de un portátil que muestra una cola de incidentes informáticos ordenados por prioridad"
+                  width="1280" height="720" loading="lazy" decoding="async">
+              </div>
+              <div class="caso__tec">
+                <p class="caso__tec-titulo">Tecnologías</p>
+                <ul class="caso__chips" aria-label="Tecnologías del proyecto">
+                  <li class="caso__chip">Flutter</li>
+                  <li class="caso__chip">Dart</li>
+                  <li class="caso__chip">Riverpod</li>
+                  <li class="caso__chip">go_router</li>
+                  <li class="caso__chip">Python</li>
+                </ul>
+              </div>
+              <div class="caso__acciones">
+                <a class="caso__boton caso__boton--primario"
+                  href="https://github.com/Oyhs-co/Intelligent-IT-incident-prioritization-system" target="_blank"
+                  rel="noopener noreferrer">
+                  <svg class="icono" aria-hidden="true" focusable="false">
+                    <use href="#icono-github" />
+                  </svg>
+                  <span>Ver repositorio</span>
+                  <span class="sr-only"> en GitHub (abre en una pestaña nueva)</span>
+                </a>
+              </div>
             </div>
-            <p class="proyecto__nota">Sin repositorio público</p>
           </article>
 
-          <article class="proyecto revelar" aria-labelledby="proyecto-pocketrepro-titulo">
-            <div class="proyecto__cuerpo">
-              <div class="proyecto__cabecera">
-                <h3 id="proyecto-pocketrepro-titulo">PocketRepro</h3>
-                <span class="badge badge--terminado">
-                  <svg class="icono" aria-hidden="true">
-                    <use href="#icono-check" />
-                  </svg>v0.1.0
-                </span>
+          <article class="caso" id="caso-gyr" data-caso="gyr" aria-labelledby="caso-gyr-titulo">
+            <div class="caso__narrativa">
+              <div class="caso__meta-linea">
+                <p class="caso__meta">Aplicación web · Reservas y servicios</p>
+                <span class="caso__estado" data-tono="azul">En progreso</span>
               </div>
-              <p class="proyecto__meta">Plugin de Vite · Depuración web móvil</p>
-              <p class="proyecto__descripcion">Desarrollé un plugin que conecta un teléfono real al servidor de
-                desarrollo
-                mediante un QR de un solo uso. Permite revisar las acciones autorizadas y los errores de JavaScript
-                antes de guardar
+              <h3 class="caso__titulo" id="caso-gyr-titulo">GyR Barber</h3>
+              <p class="caso__descripcion">Una plataforma web para reservar citas, organizar la agenda y gestionar los
+                servicios de una barbería.</p>
+              <div class="caso__aporte">
+                <h4 class="caso__aporte-titulo">Mi aporte</h4>
+                <p class="caso__aporte-texto">Construyo la lógica backend en Python, el modelo relacional en PostgreSQL
+                  con Supabase y la interfaz web en React y Tailwind CSS.</p>
+              </div>
+            </div>
+
+            <div class="caso__panel">
+              <div class="caso__visual">
+                <img src="assets/proyectos/gyr-barber-portada.webp"
+                  alt="Ilustración de una agenda de citas en un teléfono junto a unas tijeras y un peine de barbería"
+                  width="1120" height="630" loading="lazy" decoding="async">
+              </div>
+              <div class="caso__tec">
+                <p class="caso__tec-titulo">Tecnologías</p>
+                <ul class="caso__chips" aria-label="Tecnologías del proyecto">
+                  <li class="caso__chip">Python</li>
+                  <li class="caso__chip">PostgreSQL</li>
+                  <li class="caso__chip">Supabase</li>
+                  <li class="caso__chip">React</li>
+                  <li class="caso__chip">Tailwind CSS</li>
+                </ul>
+              </div>
+              <p class="caso__privado">Sin repositorio público</p>
+            </div>
+          </article>
+
+          <article class="caso" id="caso-pocketrepro" data-caso="pocketrepro" aria-labelledby="caso-pocketrepro-titulo">
+            <div class="caso__narrativa">
+              <div class="caso__meta-linea">
+                <p class="caso__meta">Plugin de Vite · Depuración web móvil</p>
+                <span class="caso__estado" data-tono="verde">v0.1.0</span>
+              </div>
+              <h3 class="caso__titulo" id="caso-pocketrepro-titulo">PocketRepro</h3>
+              <p class="caso__descripcion">Conecta un teléfono al servidor de desarrollo mediante un QR de un solo uso.
+                Permite revisar las acciones autorizadas y los errores de JavaScript antes de guardar
                 <code>bug.md</code> y <code>bug.json</code> en el proyecto local.
               </p>
-              <p class="proyecto__descripcion">Captura las acciones autorizadas, el navegador y el tamaño de pantalla.
-                Excluye valores de
-                formularios y cookies.</p>
-              <p class="proyecto__meta">Probado con Chrome en Android y Windows 11. Solo para desarrollo. Licencia MIT.
-              </p>
-              <ul class="chips" aria-label="Tecnologías del proyecto">
-                <li class="chip">TypeScript</li>
-                <li class="chip">Vite 8</li>
-                <li class="chip">Node.js</li>
-                <li class="chip">Playwright</li>
-              </ul>
+              <p class="caso__nota">Probado con Chrome en Android y Windows 11. Solo para desarrollo. Licencia MIT.</p>
+              <div class="caso__aporte">
+                <h4 class="caso__aporte-titulo">Mi aporte</h4>
+                <p class="caso__aporte-texto">Desarrollé el plugin para capturar acciones autorizadas, navegador y
+                  tamaño de pantalla. Excluye los valores de formularios y las cookies.</p>
+              </div>
             </div>
-            <div class="proyecto__visual proyecto__visual--imagen">
-              <img src="assets/proyectos/pocketrepro-portada.webp"
-                alt="Un teléfono conectado a un PC que muestra los reportes bug.md y bug.json" width="960" height="403"
-                loading="lazy" decoding="async">
-            </div>
-            <div class="proyecto__acciones">
-              <a class="proyecto__enlace proyecto__enlace--boton" href="https://github.com/Jesus-engineer/PocketRepro"
-                target="_blank" rel="noopener noreferrer">
-                <svg class="icono" aria-hidden="true">
-                  <use href="#icono-github" />
-                </svg>
-                Ver repositorio
-                <svg class="icono proyecto__enlace-ext" aria-hidden="true">
-                  <use href="#icono-externo" />
-                </svg>
-                <span class="sr-only"> en GitHub (abre en una pestaña nueva)</span>
-              </a>
-              <a class="proyecto__enlace" href="https://www.npmjs.com/package/vite-plugin-pocketrepro" target="_blank"
-                rel="noopener noreferrer" aria-label="Paquete de PocketRepro en npm (abre en una pestaña nueva)">npm</a>
+
+            <div class="caso__panel">
+              <div class="caso__visual" data-fit="contain">
+                <img src="assets/proyectos/pocketrepro-portada.webp"
+                  alt="Un teléfono conectado a un PC que muestra los reportes bug.md y bug.json" width="960"
+                  height="403" loading="lazy" decoding="async">
+              </div>
+              <div class="caso__tec">
+                <p class="caso__tec-titulo">Tecnologías</p>
+                <ul class="caso__chips" aria-label="Tecnologías del proyecto">
+                  <li class="caso__chip">TypeScript</li>
+                  <li class="caso__chip">Vite 8</li>
+                  <li class="caso__chip">Node.js</li>
+                  <li class="caso__chip">Playwright</li>
+                </ul>
+              </div>
+              <div class="caso__acciones">
+                <a class="caso__boton caso__boton--primario" href="https://github.com/Jesus-engineer/PocketRepro"
+                  target="_blank" rel="noopener noreferrer">
+                  <svg class="icono" aria-hidden="true" focusable="false">
+                    <use href="#icono-github" />
+                  </svg>
+                  <span>Ver repositorio</span>
+                  <span class="sr-only"> en GitHub (abre en una pestaña nueva)</span>
+                </a>
+                <a class="caso__boton caso__boton--secundario"
+                  href="https://www.npmjs.com/package/vite-plugin-pocketrepro" target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Paquete de PocketRepro en npm (abre en una pestaña nueva)">npm</a>
+              </div>
             </div>
           </article>
 
-          <article class="proyecto proyecto--con-imagen revelar" aria-labelledby="proyecto-recap-titulo">
-            <div class="proyecto__cuerpo">
-              <div class="proyecto__cabecera">
-                <h3 id="proyecto-recap-titulo">RECAP</h3>
-                <span class="badge badge--progreso">
-                  <svg class="icono" aria-hidden="true">
-                    <use href="#icono-calendario" />
-                  </svg>En planificación
-                </span>
+          <article class="caso" id="caso-recap" data-caso="recap" aria-labelledby="caso-recap-titulo">
+            <div class="caso__narrativa">
+              <div class="caso__meta-linea">
+                <p class="caso__meta">Extensión de Chrome (Manifest V3) · Proyecto en equipo</p>
+                <span class="caso__estado" data-tono="azul">En planificación</span>
               </div>
-              <p class="proyecto__meta">Extensión de Chrome (Manifest V3) · Proyecto en equipo</p>
-              <p class="proyecto__descripcion">Diseñamos una extensión para las fichas de producto de Mercado Libre
-                Colombia.
-                El alcance previsto incluye historial de precios en COP con filtros por periodo y valores mínimos y
-                máximos,
-                alertas por precio objetivo y comparación por vendedor y variante.</p>
-              <dl class="proyecto-ficha">
-                <dt>Mi aporte</dt>
-                <dd>Documenté la hoja de ruta y el flujo de colaboración en GitHub, y preparé las plantillas
-                  de issues y pull requests.</dd>
-              </dl>
-              <p class="proyecto__nota">Repositorio privado</p>
+              <h3 class="caso__titulo" id="caso-recap-titulo">RECAP</h3>
+              <p class="caso__descripcion">Diseñamos una extensión para Mercado Libre Colombia. El alcance previsto
+                incluye historial de precios en COP, filtros por periodo y rango, alertas por precio objetivo y
+                comparación por vendedor y variante.</p>
+              <div class="caso__aporte">
+                <h4 class="caso__aporte-titulo">Mi aporte</h4>
+                <p class="caso__aporte-texto">Documenté la hoja de ruta y el flujo de colaboración en GitHub, y preparé
+                  las plantillas de issues y pull requests.</p>
+              </div>
             </div>
-            <div class="proyecto__visual proyecto__visual--imagen">
-              <img src="assets/proyectos/recap-portada.webp"
-                alt="Ilustración de unos audífonos junto a un gráfico de historial de precios con una alerta"
-                width="1120" height="630" loading="lazy" decoding="async">
+
+            <div class="caso__panel">
+              <div class="caso__visual">
+                <img src="assets/proyectos/recap-portada.webp"
+                  alt="Ilustración de unos audífonos junto a un gráfico de historial de precios con una alerta"
+                  width="1120" height="630" loading="lazy" decoding="async">
+              </div>
+              <div class="caso__tec">
+                <p class="caso__tec-titulo">Tecnologías</p>
+                <ul class="caso__chips" aria-label="Tecnologías del proyecto">
+                  <li class="caso__chip">Manifest V3</li>
+                  <li class="caso__chip">JavaScript</li>
+                  <li class="caso__chip">Chrome APIs</li>
+                  <li class="caso__chip">GitHub</li>
+                </ul>
+              </div>
+              <p class="caso__privado">Repositorio privado</p>
             </div>
           </article>
         </div>
+
+        <nav class="proyectos__pie-detalle" aria-label="Navegación al pie del proyecto">
+          <a class="proyectos__pie-volver" href="#proyectos" data-proyectos-volver>
+            <svg class="icono" aria-hidden="true" focusable="false">
+              <use href="#icono-flecha" />
+            </svg>
+            <span>Todos los proyectos</span>
+          </a>
+          <a class="proyectos__pie-siguiente" href="#caso-sipiit" data-proyectos-siguiente>
+            <span class="proyectos__pie-etiqueta">Siguiente:</span>
+            <strong data-proyectos-siguiente-titulo>SIPIIT</strong>
+            <svg class="icono" aria-hidden="true" focusable="false">
+              <use href="#icono-flecha" />
+            </svg>
+          </a>
+        </nav>
       </div>
     </section>
 
@@ -823,153 +1005,148 @@
         </svg>
       </div>
 
-      <header class="seccion__cabecera revelar">
-        <p class="seccion__etiqueta">
-          <svg class="icono" aria-hidden="true">
-            <use href="#icono-tux-marca" />
-          </svg>
-          02 / Sobre mí
-        </p>
-        <h2 class="seccion__titulo" id="sobre-mi-titulo">Un poco sobre mí</h2>
-      </header>
+      <div class="sobre-mi__hero">
+        <div class="sobre-mi__intro revelar">
+          <p class="sobre-mi__eyebrow">
+            <svg class="icono" aria-hidden="true" focusable="false">
+              <use href="#icono-tux-marca" />
+            </svg>
+            Sobre mí
+          </p>
+          <h2 class="sobre-mi__titulo" id="sobre-mi-titulo">
+            Desarrollo
+            <span class="sobre-mi__titulo-acento">backend</span>
+          </h2>
+          <div class="sobre-mi__bio">
+            <p>Diseño <strong>arquitecturas backend y APIs</strong> con Python y SQL. También desarrollo interfaces con
+              React, JavaScript y Flutter.</p>
+            <p>Contribuyo al backend de <strong>Savio AI</strong>, un proyecto académico en equipo de la UTB. Como
+              mentor en TEPAYA, acompaño procesos técnicos y de integración.</p>
+          </div>
+          <nav class="sobre-mi__anclas" aria-label="Atajos de Sobre mí">
+            <a class="sobre-mi__ancla" href="#trayectoria">Trayectoria</a>
+            <a class="sobre-mi__ancla" href="#habilidades">Habilidades</a>
+          </nav>
+        </div>
 
-      <div class="sobre-mi__tabs" role="tablist" aria-label="Vistas de Sobre mí">
-        <button class="sobre-mi__tab" type="button" role="tab" id="tab-sobre-perfil" data-sobre-tab="perfil"
-          aria-selected="true" aria-controls="panel-sobre-perfil" tabindex="0">Perfil</button>
-        <button class="sobre-mi__tab" type="button" role="tab" id="tab-sobre-trayectoria" data-sobre-tab="trayectoria"
-          aria-selected="false" aria-controls="panel-sobre-trayectoria" tabindex="-1">Trayectoria</button>
-        <button class="sobre-mi__tab" type="button" role="tab" id="tab-sobre-habilidades" data-sobre-tab="habilidades"
-          aria-selected="false" aria-controls="panel-sobre-habilidades" tabindex="-1">Habilidades</button>
+        <div class="sobre-mi__arte revelar" aria-hidden="true">
+          <span class="sobre-mi__ondas"></span>
+          <svg class="penguino" viewBox="970 170 476 528" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="penguino-linea" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="#ffd38b" />
+                <stop offset=".5" stop-color="#ffc573" />
+                <stop offset="1" stop-color="#f68b43" />
+              </linearGradient>
+              <linearGradient id="penguino-cuerpo" x2=".8" y2="1">
+                <stop stop-color="#a8464c" stop-opacity=".2" />
+                <stop offset="1" stop-color="#281025" stop-opacity=".08" />
+              </linearGradient>
+            </defs>
+            <g fill="url(#penguino-cuerpo)" stroke="url(#penguino-linea)" stroke-width="1.6" stroke-linejoin="round">
+              <path
+                d="m1135 317-1-66 13-32 58-38 49 6 36 34 11 61 12 63 69 89 19 69-16 68 31 12 23 28-167 75-25-58-102 15-25 33-102-16-38-27 13-62 54-25 5-40 24-71 63-82-6-33Z" />
+            </g>
+            <g stroke="#d57d58" stroke-width=".7" stroke-opacity=".65" stroke-linejoin="round">
+              <path d="m1147 219 83-12-25-26Z" fill="#843847" fill-opacity=".25" />
+              <path d="m1230 207 24-20 36 34Z" fill="#bd5556" fill-opacity=".25" />
+              <path d="m1230 207 71 75-42 77-61-65Z" fill="#49152e" fill-opacity=".27" />
+              <path d="m1133 320 35-27 30 1-29 58Z" fill="#c26461" fill-opacity=".2" />
+              <path d="m1169 352 66-36 24 43Z" fill="#ae4c51" fill-opacity=".22" />
+              <path d="m1120 451 49-99 90 7Z" fill="#b25858" fill-opacity=".18" />
+              <path d="m1120 451 139-92 60 173Z" fill="#9c3f49" fill-opacity=".22" />
+              <path d="m1259 359 54-14 69 89Z" fill="#c04f4a" fill-opacity=".19" />
+              <path d="m1259 359 90 49-30 124Z" fill="#5b2039" fill-opacity=".3" />
+              <path d="m1120 451 199 81-55 30-17 66-84-26-68-77Z" fill="#541d36" fill-opacity=".33" />
+              <path d="m1319 532 82-29-16 68-23-7-15-34Z" fill="#b04d4d" fill-opacity=".3" />
+              <path d="m1075 525 20 0 20 16 30 102-98-97Z" fill="#cc6657" fill-opacity=".35" />
+              <path d="m993 571 54-25 98 97-127 17Z" fill="#b55b55" fill-opacity=".24" />
+              <path d="m1018 660 127-17-25 33Z" fill="#bd6355" fill-opacity=".27" />
+              <path d="m1264 562 39-30-31 154-25-58Z" fill="#c06455" fill-opacity=".35" />
+              <path d="m1303 532 44-2 15 34-90 122Z" fill="#bd5d52" fill-opacity=".24" />
+              <path d="m1362 564 54 19 23 28-167 75Z" fill="#cf6855" fill-opacity=".32" />
+              <path d="m1076 435 63-82-50 136 6 36Z" fill="#e58b64" fill-opacity=".12" />
+            </g>
+            <g fill="none" stroke="url(#penguino-linea)" stroke-linecap="round" stroke-linejoin="round">
+              <path stroke-width="1.7"
+                d="M1146 310c-10-18-8-36 0-44 13-13 23 6 22 27m30 1c-1-19 5-33 16-35 17-4 28 22 16 54m-97 7 35-27 30 1 37 22-66 36-36-32m36 32-74 173m44-172-44 172m140-209 24 43 60 173m-6-187-54 14 123 75m-33-26-30 124m-272 14 28-21h20l20 16 48 61-18 41-127 17m97-119 30 102 102-15 17-66 39-30 44-2 15 34 23 7m-82-39-31 154" />
+              <path stroke-width=".9"
+                d="m1147 219 83-12 24-20m-49-6 25 26 60 14m-60-14 71 75-42 77m-29-152-17 51m-74 95-50 136 6 36m68 77 84 26m-228 32-26-89m408-68-54 27" />
+            </g>
+          </svg>
+        </div>
       </div>
 
-      <div class="sobre-mi__cuerpo" data-sobre-activa="perfil">
-        <div class="sobre-mi__texto revelar">
-          <div class="sobre-mi__bio" id="panel-sobre-perfil">
-            <p>Soy desarrollador de software enfocado en arquitectura backend con Python, SQL y diseño de APIs,
-              complementado con desarrollo de interfaces en React, JavaScript y Flutter.</p>
-            <p>Contribuyo al backend de Savio AI, un proyecto académico en equipo de la UTB, y acompaño
-              procesos técnicos y de integración como mentor en el programa TEPAYA.</p>
+      <div class="trayectoria revelar" id="trayectoria">
+        <h3 class="sobre-mi__subtitulo">Trayectoria</h3>
+        <ol class="trayectoria__lista">
+          <li class="trayectoria__hito">
+            <span class="trayectoria__nodo" aria-hidden="true">
+              <svg class="icono" focusable="false">
+                <use href="#icono-birrete" />
+              </svg>
+            </span>
+            <p class="trayectoria__etiqueta">Ingeniería</p>
+            <p class="trayectoria__titulo">Ingeniería de Sistemas y Computación</p>
+            <p class="trayectoria__meta">UTB · <time datetime="2023">2023</time> – en curso · Miembro IEEE · IEEE
+              Computer Society · IEEE CIS</p>
+          </li>
+          <li class="trayectoria__hito">
+            <span class="trayectoria__nodo" aria-hidden="true">
+              <svg class="icono" focusable="false">
+                <use href="#icono-matraz" />
+              </svg>
+            </span>
+            <p class="trayectoria__etiqueta">Investigación</p>
+            <p class="trayectoria__titulo"><a class="trayectoria__enlace" href="#caso-savio"
+                data-abrir-caso="savio"><span>Savio AI</span><svg class="icono trayectoria__enlace-icono"
+                  aria-hidden="true" focusable="false">
+                  <use href="#icono-flecha" />
+                </svg></a> · Proyecto
+              académico en equipo</p>
+            <p class="trayectoria__meta">Inferencia local y evaluación en CPU · Universidad Tecnológica de Bolívar</p>
+          </li>
+          <li class="trayectoria__hito">
+            <span class="trayectoria__nodo" aria-hidden="true">
+              <svg class="icono" focusable="false">
+                <use href="#icono-personas" />
+              </svg>
+            </span>
+            <p class="trayectoria__etiqueta">Liderazgo</p>
+            <p class="trayectoria__titulo">Mentor · Programa TEPAYA (UTB)</p>
+            <p class="trayectoria__meta"><time datetime="2026-01">2026</time> – actualidad · Acompañamiento a nuevos
+              ingresos en transición y procesos universitarios</p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="habilidades-bloque revelar" id="habilidades">
+        <h3 class="sobre-mi__subtitulo" id="habilidades-titulo">Habilidades técnicas</h3>
+        <div class="habilidades-grid">
+          <div class="habilidades-grupo">
+            <h4 class="habilidades-grupo__titulo">Backend y datos</h4>
+            <ul class="habilidades-lista" aria-label="Habilidades de backend y datos">
+              <li class="habilidad-clave">Python</li>
+              <li class="habilidad-clave">SQL</li>
+              <li class="habilidad-clave">APIs</li>
+              <li class="habilidad-clave">PostgreSQL</li>
+              <li>Supabase</li>
+              <li>Análisis de datos</li>
+              <li>Ciencia de datos</li>
+              <li>Aprendizaje automático</li>
+            </ul>
           </div>
-
-          <dl class="camino" id="panel-sobre-trayectoria">
-            <div class="camino__hito">
-              <span class="camino__icono" aria-hidden="true"><svg class="icono">
-                  <use href="#icono-birrete" />
-                </svg></span>
-              <dt>Ingeniería</dt>
-              <dd>
-                <span class="camino__titulo">Ingeniería de Sistemas y Computación · UTB</span>
-                <span class="camino__meta"><time datetime="2023">2023</time> – en curso · Miembro IEEE · IEEE Computer
-                  Society · IEEE CIS</span>
-              </dd>
-            </div>
-            <div class="camino__hito">
-              <span class="camino__icono" aria-hidden="true"><svg class="icono">
-                  <use href="#icono-matraz" />
-                </svg></span>
-              <dt>Investigación</dt>
-              <dd>
-                <span class="camino__titulo">Savio AI · Proyecto académico en equipo</span>
-                <span class="camino__meta">Inferencia local y evaluación en CPU · Universidad Tecnológica de
-                  Bolívar</span>
-              </dd>
-            </div>
-            <div class="camino__hito">
-              <span class="camino__icono" aria-hidden="true"><svg class="icono">
-                  <use href="#icono-personas" />
-                </svg></span>
-              <dt>Liderazgo</dt>
-              <dd>
-                <span class="camino__titulo">Mentor · Programa TEPAYA (UTB)</span>
-                <span class="camino__meta"><time datetime="2026-01">2026</time> – actualidad · Acompañamiento a nuevos
-                  ingresos en transición y procesos universitarios</span>
-              </dd>
-            </div>
-            <div class="camino__hito">
-              <span class="camino__icono" aria-hidden="true"><svg class="icono">
-                  <use href="#icono-globo" />
-                </svg></span>
-              <dt>Idiomas</dt>
-              <dd>
-                <span class="camino__titulo">Español (nativo) · Inglés (B1)</span>
-              </dd>
-            </div>
-          </dl>
-        </div>
-
-        <div class="sobre-mi__lateral">
-          <div class="sobre-mi__arte revelar" aria-hidden="true">
-            <svg class="penguino" viewBox="970 170 476 528" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="penguino-linea" x1="0" y1="0" x2="1" y2="1">
-                  <stop stop-color="#ffd38b" />
-                  <stop offset=".5" stop-color="#ffc573" />
-                  <stop offset="1" stop-color="#f68b43" />
-                </linearGradient>
-                <linearGradient id="penguino-cuerpo" x2=".8" y2="1">
-                  <stop stop-color="#a8464c" stop-opacity=".2" />
-                  <stop offset="1" stop-color="#281025" stop-opacity=".08" />
-                </linearGradient>
-              </defs>
-              <g fill="url(#penguino-cuerpo)" stroke="url(#penguino-linea)" stroke-width="1.6" stroke-linejoin="round">
-                <path
-                  d="m1135 317-1-66 13-32 58-38 49 6 36 34 11 61 12 63 69 89 19 69-16 68 31 12 23 28-167 75-25-58-102 15-25 33-102-16-38-27 13-62 54-25 5-40 24-71 63-82-6-33Z" />
-              </g>
-              <g stroke="#d57d58" stroke-width=".7" stroke-opacity=".65" stroke-linejoin="round">
-                <path d="m1147 219 83-12-25-26Z" fill="#843847" fill-opacity=".25" />
-                <path d="m1230 207 24-20 36 34Z" fill="#bd5556" fill-opacity=".25" />
-                <path d="m1230 207 71 75-42 77-61-65Z" fill="#49152e" fill-opacity=".27" />
-                <path d="m1133 320 35-27 30 1-29 58Z" fill="#c26461" fill-opacity=".2" />
-                <path d="m1169 352 66-36 24 43Z" fill="#ae4c51" fill-opacity=".22" />
-                <path d="m1120 451 49-99 90 7Z" fill="#b25858" fill-opacity=".18" />
-                <path d="m1120 451 139-92 60 173Z" fill="#9c3f49" fill-opacity=".22" />
-                <path d="m1259 359 54-14 69 89Z" fill="#c04f4a" fill-opacity=".19" />
-                <path d="m1259 359 90 49-30 124Z" fill="#5b2039" fill-opacity=".3" />
-                <path d="m1120 451 199 81-55 30-17 66-84-26-68-77Z" fill="#541d36" fill-opacity=".33" />
-                <path d="m1319 532 82-29-16 68-23-7-15-34Z" fill="#b04d4d" fill-opacity=".3" />
-                <path d="m1075 525 20 0 20 16 30 102-98-97Z" fill="#cc6657" fill-opacity=".35" />
-                <path d="m993 571 54-25 98 97-127 17Z" fill="#b55b55" fill-opacity=".24" />
-                <path d="m1018 660 127-17-25 33Z" fill="#bd6355" fill-opacity=".27" />
-                <path d="m1264 562 39-30-31 154-25-58Z" fill="#c06455" fill-opacity=".35" />
-                <path d="m1303 532 44-2 15 34-90 122Z" fill="#bd5d52" fill-opacity=".24" />
-                <path d="m1362 564 54 19 23 28-167 75Z" fill="#cf6855" fill-opacity=".32" />
-                <path d="m1076 435 63-82-50 136 6 36Z" fill="#e58b64" fill-opacity=".12" />
-              </g>
-              <g fill="none" stroke="url(#penguino-linea)" stroke-linecap="round" stroke-linejoin="round">
-                <path stroke-width="1.7"
-                  d="M1146 310c-10-18-8-36 0-44 13-13 23 6 22 27m30 1c-1-19 5-33 16-35 17-4 28 22 16 54m-97 7 35-27 30 1 37 22-66 36-36-32m36 32-74 173m44-172-44 172m140-209 24 43 60 173m-6-187-54 14 123 75m-33-26-30 124m-272 14 28-21h20l20 16 48 61-18 41-127 17m97-119 30 102 102-15 17-66 39-30 44-2 15 34 23 7m-82-39-31 154" />
-                <path stroke-width=".9"
-                  d="m1147 219 83-12 24-20m-49-6 25 26 60 14m-60-14 71 75-42 77m-29-152-17 51m-74 95-50 136 6 36m68 77 84 26m-228 32-26-89m408-68-54 27" />
-              </g>
-            </svg>
-          </div>
-
-          <div class="habilidades revelar" id="panel-sobre-habilidades">
-            <h3 class="habilidades__titulo" id="habilidades-titulo">Habilidades técnicas</h3>
-            <div class="habilidades__grupo">
-              <h4 class="habilidades__subtitulo">Backend y datos</h4>
-              <ul class="habilidades__lista" aria-label="Habilidades de backend y datos">
-                <li class="habilidad">Python</li>
-                <li class="habilidad">SQL</li>
-                <li class="habilidad">APIs</li>
-                <li class="habilidad">PostgreSQL</li>
-                <li class="habilidad">Supabase</li>
-                <li class="habilidad">Análisis de datos</li>
-                <li class="habilidad">Ciencia de datos</li>
-                <li class="habilidad">Aprendizaje automático</li>
-              </ul>
-            </div>
-            <div class="habilidades__grupo">
-              <h4 class="habilidades__subtitulo">Frontend, móvil y flujo</h4>
-              <ul class="habilidades__lista" aria-label="Habilidades de frontend, móvil y flujo">
-                <li class="habilidad">JavaScript</li>
-                <li class="habilidad">React</li>
-                <li class="habilidad">Flutter</li>
-                <li class="habilidad">Git</li>
-              </ul>
-            </div>
+          <div class="habilidades-grupo">
+            <h4 class="habilidades-grupo__titulo">Frontend, móvil y flujo</h4>
+            <ul class="habilidades-lista" aria-label="Habilidades de frontend, móvil y flujo">
+              <li>JavaScript</li>
+              <li>React</li>
+              <li>Flutter</li>
+              <li>Git</li>
+            </ul>
           </div>
         </div>
+        <p class="sobre-mi__idiomas"><strong>Idiomas</strong> Español (nativo) · Inglés (B1)</p>
       </div>
     </section>
 

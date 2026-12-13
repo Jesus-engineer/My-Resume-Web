@@ -22,22 +22,21 @@ contacto directo.
 
 ## Cómo abrirlo
 
-Puedes abrir `index.html` directamente en el navegador o levantar un servidor
-local para probar rutas y fuentes con el mismo origen:
-
-```bash
-pnpm install
-pnpm dev
-```
-
-`pnpm dev` solo recuerda abrir `index.html`; no hay servidor propio. Para una
-revisión con servidor local:
+Levanta un servidor local desde la raíz del repositorio (requiere Python 3):
 
 ```bash
 python -m http.server 8765
 ```
 
-Luego visita `http://127.0.0.1:8765/`.
+Luego visita `http://127.0.0.1:8765/` (español) o `http://127.0.0.1:8765/en/`
+(inglés). Para detenerlo, pulsa `Ctrl+C`.
+
+Si el puerto 8765 está ocupado, usa otro número, por ejemplo `8080`, tanto en el
+comando como en la dirección.
+
+También puedes abrir `index.html` directamente en el navegador, sin instalar
+nada. `pnpm dev` no inicia un servidor: solo muestra un recordatorio.
+`pnpm install` solo hace falta para validar el HTML.
 
 ### Español e inglés
 
@@ -79,12 +78,14 @@ El repositorio también incluye una presentación independiente construida con
 index.html                 Página única con las cinco secciones
 en/index.html              Versión en inglés con sus metadatos y enlaces de idioma
 styles.css                 Sistema visual oscuro, responsive e impresión A4
-app.js                     Navegación, filtros, revelado y visor de certificados
+app.js                     Navegación, galería de proyectos, filtros, revelado, visor de certificados y botón de copiar el correo
+inicio.css                 Estilos de la portada interactiva Windows/Linux/macOS
+inicio.js                  Interacciones y animaciones de la portada
 deck/                      Presentación independiente con Reveal.js (?print-pdf)
 vendor/reveal/             Reveal.js 6.0.2 vendorizado localmente (licencia MIT)
 assets/fonts/              Plus Jakarta Sans, Inter y JetBrains Mono en WOFF2 + licencias OFL
 assets/certificados/       Cinco certificados reales en WebP
-assets/proyectos/          Portada real de SIPIIT
+assets/proyectos/          Portadas WebP de los cinco proyectos (SIPIIT en tres tamaños)
 assets/fondos/             Fondos WebP derivados de mis guías HTML
 assets/readme-banner.webp  Banner superior del README (identidad Tri-OS Pro)
 assets/cv-jesus-velasquez.pdf  Hoja de vida ATS de 1 página en PDF para descarga directa
@@ -123,7 +124,7 @@ Evidencia de la última revisión y handoff (2026-11-12):
 - Paridad visual validada en las cinco secciones (incluidos los fondos WebP de Certificaciones y Contacto en `assets/fondos/`).
 - Sin errores de consola ni respuestas HTTP `>= 400` en `index.html` y `deck/index.html`.
 - Sin desborde horizontal en `360`, `390`, `768`, `1023`, `1024`, `1440` y `1920` px.
-- Filtros de certificaciones (`Todos`: 6, `Programación`: 2, `Datos e IA`: 4) y enlaces externos verificados.
+- Filtros de certificaciones (`Todos`: 6, `Programación`: 2, `Datos e IA`: 4 en esa fecha; el 2026-11-23 se retiró un certificado) y enlaces externos verificados.
 - Deck Reveal.js (7 diapositivas) verificado en HTTP, `file://` y exportación `?print-pdf`.
 - Revisión previa (2026-11-11): Lighthouse 98/100/100/100, axe 0 violaciones e impresión A4 en 3 páginas.
 

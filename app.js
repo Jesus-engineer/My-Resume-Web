@@ -585,6 +585,13 @@ if (seccionProyectos && detalleProyectos && itemsGaleria.length && tabsCaso.leng
   const ordenSlugs = itemsGaleria.map(item => item.dataset.proyectoItem);
   const slugsValidos = new Set(mapaItems.keys());
   let slugActivo = seccionProyectos.dataset.proyecto || itemsGaleria[0].dataset.proyectoItem;
+  let retrocesoPendiente = false;
+
+  // Los títulos reciben foco por código, sin entrar en el orden de tabulación.
+  const titulosCaso = new Map(
+    ordenSlugs.map(slug => [slug, detalleProyectos.querySelector(`#caso-${slug}-titulo`)])
+  );
+  for (const titulo of titulosCaso.values()) titulo?.setAttribute('tabindex', '-1');
 
   function previsualizarProyecto(slug) {
     if (!slugsValidos.has(slug)) return;
@@ -639,9 +646,34 @@ if (seccionProyectos && detalleProyectos && itemsGaleria.length && tabsCaso.leng
     }
   }
 
+  // La entrada que se abandona recuerda adónde devolver el foco con Atrás. Así
+  // popstate distingue un retroceso de un clic en otra ancla de la página.
+  function apilarCaso(slug, origen) {
+    const retornoProyecto = { ...origen, scroll: window.scrollY };
+    window.history.replaceState({ ...window.history.state, retornoProyecto }, '');
+    // La restauración nativa es animada y pisaría el ajuste de enfocarOrigen.
+    window.history.scrollRestoration = 'manual';
+    window.history.pushState({ casoDesdeGaleria: origen.tipo === 'item' }, '', `#caso-${slug}`);
+    window.history.scrollRestoration = 'auto';
+  }
+
+  function enfocarOrigen({ tipo, slug, scroll }) {
+    const destino = tipo === 'enlace'
+      ? document.querySelector(`[data-abrir-caso="${slug}"]`)
+      : mapaItems.get(slug);
+    if (!destino) return;
+    destino.focus({ preventScroll: true });
+    // Recupera la posición previa; `nearest` solo mueve si el destino no se ve.
+    window.scrollTo({ top: scroll, behavior: 'instant' });
+    destino.scrollIntoView({ behavior: 'instant', block: 'nearest' });
+  }
+
+  // Con `origen` se añade una entrada al historial; sin él se reemplaza la actual.
   function abrirCaso(slug, opciones = {}) {
     const {
       actualizarHash = true,
+      origen = null,
+      enfocarTitulo = false,
       enfocarTab = false,
       anunciar = true,
       ajustarScroll = false,
@@ -681,15 +713,23 @@ if (seccionProyectos && detalleProyectos && itemsGaleria.length && tabsCaso.leng
 
     if (actualizarHash) {
       const nuevoHash = `#caso-${slug}`;
-      if (window.location.hash !== nuevoHash && window.history?.replaceState) {
-        window.history.replaceState(null, '', nuevoHash);
+      if (origen) {
+        apilarCaso(slug, origen);
+      } else if (window.location.hash !== nuevoHash) {
+        window.history.replaceState(window.history.state, '', nuevoHash);
       }
       actualizarEnlacesIdioma();
     }
 
+    if (enfocarTitulo) {
+      // Detiene un scroll suave en curso (p. ej. Tab seguido de Enter) antes de medir.
+      window.scrollTo({ top: window.scrollY, behavior: 'instant' });
+      titulosCaso.get(slug)?.focus({ preventScroll: true });
+    }
     if (ajustarScroll) desplazarASeccionSiConviene();
 
-    if (anunciar && estadoProyectos) {
+    // Al enfocar el título, el lector de pantalla ya anuncia el proyecto.
+    if (anunciar && !enfocarTitulo && estadoProyectos) {
       const titulo = mapaItems.get(slug)?.dataset.titulo || slug;
       estadoProyectos.textContent = `${textos.proyecto}: ${titulo}`;
     }
@@ -706,7 +746,7 @@ if (seccionProyectos && detalleProyectos && itemsGaleria.length && tabsCaso.leng
     seccionProyectos.dataset.vista = 'galeria';
 
     if (actualizarHash) {
-      if (window.location.hash !== '#proyectos' && window.history?.replaceState) {
+      if (window.location.hash !== '#proyectos') {
         window.history.replaceState(null, '', '#proyectos');
       }
       actualizarEnlacesIdioma();
@@ -724,6 +764,21 @@ if (seccionProyectos && detalleProyectos && itemsGaleria.length && tabsCaso.leng
     }
   }
 
+  function abrirDesdeGaleria(slug) {
+    abrirCaso(slug, { origen: { tipo: 'item', slug }, enfocarTitulo: true, ajustarScroll: true });
+  }
+
+  function cerrarCaso(opciones = {}) {
+    if (retrocesoPendiente) return;
+    if (window.history.state?.casoDesdeGaleria) {
+      // La entrada anterior es la galería; popstate restaura la vista y el foco.
+      retrocesoPendiente = true;
+      window.history.back();
+    } else {
+      volverAGaleria({ enfocarItem: true, ...opciones });
+    }
+  }
+
   for (const item of itemsGaleria) {
     const slug = item.dataset.proyectoItem;
     item.addEventListener('mouseenter', () => previsualizarProyecto(slug));
@@ -731,7 +786,7 @@ if (seccionProyectos && detalleProyectos && itemsGaleria.length && tabsCaso.leng
     item.addEventListener('click', evento => {
       if (evento.metaKey || evento.ctrlKey || evento.shiftKey || evento.altKey) return;
       evento.preventDefault();
-      abrirCaso(slug, { ajustarScroll: true });
+      abrirDesdeGaleria(slug);
     });
   }
 
@@ -739,13 +794,13 @@ if (seccionProyectos && detalleProyectos && itemsGaleria.length && tabsCaso.leng
     previewEnlace.addEventListener('click', evento => {
       if (evento.metaKey || evento.ctrlKey || evento.shiftKey || evento.altKey) return;
       evento.preventDefault();
-      abrirCaso(slugActivo, { ajustarScroll: true });
+      abrirDesdeGaleria(slugActivo);
     });
   }
 
   if (lienzoPreview) {
     lienzoPreview.addEventListener('click', () => {
-      abrirCaso(slugActivo, { ajustarScroll: true });
+      abrirDesdeGaleria(slugActivo);
     });
   }
 
@@ -780,7 +835,7 @@ if (seccionProyectos && detalleProyectos && itemsGaleria.length && tabsCaso.leng
     botonVolver.addEventListener('click', evento => {
       if (evento.metaKey || evento.ctrlKey || evento.shiftKey || evento.altKey) return;
       evento.preventDefault();
-      volverAGaleria({ enfocarItem: true, ajustarScroll: true });
+      cerrarCaso({ ajustarScroll: true });
     });
   }
 
@@ -789,7 +844,7 @@ if (seccionProyectos && detalleProyectos && itemsGaleria.length && tabsCaso.leng
       if (evento.metaKey || evento.ctrlKey || evento.shiftKey || evento.altKey) return;
       evento.preventDefault();
       const destino = enlaceSiguienteProyecto.dataset.siguienteSlug;
-      if (destino) abrirCaso(destino, { ajustarScroll: true });
+      if (destino) abrirCaso(destino, { enfocarTitulo: true, ajustarScroll: true });
     });
   }
 
@@ -799,7 +854,11 @@ if (seccionProyectos && detalleProyectos && itemsGaleria.length && tabsCaso.leng
       const destino = enlaceCaso.dataset.abrirCaso;
       if (!slugsValidos.has(destino)) return;
       evento.preventDefault();
-      abrirCaso(destino, { ajustarScroll: true });
+      abrirCaso(destino, {
+        origen: { tipo: 'enlace', slug: destino },
+        enfocarTitulo: true,
+        ajustarScroll: true,
+      });
     });
   }
 
@@ -810,7 +869,7 @@ if (seccionProyectos && detalleProyectos && itemsGaleria.length && tabsCaso.leng
     if (seccionProyectos.dataset.vista !== 'detalle') return;
     if (seccionProyectos.contains(document.activeElement) || document.activeElement === document.body) {
       evento.preventDefault();
-      volverAGaleria({ enfocarItem: true });
+      cerrarCaso();
     }
   });
 
@@ -824,7 +883,30 @@ if (seccionProyectos && detalleProyectos && itemsGaleria.length && tabsCaso.leng
     }
   }
 
+  window.addEventListener('popstate', evento => {
+    retrocesoPendiente = false;
+    const retorno = evento.state?.retornoProyecto;
+    const veniaDeGaleria = seccionProyectos.dataset.vista !== 'detalle';
+    const coincidencia = /^#caso-([a-z0-9-]+)$/i.exec(window.location.hash);
+
+    if (coincidencia && slugsValidos.has(coincidencia[1])) {
+      abrirCaso(coincidencia[1], {
+        actualizarHash: false,
+        anunciar: false,
+        enfocarTitulo: veniaDeGaleria,
+        ajustarScroll: veniaDeGaleria,
+      });
+    } else if (retorno && !veniaDeGaleria) {
+      volverAGaleria({ actualizarHash: false });
+    }
+    if (retorno && !veniaDeGaleria) enfocarOrigen(retorno);
+  });
   window.addEventListener('hashchange', sincronizarDesdeHash);
+  // Al recargar o salir, el navegador vuelve a encargarse del scroll.
+  window.addEventListener('pagehide', () => {
+    window.history.scrollRestoration = 'auto';
+    retrocesoPendiente = false;
+  });
   previsualizarProyecto(slugActivo);
   sincronizarDesdeHash();
 }

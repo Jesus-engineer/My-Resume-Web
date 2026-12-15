@@ -22,17 +22,50 @@ contacto directo.
 
 ## Cómo abrirlo
 
-Levanta un servidor local desde la raíz del repositorio (requiere Python 3):
+Levanta un servidor local desde la raíz del repositorio (requiere Python 3.7 o
+posterior):
 
 ```bash
-python -m http.server 8765
+python scripts/serve.py
 ```
 
-Luego visita `http://127.0.0.1:8765/` (español) o `http://127.0.0.1:8765/en/`
-(inglés). Para detenerlo, pulsa `Ctrl+C`.
+Al arrancar, el script muestra un aviso con el puerto que ha elegido y las
+direcciones de cada idioma, por ejemplo:
 
-Si el puerto 8765 está ocupado, usa otro número, por ejemplo `8080`, tanto en el
-comando como en la dirección.
+```text
+====================================================
+  Worktree: orca-config
+  Puerto:   8810
+  Español:  http://127.0.0.1:8810/
+  Inglés:   http://127.0.0.1:8810/en/
+  Ctrl+C para detenerlo.
+====================================================
+```
+
+Abre la dirección en español (`/`) o en inglés (`/en/`). Para detener el
+servidor, pulsa `Ctrl+C`.
+
+#### Cómo se elige el puerto
+
+El script calcula el puerto a partir de la ruta de la carpeta, entre 8800
+y 8999. Así, cada copia del repositorio (cada worktree) suele usar siempre el
+mismo puerto, y varias copias pueden tener su servidor abierto a la vez sin
+chocar. Si ese puerto está ocupado, el script prueba los siguientes hasta
+encontrar uno libre. El puerto elegido aparece siempre en el aviso de arranque.
+
+Para usar un puerto concreto, pásalo como argumento o en la variable `PORT`:
+
+```bash
+python scripts/serve.py 8080
+PORT=8080 python scripts/serve.py      # bash
+$env:PORT = 8080; python scripts/serve.py   # PowerShell
+```
+
+Si eliges el puerto a mano y está ocupado, el script se detiene con un aviso en
+lugar de buscar otro.
+
+En Orca, `orca.yaml` abre este servidor en la pestaña **Servidor** de cada
+worktree nuevo.
 
 También puedes abrir `index.html` directamente en el navegador, sin instalar
 nada. `pnpm dev` no inicia un servidor: solo muestra un recordatorio.

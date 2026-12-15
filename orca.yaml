@@ -1,0 +1,16 @@
+# Configuración de Orca para este repositorio.
+# Cada worktree nuevo abre estas pestañas, en este orden.
+defaultTabs:
+  # Reservada para el agente que se elige al crear el worktree: Orca
+  # no ejecuta un comando en esta pestaña, así que solo lleva título.
+  - title: Agente
+
+  # Servidor local. Cada worktree usa su propio puerto libre (8800-8999),
+  # estable según la carpeta del worktree. El puerto aparece en un aviso
+  # al arrancar. Ver scripts/serve.py.
+  - title: Servidor
+    command: python scripts/serve.py
+
+  # Estado del repositorio al abrir el worktree.
+  - title: Git
+    command: git status --short

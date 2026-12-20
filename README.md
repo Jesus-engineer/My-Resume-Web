@@ -254,6 +254,24 @@ unificado en móvil, reduciendo la altura móvil entre **-39.9 % y -43.1 %** en
 consola, `0` desbordes, `0` objetivos `< 44 px`, respaldo `html.no-js`,
 `prefers-reduced-motion`, impresión A4 y cero regresiones en escritorio).
 
+### Medición de rendimiento móvil
+
+Para medir el impacto en carga móvil de `/` y `/en/` con las mismas dependencias
+de `scripts/requirements-ui.txt` (solo biblioteca estándar y Playwright):
+
+```bash
+python scripts/medir_rendimiento.py
+python scripts/medir_rendimiento.py --runs 5 --json ruta/medida.json
+python scripts/medir_rendimiento.py --url https://jesus-engineer.github.io/My-Resume-Web/
+```
+
+Sin `--url`, el script sirve la raíz del repositorio en un puerto libre con
+`http.server` y lo detiene al terminar. Ejecuta cada corrida en un contexto
+limpio de Chromium móvil (`390×844`, DPR 3, `CPU ×4`, red 4G lenta `1,6 Mbps` /
+`750 kbps` / `150 ms` de latencia), espera `load` + `500 ms` e imprime la
+mediana y el detalle de cada corrida para **FCP**, **LCP**, **CLS de carga** y
+**KB bloqueantes** (`renderBlockingStatus === 'blocking'`).
+
 ## Contenido y privacidad
 
 `content.md` es mi fuente local de datos reales y no se publica. Las imágenes de

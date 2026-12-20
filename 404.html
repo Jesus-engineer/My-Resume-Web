@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página no encontrada · Page not found | Jesús David Velásquez Mercado</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="La página que buscas no existe. The page you are looking for does not exist.">
+  <meta name="theme-color" content="#070b14">
+  <!-- GitHub Pages sirve este archivo en cualquier ruta inexistente: por eso todas las rutas son absolutas. -->
+  <link rel="icon" href="/My-Resume-Web/assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="/My-Resume-Web/assets/favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="/My-Resume-Web/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/My-Resume-Web/styles.css?v=tux-movil-1">
+  <style>
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      background:
+        radial-gradient(60rem 40rem at 85% -10%, rgb(43 114 251 / 22%), transparent 60%),
+        radial-gradient(50rem 36rem at 0% 110%, rgb(240 100 100 / 12%), transparent 60%),
+        var(--color-lienzo);
+    }
+
+    .e404__cabecera,
+    .e404__pie {
+      width: 100%;
+      max-width: var(--ancho-contenido);
+      margin-inline: auto;
+      padding: var(--space-5) var(--pad-inline);
+    }
+
+    .e404__marca {
+      display: inline-grid;
+      place-items: center;
+      min-width: 44px;
+      min-height: 44px;
+      border: 1px solid var(--borde-luz-fuerte);
+      border-radius: var(--radius-sm);
+      color: var(--color-texto);
+      font-family: var(--fuente-display);
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .e404 {
+      align-self: center;
+      width: 100%;
+      max-width: 46rem;
+      margin-inline: auto;
+      padding: var(--space-6) var(--pad-inline);
+    }
+
+    .e404__terminal {
+      margin: 0 0 var(--space-6);
+      padding: var(--space-4) var(--space-5);
+      border: 1px solid var(--borde-ubuntu);
+      border-radius: var(--radius-md);
+      background: var(--superficie-ubuntu-fuerte);
+      box-shadow: var(--luz-especular-suave), var(--sombra-superficie);
+      color: var(--color-plata);
+      font-family: var(--fuente-mono);
+      font-size: var(--text-sm);
+      line-height: 1.7;
+      overflow-x: auto;
+    }
+
+    .e404__prompt {
+      color: var(--color-oro);
+    }
+
+    .e404__error {
+      color: var(--color-coral);
+    }
+
+    .e404__codigo {
+      margin: 0;
+      font-family: var(--fuente-mono);
+      font-size: var(--text-sm);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-azul-claro);
+    }
+
+    .e404 h1 {
+      margin: var(--space-2) 0 var(--space-3);
+      font-size: var(--text-3xl);
+      line-height: var(--leading-tight);
+    }
+
+    .e404__texto {
+      margin: 0;
+      max-width: 38rem;
+      color: var(--color-plata);
+    }
+
+    .e404__en {
+      margin-top: var(--space-2);
+      color: var(--color-suave);
+      font-size: var(--text-sm);
+    }
+
+    .e404__acciones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      margin-top: var(--space-6);
+    }
+
+    .e404__pie {
+      color: var(--color-suave);
+      font-size: var(--text-sm);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .boton {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="e404__cabecera">
+    <a class="e404__marca" href="/My-Resume-Web/" aria-label="Inicio, Jesús David Velásquez Mercado">JV</a>
+  </header>
+
+  <main class="e404" id="contenido">
+    <pre class="e404__terminal" aria-hidden="true"><span class="e404__prompt">~ $</span> cd ruta-solicitada
+<span class="e404__error" lang="en">cd: no such file or directory</span></pre>
+
+    <p class="e404__codigo">Error 404</p>
+    <h1>Esta página no existe</h1>
+    <p class="e404__texto">Puede que el enlace esté mal escrito o que la página se haya movido. Desde el inicio
+      encuentras mis proyectos, mi trayectoria y cómo contactarme.</p>
+    <p class="e404__texto e404__en" lang="en">This page doesn't exist. The link may be mistyped or the page may have
+      moved. Head to the home page to see my projects, background and contact details.</p>
+
+    <div class="e404__acciones">
+      <a class="boton boton--primario" href="/My-Resume-Web/" hreflang="es">Ir al inicio</a>
+      <a class="boton boton--secundario" href="/My-Resume-Web/en/" hreflang="en" lang="en">Go to English site</a>
+    </div>
+  </main>
+
+  <footer class="e404__pie">
+    <p>Jesús David Velásquez Mercado · Desarrollo de software</p>
+  </footer>
+</body>
+
+</html>

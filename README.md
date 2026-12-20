@@ -71,6 +71,10 @@ También puedes abrir `index.html` directamente en el navegador, sin instalar
 nada. `pnpm dev` no inicia un servidor: solo muestra un recordatorio.
 `pnpm install` solo hace falta para validar el HTML.
 
+Nota: los enlaces de idioma apuntan a carpetas (`./`, `en/`), por lo que al
+abrir el HTML directamente con `file://` el cambio de idioma muestra el listado
+de la carpeta. Para revisar el sitio, usar `python scripts/serve.py`.
+
 ### Español e inglés
 
 El selector **ES / EN** está siempre visible en la barra superior (escritorio y

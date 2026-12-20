@@ -116,9 +116,10 @@ El repositorio también incluye una presentación independiente construida con
 index.html                 Página única con las cinco secciones
 en/index.html              Versión en inglés con sus metadatos y enlaces de idioma
 404.html                   Página de error bilingüe que GitHub Pages sirve en rutas inexistentes
-styles.css                 Sistema visual oscuro, responsive e impresión A4
+critico.css                CSS crítico de primera pantalla (tokens :root, fuentes, base, cabecera, dock móvil y portada inicial Tri-OS)
+styles.css                 Resto del sistema visual oscuro, secciones bajo el pliegue e impresión A4 (carga sin bloquear)
 app.js                     Navegación, galería de proyectos, filtros, revelado, visor de certificados y botón de copiar el correo
-inicio.css                 Estilos de la portada interactiva Windows/Linux/macOS
+inicio.css                 Modos interactivos, escenas alternativas, onda e impresión de la portada Tri-OS (carga sin bloquear)
 inicio.js                  Interacciones y animaciones de la portada
 deck/                      Presentación independiente con Reveal.js (?print-pdf)
 vendor/reveal/             Reveal.js 6.0.2 vendorizado localmente (licencia MIT)
@@ -140,6 +141,14 @@ Las rutas son relativas y los nombres de archivo van en minúsculas, con la graf
 exacta en el HTML, para que funcionen igual en Windows, Linux y GitHub Pages.
 La excepción es `404.html`: GitHub Pages la sirve en cualquier ruta inexistente,
 así que usa rutas absolutas a `/My-Resume-Web/`.
+
+**Carga de CSS:** `index.html` y `en/index.html` cargan `critico.css` de forma
+bloqueante para pintar la primera pantalla sin saltos ni destellos, mientras que
+`styles.css` e `inicio.css` se cargan sin bloquear con
+`media="print" onload="this.media='all'"` y respaldo en `<noscript>` para
+navegadores sin JavaScript. `404.html` carga `/My-Resume-Web/critico.css` antes
+de `/My-Resume-Web/styles.css` para conservar los tokens `:root`, `@font-face` y
+`.boton*`.
 
 ## Accesibilidad y verificación
 

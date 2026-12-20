@@ -93,7 +93,8 @@ python .agents/skills/ats-resume-engineer/scripts/audit_ats_pdf.py assets/cv-jes
 
 El generador conserva `--lang es` como opción por defecto. Los dos PDF se
 guardan en rutas independientes. La validación HTML revisa las versiones
-española e inglesa y el deck con el mismo comando `pnpm run validate:html`.
+española e inglesa, el deck y la página 404 con el mismo comando
+`pnpm run validate:html`.
 
 ### Deck de presentación (independiente)
 
@@ -110,6 +111,7 @@ El repositorio también incluye una presentación independiente construida con
 ```text
 index.html                 Página única con las cinco secciones
 en/index.html              Versión en inglés con sus metadatos y enlaces de idioma
+404.html                   Página de error bilingüe que GitHub Pages sirve en rutas inexistentes
 styles.css                 Sistema visual oscuro, responsive e impresión A4
 app.js                     Navegación, galería de proyectos, filtros, revelado, visor de certificados y botón de copiar el correo
 inicio.css                 Estilos de la portada interactiva Windows/Linux/macOS
@@ -132,6 +134,8 @@ docs/codigoshtml/          Código de apoyo local (ignorado por Git)
 
 Las rutas son relativas y los nombres de archivo van en minúsculas, con la grafía
 exacta en el HTML, para que funcionen igual en Windows, Linux y GitHub Pages.
+La excepción es `404.html`: GitHub Pages la sirve en cualquier ruta inexistente,
+así que usa rutas absolutas a `/My-Resume-Web/`.
 
 ## Accesibilidad y verificación
 

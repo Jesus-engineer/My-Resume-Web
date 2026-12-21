@@ -14,12 +14,17 @@ import argparse
 from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from functools import partial
+import gzip
+from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from io import BytesIO
 import json
+import os
 from pathlib import Path
 from statistics import median
 from threading import Thread
 from typing import Any
+from urllib.parse import urlsplit
 
 from playwright.sync_api import sync_playwright
 
@@ -33,6 +38,7 @@ DOWNLOAD_BPS = int(1_600_000 / 8)  # 1,6 Mbps
 UPLOAD_BPS = int(750_000 / 8)      # 750 kbps
 LATENCY_MS = 150
 WAIT_AFTER_LOAD_MS = 500
+GZIP_EXTENSIONS = frozenset({".html", ".css", ".js", ".svg", ".json", ".xml"})
 
 INIT_SCRIPT = """(() => {
   window.__perf = { lcp: null, cls: 0 };
@@ -82,6 +88,63 @@ COLLECT_METRICS = """() => {
 class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, *_args: Any) -> None:
         pass
+
+    def _accepts_gzip(self) -> bool:
+        header = self.headers.get("Accept-Encoding", "")
+        for part in header.split(","):
+            tokens = [token.strip().lower() for token in part.split(";") if token.strip()]
+            if not tokens or tokens[0] != "gzip":
+                continue
+            q_value = 1.0
+            for param in tokens[1:]:
+                if param.startswith("q="):
+                    try:
+                        q_value = float(param[2:])
+                    except ValueError:
+                        q_value = 0.0
+            if q_value > 0:
+                return True
+        return False
+
+    def send_head(self):
+        path = self.translate_path(self.path)
+        if os.path.isdir(path):
+            parts = urlsplit(self.path)
+            if not parts.path.endswith("/"):
+                return super().send_head()
+            for index in ("index.html", "index.htm"):
+                candidate = os.path.join(path, index)
+                if os.path.isfile(candidate):
+                    path = candidate
+                    break
+            else:
+                return super().send_head()
+
+        if not os.path.isfile(path):
+            return super().send_head()
+
+        if Path(path).suffix.lower() not in GZIP_EXTENSIONS:
+            return super().send_head()
+
+        ctype = self.guess_type(path)
+        try:
+            raw = Path(path).read_bytes()
+            stat_result = os.stat(path)
+        except OSError:
+            self.send_error(HTTPStatus.NOT_FOUND, "File not found")
+            return None
+
+        use_gzip = self._accepts_gzip()
+        body = gzip.compress(raw, compresslevel=6) if use_gzip else raw
+        self.send_response(HTTPStatus.OK)
+        self.send_header("Content-type", ctype)
+        if use_gzip:
+            self.send_header("Content-Encoding", "gzip")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Vary", "Accept-Encoding")
+        self.send_header("Last-Modified", self.date_time_string(stat_result.st_mtime))
+        self.end_headers()
+        return BytesIO(body)
 
 
 @contextmanager

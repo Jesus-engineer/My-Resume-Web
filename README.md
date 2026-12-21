@@ -275,11 +275,14 @@ python scripts/medir_rendimiento.py --url https://jesus-engineer.github.io/My-Re
 ```
 
 Sin `--url`, el script sirve la raíz del repositorio en un puerto libre con
-`http.server` y lo detiene al terminar. Ejecuta cada corrida en un contexto
-limpio de Chromium móvil (`390×844`, DPR 3, `CPU ×4`, red 4G lenta `1,6 Mbps` /
-`750 kbps` / `150 ms` de latencia), espera `load` + `500 ms` e imprime la
-mediana y el detalle de cada corrida para **FCP**, **LCP**, **CLS de carga** y
-**KB bloqueantes** (`renderBlockingStatus === 'blocking'`).
+`http.server` y lo detiene al terminar. El servidor local comprime con `gzip`
+los archivos de texto (`.html`, `.css`, `.js`, `.svg`, `.json` y `.xml`),
+como GitHub Pages, para reflejar la transferencia real; las medidas anteriores
+tomadas sin `gzip` no son comparables con las actuales. Ejecuta cada corrida en
+un contexto limpio de Chromium móvil (`390×844`, DPR 3, `CPU ×4`, red 4G lenta
+`1,6 Mbps` / `750 kbps` / `150 ms` de latencia), espera `load` + `500 ms` e
+imprime la mediana y el detalle de cada corrida para **FCP**, **LCP**, **CLS de
+carga** y **KB bloqueantes** (`renderBlockingStatus === 'blocking'`).
 
 ## Contenido y privacidad
 

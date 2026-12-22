@@ -32,6 +32,14 @@ VIEWPORTS = [
     (320, 568), (360, 800), (390, 844), (430, 932),
 ]
 SECTIONS = ["inicio", "proyectos", "sobre-mi", "certificaciones", "contacto"]
+BELOW_FOLD_SECTIONS = SECTIONS[1:]
+STYLESHEETS = ['critico.css', 'styles.css', 'inicio.css']
+INVENTORY_ASSETS = [
+    *STYLESHEETS, 'app.js', 'assets/foto.webp', 'assets/proyectos/sipiit-portada.webp',
+    'assets/fondos/certificaciones.webp', 'assets/fondos/contacto.webp',
+]
+FORCE_PAINT_ATTR = 'data-audit-ui-force-paint'
+FORCE_PAINT_CSS = '* { content-visibility: visible !important; }'
 CONTRAST_METHOD = ('Nine background samples per text bounding box with only the measured text elements visibility:hidden; '
     'computed sRGB foreground, rendered DPR 1 background; layout preserved. '
     'This is targeted sampling, not a complete contrast audit.')
@@ -162,7 +170,72 @@ def ready(page):
     page.wait_for_function("[...document.images].filter(e => e.loading !== 'lazy').every(e => e.complete)")
 
 
-def contact_contrast(page):
+@contextmanager
+def force_full_page_paint(page, forced_paint=None):
+    # Chromium skips painting off-screen content-visibility:auto subtrees during full_page screenshots.
+    before_cv = page.evaluate(
+        """ids => Object.fromEntries(ids.map(id => {
+            const el = document.getElementById(id);
+            return [id, el ? getComputedStyle(el).contentVisibility : null];
+        }))""",
+        BELOW_FOLD_SECTIONS,
+    )
+    page.evaluate(
+        """([attr, css]) => {
+            const style = document.createElement('style');
+            style.setAttribute(attr, 'true');
+            style.textContent = css;
+            document.head.appendChild(style);
+        }""",
+        [FORCE_PAINT_ATTR, FORCE_PAINT_CSS],
+    )
+    if forced_paint is not None:
+        forced_paint['applied'] = True
+        forced_paint['count'] += 1
+    try:
+        stable = page.evaluate(
+            """async () => {
+                const raf = () => new Promise(resolve => requestAnimationFrame(resolve));
+                let previous = document.documentElement.scrollHeight;
+                for (let attempt = 0; attempt < 5; attempt++) {
+                    await raf();
+                    await raf();
+                    const current = document.documentElement.scrollHeight;
+                    if (current === previous) {
+                        return {stable: true, scrollHeight: current};
+                    }
+                    previous = current;
+                }
+                return {stable: false, scrollHeight: document.documentElement.scrollHeight};
+            }"""
+        )
+        if not stable['stable']:
+            raise RuntimeError(
+                f"scrollHeight did not stabilize after forcing paint (last={stable['scrollHeight']})"
+            )
+        yield
+    finally:
+        restored = page.evaluate(
+            """([attr, ids]) => {
+                document.querySelectorAll(`style[${attr}]`).forEach(el => el.remove());
+                const remaining = document.querySelectorAll(`style[${attr}]`).length;
+                const after = Object.fromEntries(ids.map(id => {
+                    const el = document.getElementById(id);
+                    return [id, el ? getComputedStyle(el).contentVisibility : null];
+                }));
+                return {remaining, after};
+            }""",
+            [FORCE_PAINT_ATTR, BELOW_FOLD_SECTIONS],
+        )
+        if restored['remaining'] != 0:
+            raise RuntimeError(f"Injected force-paint style still present ({restored['remaining']})")
+        if restored['after'] != before_cv:
+            raise RuntimeError(
+                f"content-visibility did not restore: expected {before_cv}, got {restored['after']}"
+            )
+
+
+def contact_contrast(page, forced_paint=None):
     """Sample the rendered background with text hidden, preserving layout."""
     page.evaluate('window.scrollTo(0, 0)')
     content = page.locator('.contacto__texto .seccion__titulo, .contacto__intro, .contacto__etiqueta span')
@@ -175,7 +248,8 @@ def contact_contrast(page):
     })''')
     previous = content.evaluate_all("nodes => nodes.map(e => {const previous=e.style.visibility; e.style.visibility='hidden'; return previous})")
     try:
-        background = Image.open(BytesIO(page.screenshot(full_page=True, animations='disabled'))).convert('RGB')
+        with force_full_page_paint(page, forced_paint):
+            background = Image.open(BytesIO(page.screenshot(full_page=True, animations='disabled'))).convert('RGB')
     finally:
         content.evaluate_all('(nodes, previous) => nodes.forEach((e, index) => e.style.visibility=previous[index])', previous)
 
@@ -274,16 +348,25 @@ def capture(page, url, output, width, height, theme):
     # Load lazy images through ordinary scrolling, then return to the initial view.
     for section in SECTIONS:
         page.locator(f'#{section}').scroll_into_view_if_needed()
+    skipped_lazy_images = []
+    # Skip lazy images without a layout box (e.g., collapsed project case visuals).
     for image in page.locator('img[loading="lazy"]').all():
-        image.scroll_into_view_if_needed()
+        info = image.evaluate("e => ({hasBox: e.getClientRects().length > 0, src: e.getAttribute('src') || ''})")
+        if info["hasBox"]:
+            image.scroll_into_view_if_needed()
+        else:
+            skipped_lazy_images.append(info["src"])
     page.evaluate("window.scrollTo(0, 0)")
     page.wait_for_function("window.scrollY === 0")
     page.wait_for_function("[...document.images].filter(e => e.getClientRects().length).every(e => e.complete)")
     page.evaluate("new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
     metrics = page.evaluate(MEASURE)
     metrics['heroTitle'] = page.evaluate(MEASURE_HERO_TITLE)
+    metrics['lazyImagesSkipped'] = {'count': len(skipped_lazy_images), 'sources': skipped_lazy_images}
+    forced_paint = {'applied': False, 'count': 0}
     screenshot(page, folder / "primera-vista.png")
-    full = Image.open(BytesIO(page.screenshot(full_page=True, animations="disabled")))
+    with force_full_page_paint(page, forced_paint):
+        full = Image.open(BytesIO(page.screenshot(full_page=True, animations="disabled")))
     full.save(folder / "pagina-completa.png")
     for section, bounds in {**metrics["sections"], "pie": metrics["footer"]}.items():
         top = math.floor(bounds["y"])
@@ -380,7 +463,8 @@ def capture(page, url, output, width, height, theme):
     interactions["modal"]["backdropCloses"] = not dialog.is_visible() and origin.evaluate(
         'e => document.activeElement === e')
     metrics["interactions"] = interactions
-    metrics['contactContrast'] = contact_contrast(page)
+    metrics['contactContrast'] = contact_contrast(page, forced_paint)
+    metrics['forcedPaint'] = forced_paint
     metrics["screenshots"] = [str(p.relative_to(output)).replace('\\', '/') for p in sorted(folder.glob('*.png'))]
     return metrics
 
@@ -449,16 +533,27 @@ Abre cada imagen para ver su tamaño original. Las alturas corresponden a píxel
 
 def source_inventory():
     assets = []
-    for name in ['styles.css', 'app.js', 'assets/foto.webp', 'assets/proyectos/sipiit-portada.webp',
-                 'assets/fondos/certificaciones.webp', 'assets/fondos/contacto.webp']:
+    max_width_media_queries = {}
+    for name in INVENTORY_ASSETS:
         path = ROOT / name
-        asset = {'path': name, 'bytes': path.stat().st_size}
+        if not path.exists():
+            asset = {'path': name, 'present': False, 'bytes': None}
+            if name in STYLESHEETS:
+                asset['maxWidthMediaQueries'] = None
+                max_width_media_queries[name] = None
+            assets.append(asset)
+            continue
+        asset = {'path': name, 'present': True, 'bytes': path.stat().st_size}
         if path.suffix == '.webp':
             with Image.open(path) as image:
                 asset['dimensions'] = list(image.size)
+        if name in STYLESHEETS:
+            css = path.read_text(encoding='utf-8')
+            queries = re.findall(r'@media\s*\(max-width:\s*([^)]+)\)', css)
+            asset['maxWidthMediaQueries'] = queries
+            max_width_media_queries[name] = queries
         assets.append(asset)
-    css = (ROOT / 'styles.css').read_text(encoding='utf-8')
-    return {'assets': assets, 'maxWidthMediaQueries': re.findall(r'@media\s*\(max-width:\s*([^)]+)\)', css)}
+    return {'assets': assets, 'maxWidthMediaQueries': max_width_media_queries}
 
 
 def main():

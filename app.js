@@ -929,3 +929,32 @@ if (seccionSobreMi) {
     seccionSobreMi.dataset.enVista = 'true';
   }
 }
+
+/* ---------- Ancla inicial: recolocar cuando llega el CSS diferido ---------- */
+{
+  const [navegacion] = performance.getEntriesByType('navigation');
+  if (window.location.hash.length > 1 && (!navegacion || navegacion.type === 'navigate')) {
+    const hashInicial = window.location.hash;
+    const eventos = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+    const control = new AbortController();
+    const cancelar = () => control.abort();
+    for (const evento of eventos) window.addEventListener(evento, cancelar, { passive: true, signal: control.signal });
+    const recolocar = () => {
+      if (control.signal.aborted || window.location.hash !== hashInicial) return;
+      document.getElementById(hashInicial.slice(1))?.scrollIntoView({ behavior: 'instant' });
+    };
+    const hojas = [...document.querySelectorAll('link[rel="stylesheet"][onload]')];
+    const comprobarHojas = () => {
+      recolocar();
+      if (hojas.every(hoja => hoja.media === 'all')) cancelar();
+    };
+    if (hojas.every(hoja => hoja.media === 'all')) {
+      requestAnimationFrame(comprobarHojas);
+    } else {
+      for (const hoja of hojas) {
+        hoja.addEventListener('load', () => requestAnimationFrame(comprobarHojas), { signal: control.signal });
+      }
+      window.addEventListener('load', () => requestAnimationFrame(() => { recolocar(); cancelar(); }), { signal: control.signal });
+    }
+  }
+}

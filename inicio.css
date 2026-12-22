@@ -478,17 +478,37 @@ body:has(.tri[data-modo="mac"]) .cabecera__enlace--inicio {
   }
 }
 
+@keyframes tri-deriva-vidrio {
+  from {
+    translate: 0 0;
+  }
+
+  to {
+    translate: -1.066% 0.64%;
+  }
+}
+
+@keyframes tri-deriva-seda {
+  from {
+    translate: 0 0;
+  }
+
+  to {
+    translate: -1.2% 0.72%;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .tri[data-animado] .tri__escena[data-escena-visible] .tri__vidrio {
-    animation: tri-deriva 9s ease-in-out infinite alternate;
+    animation: tri-deriva-vidrio 4.8s ease-in-out 1 forwards;
   }
 
   .tri[data-animado] .tri__escena[data-escena-visible] .tri__trazo-linux {
-    animation: tri-luz-terminal 3.8s ease-in-out infinite alternate;
+    animation: tri-luz-terminal 3.8s ease-in-out 1 forwards;
   }
 
   .tri[data-animado] .tri__escena[data-escena-visible] .tri__seda:not(.tri__seda--posterior, .tri__seda--halo) {
-    animation: tri-deriva 8s ease-in-out infinite alternate;
+    animation: tri-deriva-seda 4.8s ease-in-out 1 forwards;
   }
 
   .tri[data-animado]:not([data-en-pantalla]) .tri__escena[data-escena-visible] :is(.tri__vidrio, .tri__trazo-linux, .tri__seda),

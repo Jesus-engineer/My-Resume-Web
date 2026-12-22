@@ -1430,8 +1430,8 @@ html.visor-abierto .dock-movil {
   }
 
   to {
-    translate: -12% 6%;
-    rotate: 9deg;
+    translate: -10.1% 4.26%;
+    rotate: 6.94deg;
   }
 }
 
@@ -1510,7 +1510,7 @@ html.visor-abierto .dock-movil {
 }
 
 .tri[data-animado] .tri__terminal i {
-  animation: tri-cursor .9s steps(2, start) infinite;
+  animation: tri-cursor .9s steps(2, start) 5;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1561,7 +1561,7 @@ html.visor-abierto .dock-movil {
 }
 
 .tri[data-animado] :is(.tri__estado, .tri__estado-inline)::before {
-  animation: tri-pulso-estado 2.4s ease-in-out infinite;
+  animation: tri-pulso-estado 2.4s ease-in-out 1.5 forwards;
 }
 
 .tri[data-animado]:not([data-en-pantalla]) :is(.tri__estado, .tri__estado-inline)::before {
@@ -2255,11 +2255,11 @@ html.visor-abierto .dock-movil {
 }
 
 .tri[data-animado] .tri__escritorio-win {
-  animation: tri-flotar-win 4.4s ease-in-out infinite alternate;
+  animation: tri-flotar-win 4.4s ease-in-out 1 forwards;
 }
 
 .tri[data-animado] .tri__lamina {
-  animation: tri-flotar 5.7s ease-in-out infinite alternate;
+  animation: tri-flotar 4.8s ease-in-out 1 forwards;
 }
 
 .tri[data-animado] .tri__lamina--frontal {
@@ -2400,7 +2400,17 @@ html.visor-abierto .dock-movil {
   }
 
   to {
+    translate: -0.8% 0.48%;
+  }
+}
+
+@keyframes tri-deriva-coral {
+  from {
     translate: -2% 1.2%;
+  }
+
+  to {
+    translate: -1.36% 0.816%;
   }
 }
 
@@ -2419,13 +2429,12 @@ html.visor-abierto .dock-movil {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .tri[data-animado] .tri__escena--mixto[data-escena-visible] :is(.tri__panorama-azul, .tri__panorama-coral) {
-    animation: tri-deriva 12s ease-in-out infinite alternate;
+  .tri[data-animado] .tri__escena--mixto[data-escena-visible] .tri__panorama-azul {
+    animation: tri-deriva 4.8s ease-in-out 1 forwards;
   }
 
   .tri[data-animado] .tri__escena--mixto[data-escena-visible] .tri__panorama-coral {
-    animation-duration: 15s;
-    animation-direction: alternate-reverse;
+    animation: tri-deriva-coral 4.8s ease-in-out 1 forwards;
   }
 
   .tri[data-animado]:not([data-en-pantalla]) .tri__escena--mixto[data-escena-visible] :is(.tri__panorama-azul, .tri__panorama-coral),

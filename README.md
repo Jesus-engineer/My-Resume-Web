@@ -183,7 +183,7 @@ python scripts/comprobar_enlaces.py --web
   Excepciones documentadas en `--web`:
   - **LinkedIn** (`linkedin.com` y subdominios): no se solicita porque bloquea clientes automatizados con HTTP `999`; aparece en el resumen como no comprobable y no abre issue.
   - **npm** (`www.npmjs.com/package/<paquete>`): se comprueba contra `https://registry.npmjs.org/<paquete>` porque `www.npmjs.com` devuelve HTTP `403` a bots.
-  - Respuestas `401`, `403`, `429` y `999`: se listan como no comprobables y no abren issue.
+  - Respuestas `401`, `403`, `429` y `999`: en webs ajenas se listan como no comprobables y no abren issue (`401`, `403` y `999` sin reintento; `429` tras hasta 3 intentos). En el sitio propio (mismo esquema, host y ruta bajo `/My-Resume-Web/`, clasificado por la URL pedida), `403` y `429` se reintentan hasta 3 veces y, si persisten, cuentan como enlaces rotos (código de salida `1` y apertura o actualización del issue); `401` y `999` siguen siendo no comprobables.
 
 Evidencia de la última revisión y handoff (2026-11-12):
 

@@ -101,20 +101,6 @@ html.no-js .hero {
   }
 }
 
-@keyframes derivar {
-  0% {
-    transform: translate3d(-0.9%, -0.5%, 0) scale(1.06);
-  }
-
-  50% {
-    transform: translate3d(0.25%, 0.5%, 0) scale(1.08);
-  }
-
-  100% {
-    transform: translate3d(0.9%, -0.4%, 0) scale(1.07);
-  }
-}
-
 @keyframes derivarHero {
   0% {
     transform: translate3d(-0.9%, -0.5%, 0) scale(1.06) rotate(-0.22deg);
@@ -129,43 +115,33 @@ html.no-js .hero {
   }
 }
 
-@keyframes derivarContacto {
-  0% {
-    translate: 0 0;
-  }
-
-  100% {
-    translate: -1.8% 1.1%;
-  }
-}
-
-@keyframes bahiaOlaFlujo {
+@keyframes bahiaOla1 {
   from {
     transform: translateX(0);
   }
 
   to {
-    transform: translateX(-100%);
+    transform: translateX(-15.4%);
   }
 }
 
-@keyframes bahiaOlaInversa {
+@keyframes bahiaOla2 {
   from {
     transform: translateX(-100%);
   }
 
   to {
-    transform: translateX(0);
+    transform: translateX(-78.6%);
   }
 }
 
-@keyframes curvaAtmosfera {
-  0% {
-    transform: rotate(-11deg) translate3d(0, 0, 0);
+@keyframes bahiaOla3 {
+  from {
+    transform: translateX(0);
   }
 
-  100% {
-    transform: rotate(-10.2deg) translate3d(-1.4%, -1.2%, 0);
+  to {
+    transform: translateX(-29.3%);
   }
 }
 
@@ -220,23 +196,6 @@ html.no-js .hero {
     animation: derivarHero 24s ease-in-out infinite alternate;
   }
 
-  .seccion--proyectos .seccion__fondo:where(:not(.fondo--fuera)) svg {
-    animation: derivar 24s ease-in-out infinite alternate;
-  }
-
-  .seccion--sobre-mi .seccion__fondo:where(:not(.fondo--fuera)) svg {
-    animation: derivar 26s ease-in-out infinite alternate-reverse;
-  }
-
-  .seccion--contacto .seccion__fondo:where(:not(.fondo--fuera)) :is(.contacto__capa--azul, .contacto__capa--coral) {
-    animation: derivarContacto 13s ease-in-out infinite alternate;
-  }
-
-  .seccion--contacto .seccion__fondo:where(:not(.fondo--fuera)) .contacto__capa--coral {
-    animation-duration: 16s;
-    animation-direction: alternate-reverse;
-  }
-
   :where(.seccion--certificaciones .seccion__fondo:not(.fondo--fuera)) .certificaciones__puente--agua {
     filter: url("#filtro-agua-bahia") sepia(0.06) hue-rotate(-10deg) saturate(1.08);
   }
@@ -246,19 +205,15 @@ html.no-js .hero {
   }
 
   :where(.seccion--certificaciones .seccion__fondo:not(.fondo--fuera)) .bahia-ola--1 {
-    animation: bahiaOlaFlujo 18s linear infinite;
+    animation: bahiaOla1 4.8s ease-out 1 forwards;
   }
 
   :where(.seccion--certificaciones .seccion__fondo:not(.fondo--fuera)) .bahia-ola--2 {
-    animation: bahiaOlaInversa 13s linear infinite;
+    animation: bahiaOla2 4.8s ease-out 1 forwards;
   }
 
   :where(.seccion--certificaciones .seccion__fondo:not(.fondo--fuera)) .bahia-ola--3 {
-    animation: bahiaOlaFlujo 9.5s linear infinite;
-  }
-
-  :where(.seccion--certificaciones .seccion__fondo:not(.fondo--fuera)) .certificaciones__curva {
-    animation: curvaAtmosfera 24s ease-in-out infinite alternate;
+    animation: bahiaOla3 4.8s ease-out 1 forwards;
   }
 
   .hero__disponibilidad-punto::after {
@@ -1751,7 +1706,7 @@ html.no-js .hero {
     transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translate3d(0, -7px, 0);
+    transform: translate3d(0, -5.25px, 0);
   }
 }
 
@@ -1762,8 +1717,8 @@ html.no-js .hero {
     transform: scale(1);
   }
   50% {
-    opacity: 1;
-    transform: scale(1.035);
+    opacity: 0.92;
+    transform: scale(1.02625);
   }
 }
 
@@ -1775,7 +1730,7 @@ html.no-js .hero {
   mask-image: radial-gradient(circle at center, #000 32%, transparent 72%);
   -webkit-mask-image: radial-gradient(circle at center, #000 32%, transparent 72%);
   pointer-events: none;
-  animation: ondasPulso 6.4s ease-in-out infinite;
+  animation: ondasPulso 4.8s ease-in-out 1 forwards;
   animation-play-state: paused;
   will-change: transform, opacity;
 }
@@ -1788,7 +1743,7 @@ html.no-js .hero {
   overflow: visible;
   opacity: 0.94;
   filter: drop-shadow(0 22px 38px rgb(240 90 64 / 22%));
-  animation: tuxFlotar 6.4s ease-in-out infinite;
+  animation: tuxFlotar 4.8s ease-in-out 1 forwards;
   animation-play-state: paused;
   will-change: transform;
 }

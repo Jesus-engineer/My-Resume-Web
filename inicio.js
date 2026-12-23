@@ -39,7 +39,6 @@
   let ciclo = 0;
   let linea = 0;
   let letra = terminal[0][0].length;
-  let espera = 40;
   let timerIntro = 0;
   const tactil = window.matchMedia('(pointer: coarse)');
   const soportaGiro = typeof window.DeviceOrientationEvent !== 'undefined';
@@ -140,25 +139,43 @@
     return segmentos;
   }
 
+  function completarTerminal() {
+    if (ciclo) {
+      window.clearInterval(ciclo);
+      ciclo = 0;
+    }
+    if (!comando || !salida) return;
+    const [orden, resultado] = terminal[linea];
+    letra = orden.length;
+    comando.textContent = orden;
+    salida.textContent = resultado;
+  }
+
   function actualizarTerminal() {
-    if (espera > 0) {
-      espera -= 1;
-      if (espera === 0) {
-        linea = (linea + 1) % terminal.length;
-        letra = 1;
-        salida.textContent = '\u00a0';
-        comando.textContent = terminal[linea][0].slice(0, 1);
-      }
+    const [orden] = terminal[linea];
+    letra += 1;
+    if (letra >= orden.length) {
+      completarTerminal();
       return;
     }
-
-    const [orden, resultado] = terminal[linea];
-    letra += 1;
     comando.textContent = orden.slice(0, letra);
-    if (letra === orden.length) {
-      salida.textContent = resultado;
-      espera = 42;
+  }
+
+  function ejecutarTerminal() {
+    if (!comando || !salida) return;
+    if (ciclo) {
+      window.clearInterval(ciclo);
+      ciclo = 0;
     }
+    linea = (linea + 1) % terminal.length;
+    if (!activo || reduce.matches || !visible || document.hidden) {
+      completarTerminal();
+      return;
+    }
+    letra = 1;
+    comando.textContent = terminal[linea][0].slice(0, 1);
+    salida.textContent = '\u00a0';
+    ciclo = window.setInterval(actualizarTerminal, 72);
   }
 
   function alOrientar(evento) {
@@ -251,11 +268,7 @@
     actualizarGiro(animar);
     if (animar) portada.setAttribute('data-animado', '');
 
-    if (animar && !ciclo) ciclo = window.setInterval(actualizarTerminal, 72);
-    if (!animar && ciclo) {
-      window.clearInterval(ciclo);
-      ciclo = 0;
-    }
+    if (!animar && ciclo) completarTerminal();
     if (!animar) reiniciarPuntero(true);
   }
 
@@ -452,6 +465,7 @@
       boton.setAttribute('aria-pressed', String(boton.dataset.entorno === ambiente));
     }
     aviso.textContent = ambiente === 'mixto' ? aviso.dataset.mixto : `${aviso.dataset.mensaje}: ${nombre}.`;
+    if (destino === 'linux') ejecutarTerminal();
 
     if (!animar) {
       fijarAmbiente();

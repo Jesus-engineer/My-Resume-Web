@@ -1,3 +1,8 @@
+---
+name: taste-skill
+description: Criterios visuales de este sitio (tipografía, espaciado, color, jerarquía). Úsala al crear o cambiar el aspecto de una sección o al revisar si un diseño resulta genérico.
+---
+
 # taste-skill / design-taste-frontend
 
 > Adaptación del repositorio oficial: https://github.com/Leonxlnx/taste-skill (MIT)
@@ -6,12 +11,14 @@
 Evitar que el agente genere frontends genéricos ("AI slop"). Para una hoja de vida personal, se busca un diseño limpio, profesional y con buena jerarquía visual.
 
 ## Reglas de diseño
-1. **Tipografía:** usa una sola familia tipográfica o dos como máximo; si usas dos, que sean claramente distintas (una para títulos, otra para cuerpo).
+Si una skill contradice `docs/diseno.md`, manda `docs/diseno.md`.
+
+1. **Tipografía:** usa solo las tres familias del sitio, cada una en su papel: `--fuente-display` para titulares, `--fuente-principal` para texto y controles, y `--fuente-mono` para metadatos técnicos.
 2. **Espaciado:** aplica un sistema de espaciado consistente (múltiplos de 0.5rem o 1rem). No dejes espacios al azar.
-3. **Color:** paleta reducida (fondo, texto, suave, acento). Máximo 1 color de acento para botones o destacados.
-4. **Layout:** usa CSS Grid o Flexbox. Contenedor central con `max-width` razonable (~720px) y padding móvil.
+3. **Color:** usa los colores de `docs/diseno.md`. Cada sección tiene su propio acento; no añadas otro.
+4. **Layout:** usa CSS Grid o Flexbox. Contenedor central con `max-width: var(--ancho-contenido)` (80rem) y padding móvil.
 5. **Jerarquía visual:** títulos más grandes y con color de acento; texto de cuerpo legible (mínimo 1rem); contraste suficiente.
-6. **Sin efectos innecesarios:** no uses sombras pesadas, gradientes llamativos ni animaciones excesivas en un currículum.
+6. **Sin efectos innecesarios:** degradados, sombras y transparencias, solo los que define `docs/diseno.md` (sección 5b). Sin sombras pesadas, y ninguna animación automática de más de 5 s.
 
 ## Checklist antes de finalizar
 - [ ] La página se lee bien en móvil (ancho ≤ 640px).

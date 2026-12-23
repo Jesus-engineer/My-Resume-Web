@@ -20,6 +20,11 @@ Excepciones documentadas en --web:
     - npm (www.npmjs.com/package/<paquete>): www.npmjs.com responde HTTP 403 a
       clientes automatizados, así que el script comprueba el paquete contra el
       registro oficial en https://registry.npmjs.org/<paquete>.
+    - Respuestas HTTP 401, 403, 429 y 999: en webs ajenas se registran como no
+      comprobables (401, 403 y 999 al primer intento; 429 tras hasta 3 intentos).
+      En el sitio propio (mismo esquema, host y ruta bajo la URL base, clasificado
+      por la URL pedida), 403 y 429 se reintentan hasta 3 veces y, si persisten,
+      cuentan como rotos; 401 y 999 siguen como no comprobables.
 """
 
 from __future__ import annotations
@@ -71,6 +76,8 @@ MAX_BYTES_CUERPO = 5 * 1024 * 1024  # 5 MiB
 
 CODIGOS_NO_COMPROBABLES = frozenset({401, 403, 429, 999})
 CODIGOS_SIN_REINTENTO_NO_COMPROBABLE = frozenset({401, 403, 999})
+CODIGOS_NO_COMPROBABLES_SITIO_PROPIO = frozenset({401, 999})
+CODIGOS_SIN_REINTENTO_NO_COMPROBABLE_SITIO_PROPIO = frozenset({401, 999})
 
 MARCA_ISSUE = "<!-- enlaces-semanal -->"
 TITULO_ISSUE = "Enlaces rotos detectados en la revisión semanal"
@@ -838,8 +845,19 @@ def solicitar_url_con_reintentos(
     timeout_intento: float = TIMEOUT_INTENTO_SEG,
     timeout_enlace: float = TIMEOUT_ENLACE_SEG,
     espera_base: float = ESPERA_BASE_SEG,
+    es_sitio_propio: bool = False,
 ) -> ResultadoHTTP:
     """Solicita una URL con reintentos, espera creciente y ambos límites de tiempo."""
+    codigos_no_comprobables = (
+        CODIGOS_NO_COMPROBABLES_SITIO_PROPIO
+        if es_sitio_propio
+        else CODIGOS_NO_COMPROBABLES
+    )
+    codigos_sin_reintento = (
+        CODIGOS_SIN_REINTENTO_NO_COMPROBABLE_SITIO_PROPIO
+        if es_sitio_propio
+        else CODIGOS_SIN_REINTENTO_NO_COMPROBABLE
+    )
     deadline = time.monotonic() + timeout_enlace
     ultimo_codigo: int | None = None
     ultimo_motivo = "Error desconocido"
@@ -900,7 +918,7 @@ def solicitar_url_con_reintentos(
             except Exception:
                 pass
 
-            if codigo in CODIGOS_SIN_REINTENTO_NO_COMPROBABLE:
+            if codigo in codigos_sin_reintento:
                 return ResultadoHTTP(
                     estado="no_comprobable",
                     codigo=codigo,
@@ -938,7 +956,7 @@ def solicitar_url_con_reintentos(
             break
         time.sleep(espera)
 
-    if ultimo_codigo in CODIGOS_NO_COMPROBABLES:
+    if ultimo_codigo in codigos_no_comprobables:
         return ResultadoHTTP(
             estado="no_comprobable",
             codigo=ultimo_codigo,
@@ -1025,6 +1043,7 @@ def ejecutar_web(
             timeout_intento=timeout_intento,
             timeout_enlace=timeout_enlace,
             espera_base=espera_base,
+            es_sitio_propio=es_del_mismo_sitio(url_sin_frag, base_limpia),
         )
         if url_npm:
             res.comprobado_como = url_npm

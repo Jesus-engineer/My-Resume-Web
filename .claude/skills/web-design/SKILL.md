@@ -1,13 +1,17 @@
+---
+name: web-design
+description: Estructura y checklist de calidad del HTML y CSS de este sitio estático. Úsala al añadir o reorganizar secciones, o al revisar que el HTML sea semántico, responsivo y funcione sin build.
+---
+
 # web-design
 
 > Adaptación de https://github.com/KAOPU-XiaoPu/web-design (MIT)
 
-## Proceso: especifica primero, código después
-1. Define el contenido real del currículum (nombre, experiencia, educación, habilidades, contacto).
-2. Diseña la estructura visual en mente o en boceto: hero, resumen, experiencia, educación, habilidades, contacto.
-3. Escribe el HTML semántico (`header`, `main`, `section`, `footer`).
-4. Aplica CSS con variables, grid/flexbox y tipografía responsiva.
-5. Autoaduítate contra el checklist de calidad.
+## Contenido y estructura
+- Los datos salen de `content.md`, un archivo local ignorado por Git: no está en los worktrees. Si falta, pídelo; no inventes datos.
+- La estructura y el estilo salen de `docs/diseno.md`.
+- Es una sola página, en español e inglés, con cinco secciones: Inicio, Proyectos, Sobre mí, Certificaciones y Contacto.
+- El trabajo está terminado cuando cumple el checklist de calidad.
 
 ## Checklist de calidad (100 puntos simplificado)
 - [ ] HTML semántico y válido.

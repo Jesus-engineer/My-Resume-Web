@@ -257,7 +257,7 @@ Aprobado por el dueño el 2026-11-28: se conserva la identidad oscura de alto co
 
 - Sin parallax ni scroll-jacking. El scroll sigue siendo vertical y predecible.
 - El nombre del hero se muestra en la primera pintura y la foto aparece cuando carga. Los demás bloques entran con desplazamiento corto y opacidad (máximo 0.7 s).
-- Las ondas de luz conservan la deriva lenta. Con JavaScript, los fondos se animan cuando están a menos de 128 px del viewport.
+- Ningún movimiento automático se repite sin fin. En la portada, las ondas de luz derivan una vez durante 4,8 s cuando se muestra su escena y quedan quietas; en las demás secciones no se mueven solas. Hacen un único gesto de 4,8 s Tux y sus ondas circulares, mientras Sobre mí está a la vista, y las tres olas de Certificaciones, que se repiten al volver a la sección (con JavaScript, empiezan a menos de 128 px del viewport). Las ondas de la portada y de Contacto también siguen ligeramente al ratón; las de la portada, además, al giroscopio del móvil.
 - Punto de disponibilidad con pulso suave y flecha de continuar con rebote corto.
 - Tarjetas y botones con elevación de 2-4 px y borde iluminado al pasar el puntero.
 - Revelado por scroll con `IntersectionObserver`, una sola vez, solo en cabeceras, tarjetas y bloques; sin parallax y sin cambiar dimensiones.

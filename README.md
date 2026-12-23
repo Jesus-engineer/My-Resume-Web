@@ -169,6 +169,22 @@ pnpm install
 pnpm run validate:html
 ```
 
+- Comprobación de enlaces (solo biblioteca estándar de Python, sin dependencias):
+
+```bash
+python scripts/comprobar_enlaces.py --local
+python scripts/comprobar_enlaces.py --web
+```
+
+  Workflows de GitHub Actions:
+  - `.github/workflows/enlaces.yml`: ejecuta `--local` en cada `pull_request` (sin red, verifica archivos en `git ls-files` respetando mayúsculas y anclas internas) y falla si detecta enlaces rotos.
+  - `.github/workflows/enlaces-semanal.yml`: ejecuta `--web` todos los lunes a las 8:17 a. m. (`America/Bogota`) y mediante `workflow_dispatch`; si detecta enlaces rotos en `main`, abre o actualiza un único issue marcado con `<!-- enlaces-semanal -->` (y lo actualiza sin cerrarlo cuando vuelven a estar bien).
+
+  Excepciones documentadas en `--web`:
+  - **LinkedIn** (`linkedin.com` y subdominios): no se solicita porque bloquea clientes automatizados con HTTP `999`; aparece en el resumen como no comprobable y no abre issue.
+  - **npm** (`www.npmjs.com/package/<paquete>`): se comprueba contra `https://registry.npmjs.org/<paquete>` porque `www.npmjs.com` devuelve HTTP `403` a bots.
+  - Respuestas `401`, `403`, `429` y `999`: se listan como no comprobables y no abren issue.
+
 Evidencia de la última revisión y handoff (2026-11-12):
 
 - Paridad visual validada en las cinco secciones (incluidos los fondos WebP de Certificaciones y Contacto en `assets/fondos/`).

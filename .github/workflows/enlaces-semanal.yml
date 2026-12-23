@@ -1,0 +1,66 @@
+name: Comprobar enlaces en la web publicada
+
+on:
+  schedule:
+    - cron: '17 8 * * 1'
+      timezone: 'America/Bogota'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: enlaces-semanal
+  cancel-in-progress: false
+
+jobs:
+  comprobar-web:
+    name: Comprobar enlaces publicados
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      informe: ${{ steps.comprobar.outputs.informe }}
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Ejecutar comprobación web
+        id: comprobar
+        run: |
+          set +e
+          python3 scripts/comprobar_enlaces.py --web --json informe-web.json
+          codigo=$?
+          set -e
+          if [ "$codigo" -ne 0 ] && [ "$codigo" -ne 1 ]; then
+            exit "$codigo"
+          fi
+          python3 -c 'import os, pathlib, secrets; d = "EOF_" + secrets.token_hex(16); data = pathlib.Path("informe-web.json").read_text(encoding="utf-8"); open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8").write(f"informe<<{d}\n{data}\n{d}\n")'
+
+  publicar-issue:
+    name: Abrir o actualizar issue semanal
+    needs: comprobar-web
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Guardar informe y gestionar issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          INFORME_JSON: ${{ needs.comprobar-web.outputs.informe }}
+        run: |
+          python3 -c 'import os, pathlib; pathlib.Path("informe-web.json").write_text(os.environ["INFORME_JSON"], encoding="utf-8")'
+          python3 scripts/comprobar_enlaces.py --publicar-issue informe-web.json

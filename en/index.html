@@ -34,10 +34,10 @@
   <link rel="alternate icon" href="../assets/favicon.ico" type="image/x-icon">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../critico.css?v=2">
-  <link rel="stylesheet" href="../styles.css?v=critico-2" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="../styles.css?v=critico-3" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="../inicio.css?v=24" media="print" onload="this.media='all'">
   <noscript>
-    <link rel="stylesheet" href="../styles.css?v=critico-2">
+    <link rel="stylesheet" href="../styles.css?v=critico-3">
     <link rel="stylesheet" href="../inicio.css?v=24">
   </noscript>
   <link rel="preload" href="../assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -1214,7 +1214,7 @@
           </svg>
           03 / Credentials
         </p>
-        <h2 class="seccion__titulo" id="certificaciones-titulo">Certifications</h2>
+        <h2 class="seccion__titulo" id="certificaciones-titulo">Training and certifications</h2>
         <p class="seccion__subtitulo">Technical certifications in artificial intelligence, data science, and backend
           development.</p>
       </header>
@@ -1223,7 +1223,7 @@
         <div class="finder__barra">
           <div class="finder__identidad">
             <span class="finder__puntos" aria-hidden="true"><i></i><i></i><i></i></span>
-            <p class="finder__titulo">Verified credentials</p>
+            <p class="finder__titulo">Certificates</p>
           </div>
           <div class="finder__filtros" role="group" aria-label="Filter certifications">
             <button class="filtro" type="button" data-filtro="todos" aria-pressed="true">All</button>
@@ -1233,32 +1233,6 @@
         </div>
 
         <ul class="certificaciones" id="lista-certificaciones">
-          <li class="certificacion" data-categoria="datos-ia">
-            <a class="certificacion__enlace" href="../assets/certificados/ibm-ai-literacy.webp" data-certificado>
-              <span class="certificacion__icono" aria-hidden="true"><span></span></span>
-              <div class="certificacion__cuerpo">
-                <h3 class="certificacion__titulo">AI Literacy</h3>
-                <p class="certificacion__emisor">IBM SkillsBuild, <time datetime="2026-03">March 2026</time></p>
-              </div>
-              <svg class="icono certificacion__flecha" aria-hidden="true">
-                <use href="#icono-externo" />
-              </svg>
-              <span class="sr-only"> — View certificate</span>
-            </a>
-          </li>
-          <li class="certificacion" data-categoria="programacion">
-            <a class="certificacion__enlace" href="../assets/certificados/supabase-baas.webp" data-certificado>
-              <span class="certificacion__icono" aria-hidden="true"><span></span></span>
-              <div class="certificacion__cuerpo">
-                <h3 class="certificacion__titulo">Supabase: Backend as a Service (BaaS) from Scratch</h3>
-                <p class="certificacion__emisor">Udemy, <time datetime="2026-06">June 2026</time>, 6 hours</p>
-              </div>
-              <svg class="icono certificacion__flecha" aria-hidden="true">
-                <use href="#icono-externo" />
-              </svg>
-              <span class="sr-only"> — View certificate</span>
-            </a>
-          </li>
           <li class="certificacion" data-categoria="programacion">
             <a class="certificacion__enlace" href="../assets/certificados/certificado-programacion.webp"
               data-certificado>
@@ -1293,9 +1267,9 @@
             <a class="certificacion__enlace" href="../assets/certificados/gci-world-2026.webp" data-certificado>
               <span class="certificacion__icono" aria-hidden="true"><span></span></span>
               <div class="certificacion__cuerpo">
-                <h3 class="certificacion__titulo">GCI World April 2026: Fundamental Theories and Implementations of Data
-                  Science</h3>
-                <p class="certificacion__emisor">GCI World, Matsuo-Iwasawa Lab, The University of Tokyo, <time
+                <h3 class="certificacion__titulo">GCI World April 2026</h3>
+                <p class="certificacion__descripcion">Fundamental Theories and Implementations of Data Science</p>
+                <p class="certificacion__emisor">Matsuo-Iwasawa Lab, The University of Tokyo, <time
                     datetime="2026-08">August 2026</time></p>
               </div>
               <svg class="icono certificacion__flecha" aria-hidden="true">
@@ -1303,6 +1277,43 @@
               </svg>
               <span class="sr-only"> — View certificate</span>
             </a>
+          </li>
+          <li class="certificacion" data-categoria="programacion">
+            <a class="certificacion__enlace" href="../assets/certificados/supabase-baas.webp" data-certificado>
+              <span class="certificacion__icono" aria-hidden="true"><span></span></span>
+              <div class="certificacion__cuerpo">
+                <h3 class="certificacion__titulo">Supabase: Backend as a Service (BaaS) from Scratch</h3>
+                <p class="certificacion__emisor">Udemy, <time datetime="2026-06">June 2026</time>, 6 hours</p>
+              </div>
+              <svg class="icono certificacion__flecha" aria-hidden="true">
+                <use href="#icono-externo" />
+              </svg>
+              <span class="sr-only"> — View certificate</span>
+            </a>
+            <a class="certificacion__verificar" href="https://ude.my/UC-ce225404-dd8f-4853-9bdf-9d10b587eebe"
+              target="_blank" rel="noopener noreferrer">Verify<span class="sr-only"> Supabase: Backend as a Service
+                (BaaS) from Scratch (opens in a new tab)</span><svg class="icono" aria-hidden="true"
+                focusable="false">
+                <use href="#icono-externo" />
+              </svg></a>
+          </li>
+          <li class="certificacion" data-categoria="datos-ia">
+            <a class="certificacion__enlace" href="../assets/certificados/ibm-ai-literacy.webp" data-certificado>
+              <span class="certificacion__icono" aria-hidden="true"><span></span></span>
+              <div class="certificacion__cuerpo">
+                <h3 class="certificacion__titulo">AI Literacy</h3>
+                <p class="certificacion__emisor">IBM SkillsBuild, <time datetime="2026-03">March 2026</time></p>
+              </div>
+              <svg class="icono certificacion__flecha" aria-hidden="true">
+                <use href="#icono-externo" />
+              </svg>
+              <span class="sr-only"> — View certificate</span>
+            </a>
+            <a class="certificacion__verificar" href="https://www.credly.com/go/xKL4XyW9" target="_blank"
+              rel="noopener noreferrer">Verify<span class="sr-only"> AI Literacy (opens in a new tab)</span><svg
+                class="icono" aria-hidden="true" focusable="false">
+                <use href="#icono-externo" />
+              </svg></a>
           </li>
         </ul>
         <div class="finder__paginacion" role="group" aria-label="Certification pages" hidden>

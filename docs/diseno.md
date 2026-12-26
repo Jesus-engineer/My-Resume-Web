@@ -21,7 +21,7 @@ Producto final: las **cinco imágenes de referencia del dueño**, guardadas en
 1. `01-hero-ondas.png` — hero con nombre, ondas de luz y tarjeta de perfil.
 2. `02-proyectos.png` — sección 01 / Proyectos.
 3. `03-sobre-mi.png` — sección 02 / Sobre mí, con pingüino Ubuntu.
-4. `04-certificaciones-contacto.png` — sección 03 / Formación y avance de contacto.
+4. `04-certificaciones-contacto.png` — sección 03 / Formación y certificaciones y avance de contacto.
 5. `05-ultimapagina.png` — sección 04 / Contacto en dos columnas y pie.
 
 Las imágenes mandan sobre este documento en lo visual y estructural. `content.md`
@@ -131,16 +131,22 @@ decorativas (`aria-hidden`), nunca capturas presentadas como reales.
 Los entornos se presentan como aprendizaje, no como experiencia verificada: así
 los diseñó el dueño.
 
-### 03 / Formación (`#certificaciones`) — acento coral
+### 03 / Formación y certificaciones (`#certificaciones`) — acento coral
 
-- Etiqueta: `03 / FORMACIÓN` con icono monocromo de Apple (`#icono-apple`) y barra horizontal en acento coral, unificada con `01 / PROYECTOS` y `02 / SOBRE MÍ`.
-- Titular: `Certificaciones`.
-- Subtítulo: `Cursos y programas que complementan mi formación.`
-- Ventana tipo Finder alineada al contenedor compartido de `80rem`, con filtros `Todos`, `Programación` y `Datos e IA`.
+- Etiqueta: `03 / CREDENCIALES` (EN: `03 / CREDENTIALS`) con icono monocromo de Apple (`#icono-apple`) y barra horizontal en acento coral, unificada con `01 / PROYECTOS` y `02 / SOBRE MÍ`.
+- Titular: `Formación y certificaciones` (EN: `Training and certifications`).
+- Subtítulo: `Certificaciones técnicas en inteligencia artificial, ciencia de datos y desarrollo backend.` (EN: `Technical certifications in artificial intelligence, data science, and backend development.`).
+- Ventana tipo Finder con título `Certificados` (EN: `Certificates`), alineada al contenedor compartido de `80rem`, con filtros `Todos`, `Programación` y `Datos e IA`.
+- Orden de las cinco en ambos idiomas:
+  1. `Programación Nivel Intermedio` / `Intermediate Programming` (`programacion`), sin enlace de verificación.
+  2. `Análisis de Datos Nivel Intermedio` / `Intermediate Data Analysis` (`datos-ia`), sin enlace de verificación.
+  3. `GCI World April 2026` (`datos-ia`), con «Fundamental Theories and Implementations of Data Science» como descripción debajo y emisor sin repetir «GCI World», sin enlace de verificación.
+  4. `Curso de Supabase. Backend as a Service (BaaS) desde cero` / `Supabase: Backend as a Service (BaaS) from Scratch` (`programacion`), con enlace «Verificar» / «Verify» a Udemy.
+  5. `AI Literacy` (`datos-ia`), con enlace «Verificar» / «Verify» a Credly.
 - Grilla de tres columnas desde `1024 px`, dos en tablet y una en móvil. En escritorio y tablet, las filas tienen la misma altura y los enlaces se alinean al pie de cada tarjeta.
-- En móvil se muestran hasta tres certificados por página. Las flechas y el contador del Finder permiten cambiar de página dentro del filtro activo.
+- En móvil se muestran hasta tres certificados por página (3 + 2). Las flechas y el contador del Finder permiten cambiar de página dentro del filtro activo.
 - El visor recorre todos los resultados del filtro activo con `Anterior`, `Siguiente` y las flechas del teclado. Muestra la posición, enlaza al original y devuelve el foco a la tarjeta de origen al cerrar.
-- Al abrir el sitio sin JavaScript se muestran las cinco tarjetas con sus enlaces directos a las imágenes. La versión impresa también muestra las cinco.
+- Al abrir el sitio sin JavaScript se muestran las cinco tarjetas con sus enlaces directos a las imágenes y los enlaces de verificación. La versión impresa también muestra las cinco y las URL de verificación.
 - Fondo: paisaje costero de la guia HTML optimizado a WebP, con velo de contraste.
 
 La referencia 04 usa la marca de Apple y un certificado de "Habilidades de
@@ -206,9 +212,9 @@ velo de contraste y los resplandores evitan las crestas más luminosas.
 - Hero: SVG de 1536 × 1024 con cintas azules, órbitas naranjas, ladera violeta y ondas coral; velo oscuro de izquierda a derecha.
 - Proyectos: cintas azules 3D en la esquina superior derecha.
 - Sobre mí: facetas vino/coral/violeta y pingüino Ubuntu.
-- Formación: costa al atardecer en `assets/fondos/certificaciones.webp`.
+- Formación y certificaciones: costa al atardecer en `assets/fondos/certificaciones.webp`.
 - Contacto: ondas azul, violeta y coral en `assets/fondos/contacto.webp`.
-- Implementación: Hero, Proyectos y Sobre mi conservan sus SVG; Formación y Contacto usan los fondos de las guias HTML convertidos a WebP, con velo para proteger la lectura. Ninguna imagen privada de `docs/referencias/` se publica.
+- Implementación: Hero, Proyectos y Sobre mi conservan sus SVG; Formación y certificaciones y Contacto usan los fondos de las guias HTML convertidos a WebP, con velo para proteger la lectura. Ninguna imagen privada de `docs/referencias/` se publica.
 
 ## 5. Tipografía
 
@@ -249,7 +255,7 @@ Aprobado por el dueño el 2026-11-28: se conserva la identidad oscura de alto co
 - **Chip:** píldora `9999px`, fondo oscuro, borde fino, icono + etiqueta mono.
 - **Tarjeta:** radio ~14-18 px, fondo translúcido, borde fino, sin sombras pesadas.
 - **Badge de estado:** píldora con icono; `Investigación en curso` (azul), `En progreso` (dorado), `Terminado` (verde).
-- **Ventana de formación:** contenedor tipo Finder con barra de puntos, título, filtros y grilla de certificados.
+- **Ventana de formación y certificaciones:** contenedor tipo Finder con barra de puntos, título, filtros y grilla de certificados.
 - **Maquetas:** ventanas con puntos macOS, menú lateral y panel; decorativas, `aria-hidden`, ocultas en impresión.
 - **Foco:** contorno de 2 px, nunca se elimina.
 
@@ -272,7 +278,7 @@ Aprobado por el dueño el 2026-11-28: se conserva la identidad oscura de alto co
 - **SIPIIT con datos y URL reales:** es el único proyecto con repositorio público; conserva su portada real.
 - **`Descargar CV` descarga `assets/cv-jesus-velasquez.pdf`:** PDF ATS de 1 página generado solo con los datos públicos aprobados.
 - **Entornos como aprendizaje:** Linux, macOS y Windows se presentan como exploración, no como experiencia verificada.
-- **Certificaciones con nombres completos reales** de `content.md`, no los abreviados de la referencia.
+- **Certificaciones con nombres completos reales** de `content.md`, no los abreviados de la referencia; en GCI World se admite el nombre corto («GCI World April 2026») con el resto del título oficial como descripción debajo. Los bootcamps no llevan enlace de verificación.
 - **h1 = nombre completo en el hero**, como en la referencia 01; el `title`, el JSON-LD, la tarjeta de perfil y el pie conservan el nombre.
 - **Foto real:** la referencia 01 muestra un marco vacío; el sitio usa `assets/foto.webp`, que es la foto aprobada en `content.md`.
 - **Emblema plateado:** se usa la silueta decorativa junto a Certificaciones para seguir la referencia 04; los certificados y sus enlaces siguen siendo reales.

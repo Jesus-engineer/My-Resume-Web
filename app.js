@@ -1,6 +1,5 @@
 // Interacciones del sitio: cabecera, menu movil, navegacion activa,
-// filtros de certificaciones, revelado por scroll y visor accesible de
-// certificados. Sin dependencias.
+// revelado por scroll y visor accesible de certificados. Sin dependencias.
 
 const raiz = document.documentElement;
 const cabecera = document.querySelector('#cabecera');
@@ -14,8 +13,6 @@ const idiomaIngles = raiz.lang.toLowerCase().startsWith('en');
 const textos = idiomaIngles
   ? {
     certificado: 'Certificate',
-    certificacion: 'certification',
-    certificaciones: 'certifications',
     de: 'of',
     copiar: 'Copy',
     copiado: 'Copied',
@@ -26,8 +23,6 @@ const textos = idiomaIngles
   }
   : {
     certificado: 'Certificado',
-    certificacion: 'certificación',
-    certificaciones: 'certificaciones',
     de: 'de',
     copiar: 'Copiar',
     copiado: 'Copiado',
@@ -242,78 +237,6 @@ window.addEventListener('resize', () => {
 window.addEventListener('hashchange', programarDesplazamiento);
 window.addEventListener('pageshow', programarDesplazamiento);
 
-/* ---------- Filtros y páginas de certificaciones ---------- */
-
-const filtros = [...document.querySelectorAll('[data-filtro]')];
-const certificaciones = [...document.querySelectorAll('.certificacion')];
-const estadoFiltro = document.querySelector('#filtro-estado');
-const paginacionCertificaciones = document.querySelector('.finder__paginacion');
-const rangoCertificaciones = document.querySelector('.finder__rango');
-const pasosCertificaciones = document.querySelectorAll('[data-finder-paso]');
-const vistaCertificacionesMovil = window.matchMedia('(max-width: 767px)');
-const certificadosPorPagina = 3;
-let certificacionesFiltradas = certificaciones;
-let paginaActual = 0;
-
-function mostrarPaginaCertificaciones(pagina) {
-  const total = certificacionesFiltradas.length;
-  const paginas = vistaCertificacionesMovil.matches
-    ? Math.max(1, Math.ceil(total / certificadosPorPagina)) : 1;
-  if (pagina < 0 || pagina >= paginas) return;
-
-  paginaActual = pagina;
-  const paginar = paginas > 1;
-  const inicio = pagina * certificadosPorPagina;
-  const fin = paginar ? Math.min(inicio + certificadosPorPagina, total) : total;
-  const visibles = certificacionesFiltradas.slice(inicio, fin);
-  for (const tarjeta of certificaciones) tarjeta.hidden = !visibles.includes(tarjeta);
-
-  if (!paginar && paginacionCertificaciones.contains(document.activeElement)) {
-    filtros.find(boton => boton.getAttribute('aria-pressed') === 'true')?.focus({ preventScroll: true });
-  }
-  paginacionCertificaciones.hidden = !paginar;
-  for (const boton of pasosCertificaciones) {
-    const limite = boton.dataset.finderPaso === '-1' ? 0 : paginas - 1;
-    boton.setAttribute('aria-disabled', String(pagina === limite));
-  }
-  const rango = inicio + 1 === fin ? String(fin) : `${inicio + 1}–${fin}`;
-  const conteo = paginar ? `${rango} ${textos.de} ${total}` : total;
-  rangoCertificaciones.textContent = paginar ? conteo : '';
-  estadoFiltro.textContent = `${conteo} ${total === 1 ? textos.certificacion : textos.certificaciones}`;
-  if (!observadorGeometria) programarDesplazamiento();
-}
-
-function mostrarPaginaDelCertificado(tarjeta) {
-  const indice = certificacionesFiltradas.indexOf(tarjeta);
-  const pagina = vistaCertificacionesMovil.matches
-    ? Math.floor(Math.max(0, indice) / certificadosPorPagina) : 0;
-  mostrarPaginaCertificaciones(pagina);
-}
-
-function aplicarFiltro(categoria) {
-  for (const boton of filtros) {
-    boton.setAttribute('aria-pressed', String(boton.dataset.filtro === categoria));
-  }
-
-  certificacionesFiltradas = certificaciones.filter(
-    tarjeta => categoria === 'todos' || tarjeta.dataset.categoria === categoria
-  );
-  mostrarPaginaCertificaciones(0);
-}
-
-for (const boton of filtros) {
-  boton.addEventListener('click', () => aplicarFiltro(boton.dataset.filtro));
-}
-
-for (const boton of pasosCertificaciones) {
-  boton.addEventListener('click', () => mostrarPaginaCertificaciones(paginaActual + Number(boton.dataset.finderPaso)));
-}
-
-vistaCertificacionesMovil.addEventListener('change', () => {
-  mostrarPaginaDelCertificado(document.activeElement?.closest('.certificacion'));
-});
-mostrarPaginaCertificaciones(0);
-
 /* ---------- Movimiento al entrar en el área visible ---------- */
 
 if ('IntersectionObserver' in window) {
@@ -416,7 +339,7 @@ if (visorCertificado && typeof visorCertificado.showModal === 'function') {
       }
       evento.preventDefault();
       enlaceOrigen = enlace;
-      recorrido = enlaces.filter(item => certificacionesFiltradas.includes(item.closest('.certificacion')));
+      recorrido = enlaces;
       mostrarCertificado(recorrido.indexOf(enlace));
       visorCertificado.showModal();
       raiz.classList.add('visor-abierto');
@@ -470,8 +393,6 @@ if (visorCertificado && typeof visorCertificado.showModal === 'function') {
     imagen.removeAttribute('src');
     imagen.hidden = true;
     if (enlaceOrigen && enlaceOrigen.isConnected) {
-      const tarjeta = enlaceOrigen.closest('.certificacion');
-      if (tarjeta?.hidden) mostrarPaginaDelCertificado(tarjeta);
       enlaceOrigen.focus({ preventScroll: true });
     }
     enlaceOrigen = null;

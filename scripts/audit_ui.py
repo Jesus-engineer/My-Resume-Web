@@ -110,7 +110,7 @@ MEASURE = r"""() => {
     '.tri__contenido', '.tri__entornos', '.tri__pie',
     '.hero__contenido', '.hero__herramientas', '.hero__pie',
     '.proyecto-destacado', '.proyectos__grid', '.sobre-mi__cuerpo',
-    '.entornos__grid', '.finder', '.certificaciones', '.contacto__grid', '.pie__interno',
+    '.entornos__grid', '.finder', '.registro', '.contacto__grid', '.pie__interno',
   ];
   const hero = document.querySelector('#inicio').getBoundingClientRect();
   const heroFooterEl = document.querySelector('.tri__pie, .hero__pie');
@@ -128,7 +128,7 @@ MEASURE = r"""() => {
     content: Object.fromEntries(contentSelectors.map(selector => [selector, box(document.querySelector(selector))])),
     projectCards: boxes('.proyectos__grid > .proyecto'),
     certificateCards: boxes('.certificacion'),
-    filters: boxes('[data-filtro]'),
+    featuredCertificateCards: boxes('.certificacion:not(.certificacion--menor)'),
     interactive,
     targetsBelow44: interactive.filter(e => e.width < 44 || e.height < 44),
     minimumFontSize: Math.min(...text.map(e => e.fontSize)),
@@ -279,35 +279,7 @@ def contact_contrast(page, forced_paint=None):
     return results
 
 
-def audit_finder_pagination(page, expected):
-    links = page.locator('.certificacion:visible [data-certificado]')
-    previous = page.locator('[data-finder-paso="-1"]')
-    next_button = page.locator('[data-finder-paso="1"]')
-    page_size = 3
-    pages_expected = [expected[index:index + page_size] for index in range(0, len(expected), page_size)]
-    pages_seen = [links.evaluate_all('nodes => nodes.map(e => e.href)')]
-    starts_disabled = previous.is_disabled()
-    for _ in pages_expected[1:]:
-        if next_button.is_disabled():
-            break
-        next_button.click()
-        pages_seen.append(links.evaluate_all('nodes => nodes.map(e => e.href)'))
-
-    ends_disabled = next_button.is_disabled()
-    for _ in pages_seen[1:]:
-        if previous.is_disabled():
-            break
-        previous.click()
-
-    return {
-        'visiblePerPage': [len(links) for links in pages_seen],
-        'followsFilter': pages_seen == pages_expected,
-        'stopsAtEnds': starts_disabled and ends_disabled,
-        'returnsToFirst': links.evaluate_all('nodes => nodes.map(e => e.href)') == pages_expected[0],
-    }
-
-
-def audit_filtered_viewer(page, expected):
+def audit_certificate_viewer(page, expected):
     origin = page.locator('.certificacion:visible [data-certificado]').first
     image = page.locator('.visor-certificado__imagen')
     original = page.locator('.visor-certificado__original')
@@ -333,7 +305,8 @@ def audit_filtered_viewer(page, expected):
     returns_to_previous = original.get_attribute('href') == expected[max(0, len(expected) - 2)]
     page.keyboard.press('Escape')
     return {
-        'followsFilter': visited == expected,
+        'visitedCount': len(visited),
+        'visitsAll': visited == expected,
         'stopsAtEnds': starts_disabled and stays_at_end,
         'previousButtonWorks': returns_to_previous,
         'restoresOrigin': origin.evaluate('e => document.activeElement === e'),
@@ -396,26 +369,18 @@ def capture(page, url, output, width, height, theme):
             'e => document.activeElement === e'
         )
 
-    filters = []
-    categories = page.locator('[data-filtro]').evaluate_all('nodes => nodes.map(e => e.dataset.filtro)')
-    for category in categories:
-        button = page.locator(f'[data-filtro="{category}"]')
-        button.click()
-        visible_count = page.locator('.certificacion:visible').count()
-        selector = '.certificacion' if category == 'todos' else f'.certificacion[data-categoria="{category}"]'
-        expected = page.locator(f'{selector} [data-certificado]').evaluate_all('nodes => nodes.map(e => e.href)')
-        result = {
-            "category": category, "visible": visible_count,
-            "total": len(expected),
-            "status": page.locator('#filtro-estado').inner_text(),
-        }
-        if page.locator('.finder__paginacion').is_visible():
-            result['pagination'] = audit_finder_pagination(page, expected)
-        if category != 'todos' and visible_count:
-            result['viewer'] = audit_filtered_viewer(page, expected)
-        filters.append(result)
-    page.locator('[data-filtro="todos"]').click()
-    interactions["filters"] = filters
+    visible_certificates = page.locator('.certificacion:visible').count()
+    featured_certificates = page.locator('.certificacion:visible:not(.certificacion--menor)').count()
+    expected_certificates = page.locator('.certificacion:visible [data-certificado]').evaluate_all(
+        'nodes => nodes.map(e => e.href)'
+    )
+    interactions["certificates"] = {
+        "visible": visible_certificates,
+        "featured": featured_certificates,
+        "fiveVisible": visible_certificates == 5,
+        "threeFeatured": featured_certificates == 3,
+        "viewer": audit_certificate_viewer(page, expected_certificates),
+    }
 
     origin = page.locator('[data-certificado]').first
     origin.click()

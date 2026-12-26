@@ -36,6 +36,30 @@ CREDENTIAL_CODE = re.compile(
     r"\b(?=[^\W_]{8,}\b)[^\W_]*?(?:\d[^\W\d_]+\d|[^\W\d_]\d+[^\W\d_])[^\W_]*\b"
 )
 
+# Numero de telefono: 10 o mas digitos, o 7 o mas si empieza por +, con
+# espacios, puntos, guiones o parentesis entre ellos. Algunas fuentes extraen el
+# guion como guion opcional (U+00AD) o como otro guion Unicode.
+DASHES = r"\u00ad\u2010-\u2015\u2212-"
+PHONE_NUMBER = re.compile(
+    rf"(?<![\w/{DASHES}])\(?\+?\(?\d(?:[ \t\u00a0\u2009\u202f().{DASHES}]{{0,3}}\d){{6,}}(?!\w)"
+)
+YEAR = re.compile(r"(?:19|20)\d{2}")
+PHONE_LINK = re.compile(r"\b(?:tel|sms|whatsapp):|\bwa\.me\b|\bwhatsapp\.com\b", re.IGNORECASE)
+
+
+def has_phone_number(value: str) -> bool:
+    for match in PHONE_NUMBER.finditer(value):
+        groups = re.findall(r"\d+", match.group())
+        if "+" in match.group():
+            return True
+        # Fechas y rangos: solo anos completos y numeros de uno o dos digitos.
+        is_date = any(YEAR.fullmatch(group) for group in groups) and all(
+            YEAR.fullmatch(group) or len(group) <= 2 for group in groups
+        )
+        if sum(map(len, groups)) >= 10 and not is_date:
+            return True
+    return False
+
 
 def strip_accents(value: str) -> str:
     return "".join(
@@ -102,6 +126,12 @@ def audit(pdf_path: Path, language: str = "es") -> int:
 
     if CREDENTIAL_CODE.search(text):
         errors.append("Posible codigo de credencial detectado en PDF publico.")
+
+    if has_phone_number(text):
+        errors.append("Posible numero de telefono detectado en PDF publico.")
+
+    if any(PHONE_LINK.search(value) for value in [text, *(str(link) for link in links if link)]):
+        errors.append("Enlace de telefono o WhatsApp detectado en PDF publico.")
 
     print(f"Archivo: {pdf_path}")
     print(f"Paginas: {num_pages} | Caracteres extraibles: {len(text.strip())} | Tamano: {pdf_path.stat().st_size} bytes")

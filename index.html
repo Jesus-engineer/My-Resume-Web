@@ -35,10 +35,10 @@
   <link rel="alternate icon" href="assets/favicon.ico" type="image/x-icon">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="critico.css?v=2">
-  <link rel="stylesheet" href="styles.css?v=critico-3" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="styles.css?v=e14-02" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="inicio.css?v=24" media="print" onload="this.media='all'">
   <noscript>
-    <link rel="stylesheet" href="styles.css?v=critico-3">
+    <link rel="stylesheet" href="styles.css?v=e14-02">
     <link rel="stylesheet" href="inicio.css?v=24">
   </noscript>
   <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -81,7 +81,7 @@
       document.documentElement.classList.add("js");
     })();
   </script>
-  <script src="app.js?v=anclas-css-1" defer></script>
+  <script src="app.js?v=e14-02" defer></script>
   <script src="inicio.js?v=17" defer></script>
 </head>
 
@@ -165,6 +165,11 @@
       <symbol id="icono-mail" viewBox="0 0 48 48">
         <rect x="4" y="10" width="40" height="29" rx="4" fill="none" stroke="currentColor" stroke-width="3" />
         <path d="m5 14 19 13 19-13" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="icono-imagen" viewBox="0 0 24 24">
+        <path d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm-1.5 13 5-5 4 4 2.5-2.5 5 5"
+          fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="15.5" cy="8.8" r="1.4" fill="currentColor" />
       </symbol>
       <symbol id="icono-flecha" viewBox="0 0 24 24">
         <path d="M12 21V3m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
@@ -1234,113 +1239,136 @@
             <span class="finder__puntos" aria-hidden="true"><i></i><i></i><i></i></span>
             <p class="finder__titulo">Certificados</p>
           </div>
-          <div class="finder__filtros" role="group" aria-label="Filtrar certificaciones">
-            <button class="filtro" type="button" data-filtro="todos" aria-pressed="true">Todos</button>
-            <button class="filtro" type="button" data-filtro="programacion" aria-pressed="false">Programación</button>
-            <button class="filtro" type="button" data-filtro="datos-ia" aria-pressed="false">Datos e IA</button>
-          </div>
         </div>
 
-        <ul class="certificaciones" id="lista-certificaciones">
-          <li class="certificacion" data-categoria="programacion">
-            <a class="certificacion__enlace" href="assets/certificados/certificado-programacion.webp" data-certificado>
-              <span class="certificacion__icono" aria-hidden="true"><span></span></span>
-              <div class="certificacion__cuerpo">
-                <h3 class="certificacion__titulo">Programación Nivel Intermedio</h3>
-                <p class="certificacion__emisor">Bootcamp, Ministerio TIC y Universidad Tecnológica de Bolívar, <time
-                    datetime="2025-06">junio de 2025</time>, 159 horas</p>
+        <div class="registro__columnas" aria-hidden="true">
+          <span>Nombre</span>
+          <span>Fecha</span>
+          <span>Duración</span>
+        </div>
+
+        <ul class="registro" id="lista-certificaciones">
+          <li class="certificacion">
+            <div class="registro__texto">
+              <h3 class="certificacion__titulo">Programación Nivel Intermedio</h3>
+              <p class="certificacion__emisor">Bootcamp, Ministerio TIC y Universidad Tecnológica de Bolívar</p>
+            </div>
+            <dl class="registro__datos">
+              <div>
+                <dt class="sr-only">Fecha</dt>
+                <dd><time class="fecha" datetime="2025-06">junio de 2025</time></dd>
               </div>
-              <svg class="icono certificacion__flecha" aria-hidden="true">
-                <use href="#icono-externo" />
+              <div>
+                <dt class="sr-only">Duración</dt>
+                <dd>159&nbsp;horas</dd>
+              </div>
+            </dl>
+            <a class="accion accion--imagen" href="assets/certificados/certificado-programacion.webp" data-certificado>
+              <svg class="icono" aria-hidden="true">
+                <use href="#icono-imagen" />
               </svg>
-              <span class="sr-only"> — Ver certificado</span>
+              <span class="accion__texto">Ver imagen</span>
+              <span class="sr-only"> del certificado Programación Nivel Intermedio</span>
             </a>
           </li>
-          <li class="certificacion" data-categoria="datos-ia">
-            <a class="certificacion__enlace" href="assets/certificados/certificado-analisis-de-datos.webp"
+          <li class="certificacion">
+            <div class="registro__texto">
+              <h3 class="certificacion__titulo">Análisis de Datos Nivel Intermedio</h3>
+              <p class="certificacion__emisor">Bootcamp, Ministerio TIC y Universidad Tecnológica de Bolívar</p>
+            </div>
+            <dl class="registro__datos">
+              <div>
+                <dt class="sr-only">Fecha</dt>
+                <dd><time class="fecha" datetime="2025-12">diciembre de 2025</time></dd>
+              </div>
+              <div>
+                <dt class="sr-only">Duración</dt>
+                <dd>159&nbsp;horas</dd>
+              </div>
+            </dl>
+            <a class="accion accion--imagen" href="assets/certificados/certificado-analisis-de-datos.webp"
               data-certificado>
-              <span class="certificacion__icono" aria-hidden="true"><span></span></span>
-              <div class="certificacion__cuerpo">
-                <h3 class="certificacion__titulo">Análisis de Datos Nivel Intermedio</h3>
-                <p class="certificacion__emisor">Bootcamp, Ministerio TIC y Universidad Tecnológica de Bolívar, <time
-                    datetime="2025-12">diciembre de 2025</time>, 159 horas</p>
-              </div>
-              <svg class="icono certificacion__flecha" aria-hidden="true">
-                <use href="#icono-externo" />
+              <svg class="icono" aria-hidden="true">
+                <use href="#icono-imagen" />
               </svg>
-              <span class="sr-only"> — Ver certificado</span>
+              <span class="accion__texto">Ver imagen</span>
+              <span class="sr-only"> del certificado Análisis de Datos Nivel Intermedio</span>
             </a>
           </li>
-          <li class="certificacion" data-categoria="datos-ia">
-            <a class="certificacion__enlace" href="assets/certificados/gci-world-2026.webp" data-certificado>
-              <span class="certificacion__icono" aria-hidden="true"><span></span></span>
-              <div class="certificacion__cuerpo">
-                <h3 class="certificacion__titulo">GCI World April 2026</h3>
-                <p class="certificacion__descripcion" lang="en">Fundamental Theories and Implementations of Data
-                  Science</p>
-                <p class="certificacion__emisor">Matsuo-Iwasawa Lab, Universidad de Tokio, <time
-                    datetime="2026-08">agosto de 2026</time></p>
+          <li class="certificacion">
+            <div class="registro__texto">
+              <h3 class="certificacion__titulo">GCI World April 2026</h3>
+              <p class="registro__descripcion" lang="en">Fundamental Theories and Implementations of Data Science</p>
+              <p class="certificacion__emisor">Matsuo-Iwasawa Lab, Universidad de Tokio</p>
+            </div>
+            <dl class="registro__datos">
+              <div>
+                <dt class="sr-only">Fecha</dt>
+                <dd><time class="fecha" datetime="2026-08">agosto de 2026</time></dd>
               </div>
-              <svg class="icono certificacion__flecha" aria-hidden="true">
-                <use href="#icono-externo" />
+            </dl>
+            <a class="accion accion--imagen" href="assets/certificados/gci-world-2026.webp" data-certificado>
+              <svg class="icono" aria-hidden="true">
+                <use href="#icono-imagen" />
               </svg>
-              <span class="sr-only"> — Ver certificado</span>
+              <span class="accion__texto">Ver imagen</span>
+              <span class="sr-only"> del certificado GCI World April 2026</span>
             </a>
           </li>
-          <li class="certificacion" data-categoria="programacion">
-            <a class="certificacion__enlace" href="assets/certificados/supabase-baas.webp" data-certificado>
-              <span class="certificacion__icono" aria-hidden="true"><span></span></span>
-              <div class="certificacion__cuerpo">
-                <h3 class="certificacion__titulo">Curso de Supabase. Backend as a Service (BaaS) desde cero</h3>
-                <p class="certificacion__emisor">Udemy, <time datetime="2026-06">junio de 2026</time>, 6 horas</p>
+          <li class="certificacion certificacion--menor certificacion--corte">
+            <div class="registro__texto">
+              <h3 class="certificacion__titulo">Curso de Supabase. Backend as a Service (BaaS) desde cero</h3>
+              <p class="certificacion__emisor">Udemy</p>
+            </div>
+            <dl class="registro__datos">
+              <div>
+                <dt class="sr-only">Fecha</dt>
+                <dd><time class="fecha" datetime="2026-06">junio de 2026</time></dd>
               </div>
-              <svg class="icono certificacion__flecha" aria-hidden="true">
-                <use href="#icono-externo" />
+              <div>
+                <dt class="sr-only">Duración</dt>
+                <dd>6&nbsp;horas</dd>
+              </div>
+            </dl>
+            <a class="accion accion--imagen" href="assets/certificados/supabase-baas.webp" data-certificado>
+              <svg class="icono" aria-hidden="true">
+                <use href="#icono-imagen" />
               </svg>
-              <span class="sr-only"> — Ver certificado</span>
+              <span class="accion__texto">Ver imagen</span>
+              <span class="sr-only"> del certificado Curso de Supabase. Backend as a Service (BaaS) desde cero</span>
             </a>
-            <a class="certificacion__verificar" href="https://ude.my/UC-ce225404-dd8f-4853-9bdf-9d10b587eebe"
+            <a class="accion accion--verificar" href="https://ude.my/UC-ce225404-dd8f-4853-9bdf-9d10b587eebe"
               target="_blank" rel="noopener noreferrer">Verificar<span class="sr-only"> Curso de Supabase. Backend as a
                 Service (BaaS) desde cero (abre en una pestaña nueva)</span><svg class="icono" aria-hidden="true"
                 focusable="false">
                 <use href="#icono-externo" />
               </svg></a>
           </li>
-          <li class="certificacion" data-categoria="datos-ia">
-            <a class="certificacion__enlace" href="assets/certificados/ibm-ai-literacy.webp" data-certificado>
-              <span class="certificacion__icono" aria-hidden="true"><span></span></span>
-              <div class="certificacion__cuerpo">
-                <h3 class="certificacion__titulo">AI Literacy</h3>
-                <p class="certificacion__emisor">IBM SkillsBuild, <time datetime="2026-03">marzo de 2026</time></p>
+          <li class="certificacion certificacion--menor">
+            <div class="registro__texto">
+              <h3 class="certificacion__titulo">AI Literacy</h3>
+              <p class="certificacion__emisor">IBM SkillsBuild</p>
+            </div>
+            <dl class="registro__datos">
+              <div>
+                <dt class="sr-only">Fecha</dt>
+                <dd><time class="fecha" datetime="2026-03">marzo de 2026</time></dd>
               </div>
-              <svg class="icono certificacion__flecha" aria-hidden="true">
-                <use href="#icono-externo" />
+            </dl>
+            <a class="accion accion--imagen" href="assets/certificados/ibm-ai-literacy.webp" data-certificado>
+              <svg class="icono" aria-hidden="true">
+                <use href="#icono-imagen" />
               </svg>
-              <span class="sr-only"> — Ver certificado</span>
+              <span class="accion__texto">Ver imagen</span>
+              <span class="sr-only"> del certificado AI Literacy</span>
             </a>
-            <a class="certificacion__verificar" href="https://www.credly.com/go/xKL4XyW9" target="_blank"
+            <a class="accion accion--verificar" href="https://www.credly.com/go/xKL4XyW9" target="_blank"
               rel="noopener noreferrer">Verificar<span class="sr-only"> AI Literacy (abre en una pestaña
                 nueva)</span><svg class="icono" aria-hidden="true" focusable="false">
                 <use href="#icono-externo" />
               </svg></a>
           </li>
         </ul>
-        <div class="finder__paginacion" role="group" aria-label="Páginas de certificaciones" hidden>
-          <button class="finder__pagina" type="button" data-finder-paso="-1" aria-label="Certificados anteriores"
-            aria-controls="lista-certificaciones" aria-disabled="true">
-            <svg class="icono" aria-hidden="true">
-              <use href="#icono-flecha" />
-            </svg>
-          </button>
-          <p class="finder__rango" aria-hidden="true"></p>
-          <button class="finder__pagina" type="button" data-finder-paso="1" aria-label="Certificados siguientes"
-            aria-controls="lista-certificaciones" aria-disabled="true">
-            <svg class="icono" aria-hidden="true">
-              <use href="#icono-flecha" />
-            </svg>
-          </button>
-        </div>
-        <p id="filtro-estado" class="sr-only" role="status" aria-live="polite">5 certificaciones</p>
       </div>
     </section>
 

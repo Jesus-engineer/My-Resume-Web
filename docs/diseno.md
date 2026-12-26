@@ -136,18 +136,17 @@ los diseñó el dueño.
 - Etiqueta: `03 / CREDENCIALES` (EN: `03 / CREDENTIALS`) con icono monocromo de Apple (`#icono-apple`) y barra horizontal en acento coral, unificada con `01 / PROYECTOS` y `02 / SOBRE MÍ`.
 - Titular: `Formación y certificaciones` (EN: `Training and certifications`).
 - Subtítulo: `Certificaciones técnicas en inteligencia artificial, ciencia de datos y desarrollo backend.` (EN: `Technical certifications in artificial intelligence, data science, and backend development.`).
-- Ventana tipo Finder con título `Certificados` (EN: `Certificates`), alineada al contenedor compartido de `80rem`, con filtros `Todos`, `Programación` y `Datos e IA`.
-- Orden de las cinco en ambos idiomas:
-  1. `Programación Nivel Intermedio` / `Intermediate Programming` (`programacion`), sin enlace de verificación.
-  2. `Análisis de Datos Nivel Intermedio` / `Intermediate Data Analysis` (`datos-ia`), sin enlace de verificación.
-  3. `GCI World April 2026` (`datos-ia`), con «Fundamental Theories and Implementations of Data Science» como descripción debajo y emisor sin repetir «GCI World», sin enlace de verificación.
-  4. `Curso de Supabase. Backend as a Service (BaaS) desde cero` / `Supabase: Backend as a Service (BaaS) from Scratch` (`programacion`), con enlace «Verificar» / «Verify» a Udemy.
-  5. `AI Literacy` (`datos-ia`), con enlace «Verificar» / «Verify» a Credly.
-- Grilla de tres columnas desde `1024 px`, dos en tablet y una en móvil. En escritorio y tablet, las filas tienen la misma altura y los enlaces se alinean al pie de cada tarjeta.
-- En móvil se muestran hasta tres certificados por página (3 + 2). Las flechas y el contador del Finder permiten cambiar de página dentro del filtro activo.
-- El visor recorre todos los resultados del filtro activo con `Anterior`, `Siguiente` y las flechas del teclado. Muestra la posición, enlaza al original y devuelve el foco a la tarjeta de origen al cerrar.
-- Al abrir el sitio sin JavaScript se muestran las cinco tarjetas con sus enlaces directos a las imágenes y los enlaces de verificación. La versión impresa también muestra las cinco y las URL de verificación.
-- Fondo: paisaje costero de la guia HTML optimizado a WebP, con velo de contraste.
+- Ventana tipo Finder con título `Certificados` (EN: `Certificates`), alineada al contenedor compartido de `80rem`, sin filtros ni paginación: siempre muestra las cinco certificaciones en vista de lista.
+- Jerarquía y orden de las cinco en ambos idiomas (tres destacadas y dos secundarias separadas por una línea más visible):
+  1. `Programación Nivel Intermedio` / `Intermediate Programming` (destacada), sin enlace de verificación.
+  2. `Análisis de Datos Nivel Intermedio` / `Intermediate Data Analysis` (destacada), sin enlace de verificación.
+  3. `GCI World April 2026` (destacada), con «Fundamental Theories and Implementations of Data Science» como descripción debajo y emisor sin repetir «GCI World», sin enlace de verificación.
+  4. `Curso de Supabase. Backend as a Service (BaaS) desde cero` / `Supabase: Backend as a Service (BaaS) from Scratch` (secundaria), con enlace «Verificar» / «Verify» a Udemy.
+  5. `AI Literacy` (secundaria), con enlace «Verificar» / «Verify» a Credly.
+- Datos separados en un `<dl>` (fecha y duración; si la duración no consta, no se muestra). Desde `1024 px`, los encabezados «Nombre», «Fecha» y «Duración» (`aria-hidden="true"`) aparecen una sola vez en una barra superior, y cada fila alinea «Verificar» (cuando aplica) a la izquierda de «Ver imagen» a la derecha. De `768` a `1023 px`, la disposición sigue el esquema móvil con «Ver imagen» visible y «Verificar» debajo. Hasta `767 px`, «Ver imagen» muestra solo el icono de imagen en un botón de `44 × 44 px` con etiqueta accesible.
+- El visor recorre las cinco certificaciones con `Anterior`, `Siguiente` y las flechas del teclado. Muestra la posición, enlaza al original y devuelve el foco al control de origen al cerrar; «Verificar» abre el enlace externo en una pestaña nueva sin abrir el visor.
+- Al abrir el sitio sin JavaScript se muestran las cinco filas con sus enlaces directos a las imágenes y los enlaces de verificación. La versión impresa también muestra las cinco y las URL de verificación.
+- Fondo: escena del Golden Gate al atardecer en `assets/fondos/certificaciones-puente.webp` con tres olas SVG en la bahía (`assets/fondos/certificaciones.webp` queda solo para el deck). Opacidad de `.certificaciones__escena` por ancho: `0,34` hasta `767 px`, `0,5` en `768–1023 px` (con subtítulo limitado a `max-width: 42vw` de `768` a `1439 px`) y `0,94` desde `1024 px`.
 
 La referencia 04 usa la marca de Apple y un certificado de "Habilidades de
 Investigación" que no existe en `content.md`. Se toma el emblema decorativo
@@ -212,7 +211,7 @@ velo de contraste y los resplandores evitan las crestas más luminosas.
 - Hero: SVG de 1536 × 1024 con cintas azules, órbitas naranjas, ladera violeta y ondas coral; velo oscuro de izquierda a derecha.
 - Proyectos: cintas azules 3D en la esquina superior derecha.
 - Sobre mí: facetas vino/coral/violeta y pingüino Ubuntu.
-- Formación y certificaciones: costa al atardecer en `assets/fondos/certificaciones.webp`.
+- Formación y certificaciones: puente Golden Gate al atardecer en `assets/fondos/certificaciones-puente.webp` con tres olas SVG en la bahía (opacidad `0,34` hasta `767 px`, `0,5` en `768–1023 px` y `0,94` desde `1024 px`; `assets/fondos/certificaciones.webp` hoy solo se usa en el deck).
 - Contacto: ondas azul, violeta y coral en `assets/fondos/contacto.webp`.
 - Implementación: Hero, Proyectos y Sobre mi conservan sus SVG; Formación y certificaciones y Contacto usan los fondos de las guias HTML convertidos a WebP, con velo para proteger la lectura. Ninguna imagen privada de `docs/referencias/` se publica.
 
@@ -234,7 +233,7 @@ Aprobado por el dueño el 2026-11-28: se conserva la identidad oscura de alto co
 - **Arquitectura de materiales por sistema operativo:**
   - **Hero y Proyectos — Fluent / Windows 11 Mica:** superficies translúcidas frías (`--superficie-mica`, `--superficie-mica-fuerte`), borde reactivo azul (`--borde-mica` / `--borde-mica-hover`), luz especular superior de `1 px` (`--luz-especular`) y sombras suaves en capas (`--sombra-superficie`).
   - **Sobre mí — Ubuntu / Yaru Dark refinado:** superficies oscuras cálidas (`--superficie-ubuntu`, `--superficie-ubuntu-fuerte`) y acento dorado/ámbar controlado (`--borde-ubuntu` / `--borde-ubuntu-hover`) sobre el fondo facetado vino.
-  - **Certificaciones — macOS Golden Gate Dusk (E8-05):** paleta cálida ciruela-bronce-champán (`#14111b` → `#2f202a`, acento `#e9b8a8` unificado con la cabecera) con arte optimizado del Golden Gate en la esquina superior derecha (`assets/fondos/certificaciones-puente.webp`, 15.3 KB, fundido por máscara) y capa SVG sutil de reflejos y destellos en el agua de la bahía animados solo cuando la sección está en viewport (`prefers-reduced-motion` respetado), ventana Finder ahumada (`rgb(34 26 36 / 88%)`), controles macOS con separador vertical, filtros en píldora segmentada (`#7d5d63`, contraste WCAG AA `>= 5.5:1`), tarjetas clicables de celda completa con icono minimalista y visor `<dialog>` armonizado. Sin olas SVG superpuestas ni enlace redundante inferior.
+  - **Certificaciones — macOS Golden Gate Dusk (E8-05, actualizado en E14-02):** paleta cálida ciruela-bronce-champán (`#14111b` → `#2f202a`, acento `#e9b8a8` unificado con la cabecera) con arte optimizado del Golden Gate en la esquina superior derecha (`assets/fondos/certificaciones-puente.webp`, 15.3 KB, fundido por máscara y opacidad por ancho de `0,34` / `0,5` / `0,94`) y capa SVG de tres olas en el agua de la bahía animadas una sola vez (`4,8 s`, `prefers-reduced-motion` respetado), ventana Finder ahumada (`rgb(34 26 36 / 88%)`), controles macOS con separador vertical, vista de lista sin filtros ni paginación (tres filas destacadas y dos secundarias con acciones «Ver imagen» y «Verificar») y visor `<dialog>` armonizado. Sin enlace redundante inferior.
   - **Contacto y Pie — Síntesis Tri-OS (E8-06):** ondas vectoriales SVG nativas de resolución infinita (azul Windows, loma violeta con órbitas naranjas Ubuntu y olas coral macOS) con fundido limpio hacia `--color-lienzo`; tarjetas de canal en cristal oscuro con correo visible (`jvelasquez.dev@gmail.com`) y botón dedicado **Copiar** en `app.js` con confirmación visual y anuncio accesible vía `aria-live="polite"` (respaldo sin JS intacto), acceso discreto a **Descargar CV (PDF)** al cierre del recorrido y pie editorial con monograma `JV` en marco de cristal y botón `Volver al inicio ↑` con micro-desplazamiento solo en hover/focus.
 - **Cabecera y Hero (E8-02):** monograma `JV` en marco de cristal, indicador activo luminoso centrado por acento de sección, selector `ES / EN` en píldora translúcida sobria (`>= 44 × 44 px`), tarjeta editorial de perfil Fluent Mica con integración óptica sutil del retrato y pie técnico (`Backend · Python & SQL` / `UTB · Medellín, Colombia` en escritorio), botones en `Inter` con brillo especular y barra inferior de herramientas en contenedor Mica translúcido.
 - **Proyectos Fluent Mica (E8-03):** tarjetas con superficie Mica translúcida, luz especular superior y hover de borde azul; jerarquía editorial en dos niveles con **Savio AI** y **SIPIIT** (portada real amplia + CTA destacado a GitHub) ocupando ancho completo, seguidos por **GyR Barber** y **Próximo proyecto** (elevado a blueprint técnico de capas DB/API/UI) en par 50/50 sin huecos huérfanos. Las maquetas conceptuales adoptan marcos de ventana Fluent limpios, reservando los controles macOS a `#certificaciones`.
@@ -249,13 +248,13 @@ Aprobado por el dueño el 2026-11-28: se conserva la identidad oscura de alto co
 
 - **Layout full-bleed:** los fondos llegan a los bordes. El contenido se alinea con `--ancho-contenido` (`80rem`) y un padding lateral de `clamp(1.25rem, 4.5vw, 4.5rem)`.
 - **Hero:** dos columnas por encima de 1023 px (texto flexible + tarjeta de perfil de 20.5 rem); una columna desde 1023 px, con la tarjeta alineada a la izquierda y un máximo de 18 rem.
-- **Grillas:** proyectos 3 columnas en escritorio, 2 en tablet y 1 en móvil; certificaciones 3/2/1; entornos 3/2/1. Los párrafos conservan su ancho de lectura.
+- **Grillas:** proyectos 3 columnas en escritorio, 2 en tablet y 1 en móvil; entornos 3/2/1. Certificaciones usa una vista de lista en filas (columnas desde `1024 px` y disposición móvil hasta `1023 px`). Los párrafos conservan su ancho de lectura.
 - **Botón primario:** relleno azul con degradado, radio ~10 px, texto blanco, flecha `↗`.
 - **Botón secundario:** contorno fino claro, fondo translúcido, texto blanco.
 - **Chip:** píldora `9999px`, fondo oscuro, borde fino, icono + etiqueta mono.
 - **Tarjeta:** radio ~14-18 px, fondo translúcido, borde fino, sin sombras pesadas.
 - **Badge de estado:** píldora con icono; `Investigación en curso` (azul), `En progreso` (dorado), `Terminado` (verde).
-- **Ventana de formación y certificaciones:** contenedor tipo Finder con barra de puntos, título, filtros y grilla de certificados.
+- **Ventana de formación y certificaciones:** contenedor tipo Finder con barra de puntos, título y lista jerarquizada de certificados (sin filtros ni paginación).
 - **Maquetas:** ventanas con puntos macOS, menú lateral y panel; decorativas, `aria-hidden`, ocultas en impresión.
 - **Foco:** contorno de 2 px, nunca se elimina.
 
@@ -291,7 +290,7 @@ Aprobado por el dueño el 2026-11-28: se conserva la identidad oscura de alto co
 - [x] Ondas de luz por sección, detrás del texto.
 - [x] Un solo `h1`; jerarquía h2/h3 correcta.
 - [x] Contraste AA en el diseño oscuro, incluido el texto sobre ondas.
-- [x] Teclado completo: menú móvil, filtros, visor de certificados, volver arriba.
+- [x] Teclado completo: menú móvil, lista y visor de certificados, volver arriba.
 - [x] Impresión A4 sin ondas, navegación, maquetas ni botones.
 - [x] Sin contenido inventado: todo texto sale de `content.md` o de las imágenes del dueño.
 - [x] Diseño oscuro único, por decisión del dueño el 2026-11-21.

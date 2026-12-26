@@ -3,7 +3,6 @@
    (Windows Fluent Mica, Ubuntu Yaru Dark, macOS Vibrancy).
    Familias: Plus Jakarta Sans (display), Inter (texto) y JetBrains Mono (datos). */
 
-html.no-js .finder__filtros,
 html.no-js .contacto__copiar,
 html.no-js .proyectos__galeria,
 html.no-js .proyectos__tabs,
@@ -2151,252 +2150,165 @@ html.no-js .hero {
   letter-spacing: -0.015em;
 }
 
-.finder__filtros {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 3px;
-  padding: 3px;
-  border: 1px solid var(--finder-regla);
-  border-radius: var(--radius-pill);
-  background: rgb(26 19 28 / 38%);
-}
-
-.filtro {
-  min-height: 44px;
-  min-width: 44px;
-  padding: 0.45rem clamp(0.85rem, 1.4vw, 1.35rem);
-  font: inherit;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  color: var(--finder-texto);
-  background: transparent;
-  border: 0;
-  border-radius: var(--radius-pill);
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background-color var(--transicion-rapida), color var(--transicion-rapida);
-}
-
-.filtro:hover {
-  background: rgb(233 196 184 / 12%);
-}
-
-.filtro[aria-pressed="true"] {
-  color: #fbf9fa;
-  font-weight: 600;
-  background: #7d5d63;
-  box-shadow: inset 0 1px 0 rgb(255 245 240 / 18%);
-}
-
-.certificaciones {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-auto-rows: 1fr;
+.registro {
   list-style: none;
-  padding: clamp(0.85rem, 1.3vw, 1.35rem);
+  padding: 0 clamp(1rem, 1.8vw, 1.5rem) 0.5rem;
 }
 
-.certificacion {
+.registro__columnas {
+  display: none;
+}
+
+.registro .certificacion {
   position: relative;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template:
+    "texto texto imagen" auto
+    "datos verificar verificar" auto / minmax(0, 1fr) auto 44px;
+  column-gap: 0.5rem;
   min-width: 0;
+  padding-block: 0.9rem;
+  border: 0;
   border-top: 1px solid var(--finder-regla);
-  border-left: 1px solid var(--finder-regla);
 }
 
-.certificacion__enlace {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: clamp(0.9rem, 1.6vw, 1.5rem);
-  flex: 1;
-  width: 100%;
-  min-height: clamp(6.75rem, 8.2vw, 8.75rem);
-  padding: clamp(0.95rem, 1.35vw, 1.35rem);
-  border-radius: 10px;
-  color: var(--finder-texto);
-  text-decoration: none;
-  transition: background-color var(--transicion-rapida);
+.registro .certificacion:first-child {
+  border-top: 0;
 }
 
-.certificacion:has(.certificacion__verificar) .certificacion__enlace {
-  min-height: auto;
-  padding-bottom: 0.55rem;
+.registro .certificacion--menor {
+  padding-block: 0.7rem;
 }
 
-.certificacion__enlace:hover,
-.certificacion__enlace:focus-visible {
-  color: var(--finder-texto);
-  background: rgb(233 196 184 / 8%);
+.registro .certificacion--corte {
+  border-top-color: rgb(233 196 184 / 42%);
 }
 
-.certificacion__enlace:focus-visible {
-  outline-color: #e9b8a8;
-  outline-offset: -3px;
-}
-
-.certificacion__icono {
-  display: grid;
-  place-items: center;
-  width: clamp(2.75rem, 3.6vw, 3.75rem);
-  aspect-ratio: 1.06;
-  border-radius: 12px;
-  background: rgb(233 196 184 / 10%);
-  color: var(--finder-texto);
-  flex: none;
-}
-
-.certificacion__icono>span {
-  position: relative;
-  width: clamp(1.15rem, 1.45vw, 1.45rem);
-  aspect-ratio: 0.88;
-  border: 2px solid currentColor;
-  border-radius: 4px;
-  clip-path: polygon(0 0, 60% 0, 100% 36%, 100% 100%, 0 100%);
-}
-
-.certificacion__icono>span::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 45%;
-  height: 36%;
-  background: currentColor;
-  clip-path: polygon(0 0, 18% 0, 100% 82%, 100% 100%, 0 100%, 0 0, 18% 18%, 18% 82%, 82% 82%, 18% 18%);
-}
-
-.certificacion__cuerpo {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
+.registro__texto {
+  grid-area: texto;
   min-width: 0;
 }
 
 .certificacion__titulo {
   color: var(--finder-texto);
   font-family: var(--fuente-display);
-  font-size: clamp(1rem, 1.15vw, 1.15rem);
+  font-size: 1.3rem;
   font-weight: 650;
   line-height: 1.25;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
 }
 
-.certificacion__descripcion {
-  font-size: clamp(0.875rem, 0.96vw, 0.95rem);
-  line-height: 1.35;
-  color: #efe7ec;
+.registro .certificacion--menor .certificacion__titulo {
+  font-size: 1.0625rem;
+  letter-spacing: -0.01em;
+}
+
+.registro__descripcion {
+  margin-top: 0.2rem;
+  color: var(--finder-texto);
+  font-size: 1rem;
+  line-height: 1.4;
 }
 
 .certificacion__emisor {
-  font-size: clamp(0.84rem, 0.92vw, 0.9375rem);
-  line-height: 1.4;
+  margin-top: 0.2rem;
   color: var(--finder-suave);
+  font-size: 1rem;
+  line-height: 1.4;
+  text-wrap: balance;
 }
 
-.certificacion__verificar {
+.registro__datos {
+  grid-area: datos;
+  align-self: end;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.25rem;
+  margin: 0.25rem 0 0;
+}
+
+.registro__datos dd {
+  margin: 0;
+  color: var(--finder-texto);
+  font-size: 1rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+.fecha {
+  display: inline-block;
+}
+
+.fecha::first-letter {
+  text-transform: uppercase;
+}
+
+.accion {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  align-self: flex-start;
+  justify-content: center;
+  gap: 0.5rem;
   min-width: 44px;
   min-height: 44px;
-  margin: 0 clamp(0.95rem, 1.35vw, 1.35rem) clamp(0.75rem, 1.05vw, 1rem) calc(clamp(0.95rem, 1.35vw, 1.35rem) + clamp(2.75rem, 3.6vw, 3.75rem) + clamp(0.9rem, 1.6vw, 1.5rem));
-  padding: 0.45rem 0.85rem;
-  border: 1px solid var(--finder-borde);
-  border-radius: var(--radius-pill);
-  background: rgb(26 19 28 / 45%);
-  color: var(--acento);
-  font-size: 0.84rem;
+  color: #f1cdc0;
+  font-size: 1rem;
   font-weight: 600;
-  line-height: 1.2;
-  text-decoration: none;
-  transition: background-color var(--transicion-rapida), border-color var(--transicion-rapida), color var(--transicion-rapida);
+  border-radius: 10px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgb(233 196 184 / 20%);
+  transition: background-color var(--transicion-rapida), color var(--transicion-rapida);
 }
 
-.certificacion__verificar:hover,
-.certificacion__verificar:focus-visible {
-  background: rgb(233 196 184 / 14%);
-  border-color: var(--acento);
-  color: var(--finder-texto);
-}
-
-.certificacion__verificar:focus-visible {
-  outline: 2px solid var(--acento);
-  outline-offset: 2px;
-}
-
-.certificacion__verificar .icono {
-  width: 0.85rem;
-  height: 0.85rem;
+.accion .icono {
+  width: 1.2rem;
+  height: 1.2rem;
   flex: none;
 }
 
-.certificacion__flecha {
-  width: 1.05rem;
-  height: 1.05rem;
-  color: var(--finder-suave);
-  transition: transform var(--transicion-rapida), color var(--transicion-rapida);
+.accion--imagen {
+  text-decoration: none;
 }
 
-.certificacion__enlace:hover .certificacion__flecha,
-.certificacion__enlace:focus-visible .certificacion__flecha {
-  color: var(--finder-texto);
-  transform: translate(2px, -2px);
+.accion:hover,
+.accion:focus-visible {
+  color: #ffffff;
+  background: rgb(233 196 184 / 14%);
 }
 
-.certificacion[hidden] {
-  display: none;
+.accion:active {
+  background: rgb(233 196 184 / 22%);
 }
 
-.finder__paginacion:not([hidden]) {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-3);
-  border-top: 1px solid var(--finder-regla);
+.accion:focus-visible {
+  outline-color: #e9b8a8;
+  outline-offset: -2px;
+  border-radius: 10px;
 }
 
-.finder__pagina {
-  display: grid;
-  place-items: center;
-  min-width: 44px;
-  min-height: 44px;
-  color: var(--finder-texto);
-  background: rgb(221 202 190 / 10%);
-  border: 1px solid var(--finder-borde);
-  border-radius: var(--radius-sm);
-  cursor: pointer;
+.accion--verificar .icono {
+  width: 0.8rem;
+  height: 0.8rem;
 }
 
-.finder__pagina:not([aria-disabled="true"]):hover {
-  background: rgb(221 202 190 / 20%);
+.registro .accion--imagen {
+  grid-area: imagen;
 }
 
-.finder__pagina[aria-disabled="true"] {
-  color: rgb(212 204 208 / 45%);
-  background: transparent;
-  border-color: var(--finder-regla);
-  cursor: default;
+.registro .accion--verificar {
+  grid-area: verificar;
+  align-self: end;
+  justify-self: end;
+  margin-top: 4px;
 }
 
-.finder__pagina .icono {
-  width: 1rem;
-  height: 1rem;
-  transform: rotate(90deg);
+.registro .certificacion--menor .registro__datos {
+  padding-bottom: 0.55rem;
 }
 
-.finder__pagina[data-finder-paso="-1"] .icono {
-  transform: rotate(-90deg);
-}
-
-.finder__rango {
-  color: var(--finder-suave);
-  font-size: var(--text-sm);
-  font-variant-numeric: tabular-nums;
+@media (prefers-reduced-motion: reduce) {
+  .accion {
+    transition: none;
+  }
 }
 
 /* ---------- Contacto (Cierre Tri-OS sincronizado con #inicio) ---------- */
@@ -3078,12 +2990,70 @@ html.visor-abierto {
 }
 
 @media (min-width: 1024px) {
-  .certificacion:where(:nth-child(-n + 3 of :not([hidden]))) {
-    border-top-color: transparent;
+  .registro {
+    padding-inline: 1.5rem;
   }
 
-  .certificacion:where(:nth-child(3n + 1 of :not([hidden]))) {
-    border-left-color: transparent;
+  .registro__columnas,
+  .registro .certificacion {
+    display: grid;
+    grid-template: "texto fecha duracion verificar imagen" auto / minmax(0, 1fr) 10.5rem 7rem 7.5rem 8.75rem;
+    column-gap: 1rem;
+    align-items: center;
+  }
+
+  .registro__columnas {
+    padding: 0.55rem 1.5rem;
+    color: var(--finder-suave);
+    font-size: 0.9375rem;
+    border-bottom: 1px solid var(--finder-regla);
+  }
+
+  .registro .certificacion {
+    padding-block: 1.15rem;
+  }
+
+  .registro .certificacion--menor {
+    padding-block: 0.8rem;
+  }
+
+  .registro .certificacion__titulo {
+    font-size: 1.5rem;
+  }
+
+  .registro .certificacion--menor .certificacion__titulo {
+    font-size: 1.125rem;
+  }
+
+  .registro__datos {
+    display: contents;
+  }
+
+  .registro__datos > div:nth-child(1) {
+    grid-area: fecha;
+  }
+
+  .registro__datos > div:nth-child(2) {
+    grid-area: duracion;
+  }
+
+  .registro .accion--imagen {
+    justify-self: end;
+    padding-inline: 0.75rem;
+    margin-right: -0.75rem;
+  }
+
+  .registro .accion--verificar {
+    align-self: center;
+    justify-self: end;
+    margin-top: 0;
+    padding-inline: 0.75rem;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1439px) {
+  .seccion--certificaciones .seccion__subtitulo {
+    max-width: 42vw;
   }
 }
 
@@ -3289,10 +3259,6 @@ html.visor-abierto {
     background: none;
   }
 
-  .certificaciones__escena {
-    opacity: 0.72;
-  }
-
   .seccion--contacto .seccion__fondo::after {
     background: linear-gradient(180deg,
         rgb(7 11 20 / 58%) 0%,
@@ -3309,21 +3275,22 @@ html.visor-abierto {
 }
 
 @media (min-width: 768px) and (max-width: 1023px) {
-  .certificaciones {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .seccion--certificaciones .certificaciones__escena {
+    opacity: 0.5;
   }
 
-  .certificacion:where(:nth-child(-n + 2 of :not([hidden]))) {
-    border-top-color: transparent;
+  .registro .certificacion {
+    grid-template-columns: minmax(0, 1fr) auto auto;
   }
 
-  .certificacion:where(:nth-child(odd of :not([hidden]))) {
-    border-left-color: transparent;
+  .registro .accion {
+    justify-self: end;
+    padding-inline: 0.75rem;
+    margin-right: -0.75rem;
   }
 }
 
 @media (max-width: 767px) {
-  .filtro,
   .proyectos__tabs,
   .finder,
   .contacto__disponibilidad,
@@ -3536,9 +3503,9 @@ html.visor-abierto {
     padding-block: 2.5rem;
   }
 
-  .certificaciones__escena {
+  .seccion--certificaciones .certificaciones__escena {
     width: 24rem;
-    opacity: 0.5;
+    opacity: 0.34;
   }
 
   .seccion--certificaciones .seccion__cabecera {
@@ -3560,11 +3527,8 @@ html.visor-abierto {
   }
 
   .finder__barra {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.6rem;
-    min-height: auto;
-    padding: 0.7rem 0.85rem;
+    min-height: 0;
+    padding: 0.6rem 0.85rem;
   }
 
   .finder__identidad {
@@ -3583,90 +3547,23 @@ html.visor-abierto {
   }
 
   .finder__titulo {
-    font-size: 0.9375rem;
+    font-size: 1rem;
   }
 
-  .finder__filtros {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    gap: 2px;
-    padding: 3px;
+  .registro .accion--imagen {
+    width: 44px;
+    height: 44px;
+    background: rgb(233 196 184 / 12%);
   }
 
-  .filtro {
-    flex: 1 1 auto;
-    padding: 0.4rem 0.45rem;
-    font-size: 0.8125rem;
-    text-align: center;
-  }
-
-  .certificaciones {
-    grid-template-columns: minmax(0, 1fr);
-    grid-auto-rows: auto;
-    padding: 0.2rem 0.75rem;
-  }
-
-  .certificacion {
-    border-left: 0;
-  }
-
-  .certificacion:where(:nth-child(1 of :not([hidden]))) {
-    border-top-color: transparent;
-  }
-
-  .certificacion__enlace {
-    min-height: 4.5rem;
-    padding: 0.75rem 0.2rem;
-    gap: 0.75rem;
-  }
-
-  .certificacion:has(.certificacion__verificar) .certificacion__enlace {
-    min-height: auto;
-    padding-bottom: 0.45rem;
-  }
-
-  .certificacion__icono {
-    width: 2.4rem;
-    border-radius: 10px;
-  }
-
-  .certificacion__icono>span {
-    width: 1.05rem;
-  }
-
-  .certificacion__cuerpo {
-    gap: 0.25rem;
-  }
-
-  .certificacion__titulo {
-    font-size: 0.9375rem;
-    line-height: 1.3;
-  }
-
-  .certificacion__descripcion {
-    font-size: 0.84rem;
-    line-height: 1.35;
-  }
-
-  .certificacion__emisor {
-    font-size: 0.8125rem;
-    line-height: 1.4;
-  }
-
-  .certificacion__verificar {
-    margin: 0 0.2rem 0.75rem calc(0.2rem + 2.4rem + 0.75rem);
-    font-size: 0.8125rem;
-  }
-
-  .certificacion__flecha {
-    width: 0.95rem;
-    height: 0.95rem;
-  }
-
-  .finder__paginacion:not([hidden]) {
-    padding: 0.55rem 0.75rem;
+  .accion__texto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
 
   .visor-certificado {
@@ -4110,11 +4007,6 @@ html.visor-abierto {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .filtro {
-    font-size: 0.75rem;
-    padding-inline: 0.25rem;
-  }
-
   .contacto__fila--correo {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -4208,7 +4100,7 @@ html.visor-abierto {
   .sobre-mi__tabs,
   .penguino,
   .finder__barra,
-  .finder__paginacion,
+  .registro__columnas,
   .contacto__icono,
   .contacto__icono-marco,
   .contacto__disponibilidad-punto,
@@ -4333,7 +4225,9 @@ html.visor-abierto {
   .seccion--contacto .seccion__etiqueta,
   .certificacion__titulo,
   .certificacion__emisor,
-  .certificacion__enlace,
+  .registro__descripcion,
+  .registro__datos dd,
+  .accion,
   .contacto__intro,
   .contacto__disponibilidad,
   .contacto__gracias,
@@ -4342,13 +4236,13 @@ html.visor-abierto {
     color: #000000;
   }
 
-  .certificacion__titulo {
-    font-size: 10pt;
+  .seccion--certificaciones .seccion__subtitulo {
+    max-width: none;
   }
 
-  .certificacion__enlace {
-    min-height: 0;
-    font-size: 9pt;
+  .registro .certificacion__titulo,
+  .registro .certificacion--menor .certificacion__titulo {
+    font-size: 10pt;
   }
 
   .contacto__disponibilidad,
@@ -4551,51 +4445,55 @@ html.visor-abierto {
 
   .finder {
     border: 0;
+    border-radius: 0;
     box-shadow: none;
     background: transparent;
+    overflow: visible;
   }
 
-  .certificaciones {
+  .registro {
     display: block;
+    padding: 0;
   }
 
-  .certificacion {
+  .registro .certificacion,
+  .registro .certificacion--menor {
     display: flex;
     flex-direction: column;
+    align-items: stretch;
     padding: 0 0 5pt;
     border: 0;
     margin-bottom: 5pt;
   }
 
-  .certificacion[hidden] {
-    display: flex !important;
+  .registro__descripcion,
+  .registro .certificacion__emisor,
+  .registro__datos dd {
+    font-size: 9pt;
+    color: #000000;
+    margin-top: 1pt;
   }
 
-  .certificacion__icono,
-  .certificacion__flecha {
-    display: none;
-  }
-
-  .certificacion__enlace {
-    display: block;
-    min-height: 0;
+  .registro__datos {
+    display: flex;
+    flex-wrap: wrap;
+    align-self: flex-start;
+    column-gap: 0.75rem;
+    margin: 1pt 0 0;
     padding: 0;
   }
 
-  .certificacion__enlace::after {
-    content: " (" attr(href) ")";
-    font-size: 7pt;
-    color: #333333;
-    word-break: break-all;
+  .registro .certificacion--menor .registro__datos {
+    padding-bottom: 0;
   }
 
-  .certificacion__descripcion {
-    font-size: 9pt;
-    color: #000000;
+  .registro .accion--imagen {
+    display: none;
   }
 
-  .certificacion__verificar {
+  .registro .accion--verificar {
     display: block;
+    align-self: flex-start;
     min-width: 0;
     min-height: 0;
     margin: 1pt 0 0;
@@ -4607,11 +4505,11 @@ html.visor-abierto {
     font-size: 8.5pt;
   }
 
-  .certificacion__verificar .icono {
+  .registro .accion--verificar .icono {
     display: none;
   }
 
-  .certificacion__verificar::after {
+  .registro .accion--verificar::after {
     content: ": " attr(href);
     font-size: 8pt;
     font-weight: 400;

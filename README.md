@@ -133,6 +133,7 @@ assets/cv-jesus-velasquez-en.pdf  CV ATS en inglés de 1 página
 docs/diseno.md             Brief, decisiones finales y pendientes para merge a main
 docs/auditorias/           Evidencia y métricas de revisiones visuales
 scripts/audit_ui.py        Auditoría visual opcional con capturas de escritorio y móvil
+scripts/comprobar_paridad.py  Control automático de paridad estructural ES/EN entre index.html y en/index.html
 docs/referencias/          Mis imágenes de referencia (locales, ignoradas por Git)
 docs/codigoshtml/          Código de apoyo local (ignorado por Git)
 ```
@@ -184,6 +185,20 @@ python scripts/comprobar_enlaces.py --web
   - **LinkedIn** (`linkedin.com` y subdominios): no se solicita porque bloquea clientes automatizados con HTTP `999`; aparece en el resumen como no comprobable y no abre issue.
   - **npm** (`www.npmjs.com/package/<paquete>`): se comprueba contra `https://registry.npmjs.org/<paquete>` porque `www.npmjs.com` devuelve HTTP `403` a bots.
   - Respuestas `401`, `403`, `429` y `999`: en webs ajenas se listan como no comprobables y no abren issue (`401`, `403` y `999` sin reintento; `429` tras hasta 3 intentos). En el sitio propio (mismo esquema, host y ruta bajo `/My-Resume-Web/`, clasificado por la URL pedida), `403` y `429` se reintentan hasta 3 veces y, si persisten, cuentan como enlaces rotos (código de salida `1` y apertura o actualización del issue); `401` y `999` siguen siendo no comprobables.
+
+- Comprobación de paridad ES/EN (solo biblioteca estándar de Python, sin dependencias):
+
+```bash
+python scripts/comprobar_paridad.py
+```
+
+  Compara `index.html` y `en/index.html` en orden y con repetidos (normalizando `../`, también dentro de `srcset`): atributos `id`, secciones (`<section>`: número e `id`), imágenes (`src`, `srcset`, `width`, `height` y `loading`), enlaces externos (`http` y `https`) de los `<a>`, y enlaces internos y anclas de los `<a>`. Admite `--es RUTA` y `--en RUTA` para probar otros archivos. No compara textos, `alt`, `title` ni `aria-label`.
+
+  Diferencias permitidas:
+  - El PDF del CV de cada idioma (`assets/cv-jesus-velasquez.pdf` en español y `../assets/cv-jesus-velasquez-en.pdf` en inglés).
+  - Los enlaces del selector de idioma (`./` ↔ `../` para español y `en/` ↔ `./` para inglés).
+
+  El workflow `.github/workflows/paridad.yml` ejecuta esta comprobación en cada `pull_request` sin instalar dependencias y falla con código `1` si detecta diferencias (código `2` si no puede leer un archivo).
 
 Evidencia de la última revisión y handoff (2026-11-12):
 

@@ -7,6 +7,7 @@ Uso:
 from __future__ import annotations
 
 import argparse
+import re
 import unicodedata
 from pathlib import Path
 import pypdf
@@ -25,10 +26,15 @@ REQUIRED_HEADINGS_EN = [
 ]
 
 FORBIDDEN_TERMS = [
-    "730E7489",
     "xertify",
     "foto_950kb",
 ]
+
+# Codigo de credencial: 8 o mas letras y numeros seguidos que se alternan al
+# menos dos veces. Nombres con version al final, como PostgreSQL16, no coinciden.
+CREDENTIAL_CODE = re.compile(
+    r"\b(?=[^\W_]{8,}\b)[^\W_]*?(?:\d[^\W\d_]+\d|[^\W\d_]\d+[^\W\d_])[^\W_]*\b"
+)
 
 
 def strip_accents(value: str) -> str:
@@ -93,6 +99,9 @@ def audit(pdf_path: Path, language: str = "es") -> int:
     for term in FORBIDDEN_TERMS:
         if term.lower() in text.lower():
             errors.append(f"Termino sensible detectado en PDF publico: {term}")
+
+    if CREDENTIAL_CODE.search(text):
+        errors.append("Posible codigo de credencial detectado en PDF publico.")
 
     print(f"Archivo: {pdf_path}")
     print(f"Paginas: {num_pages} | Caracteres extraibles: {len(text.strip())} | Tamano: {pdf_path.stat().st_size} bytes")

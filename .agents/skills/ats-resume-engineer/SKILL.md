@@ -67,5 +67,5 @@ Criterios de aprobación:
 - Exactamente **1 página** (falla si pasa a 2 páginas).
 - Texto extraíble completo en orden lógico de lectura.
 - Presencia de secciones obligatorias y enlaces de contacto públicos.
-- Cero cadenas sensibles filtradas (`telefono`, `730E7489`, `xertify`).
+- Cero cadenas sensibles filtradas (`telefono`, códigos de credencial, `xertify`).
 

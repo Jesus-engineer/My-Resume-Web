@@ -128,7 +128,7 @@ comportamiento de Grid, pero el ritmo entre filas cambia: en 1440 px pasan de
 centrarse en ese ritmo y en la alineación del contenido, sin asumir que cada
 tarjeta de una misma fila tiene una altura distinta.
 
-[Grilla de proyectos](imagenes/escritorio-dark-proyectos.webp) ·
+Captura retirada ·
 [Finder en tema claro](imagenes/escritorio-light-certificaciones.webp).
 
 ## Legibilidad, objetivos y visor

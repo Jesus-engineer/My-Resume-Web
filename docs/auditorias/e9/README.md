@@ -77,7 +77,7 @@ capturas** guardadas localmente en `artifacts/ui/e9-es/` y
 
 - **Paridad estructural:** `120 / 120` identificadores (`id`) idénticos y en el
   mismo orden entre `index.html` y `en/index.html`; 5 proyectos sincronizados
-  (`Savio AI`, `SIPIIT`, `GyR Barber`, `PocketRepro`, `RECAP`), 5 destinos en
+  (`Savio AI`, `SIPIIT`, `Plataforma de reservas para una barbería`, `PocketRepro`, `RECAP`), 5 destinos en
   `.dock-movil`, 3 pestañas en `#sobre-mi` y 5 certificaciones en Finder.
 - **Interacciones móviles verificadas con Playwright (`390 × 844`, ES y EN):**
   - **Dock inferior:** visible con 5 enlaces y sincronización de sección activa.

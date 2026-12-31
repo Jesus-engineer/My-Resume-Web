@@ -35,10 +35,10 @@
   <link rel="alternate icon" href="assets/favicon.ico" type="image/x-icon">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="critico.css?v=2">
-  <link rel="stylesheet" href="styles.css?v=e14-02" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="styles.css?v=reservas-1" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="inicio.css?v=24" media="print" onload="this.media='all'">
   <noscript>
-    <link rel="stylesheet" href="styles.css?v=e14-02">
+    <link rel="stylesheet" href="styles.css?v=reservas-1">
     <link rel="stylesheet" href="inicio.css?v=24">
   </noscript>
   <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -594,8 +594,8 @@
               sizes="(max-width: 959px) 100vw, 44rem"
               alt="Ilustración de un portátil que muestra una cola de incidentes informáticos ordenados por prioridad"
               width="1280" height="720" loading="lazy" decoding="async" aria-hidden="true">
-            <img class="proyectos__preview-img" data-preview-img="gyr"
-              src="assets/proyectos/gyr-barber-portada.webp"
+            <img class="proyectos__preview-img" data-preview-img="reservas"
+              src="assets/proyectos/reservas-barberia-portada.webp"
               alt="Ilustración de una agenda de citas en un teléfono junto a unas tijeras y un peine de barbería"
               width="1120" height="630" loading="lazy" decoding="async" aria-hidden="true">
             <img class="proyectos__preview-img" data-preview-img="pocketrepro" data-fit="contain"
@@ -672,16 +672,16 @@
             </a>
           </li>
           <li>
-            <a class="proyectos__item" href="#caso-gyr" data-proyecto-item="gyr"
-              data-cat="Aplicación full-stack" data-titulo="GyR Barber"
-              data-desc="Una plataforma web para reservar citas y gestionar una barbería.">
+            <a class="proyectos__item" href="#caso-reservas" data-proyecto-item="reservas"
+              data-cat="Aplicación full-stack" data-titulo="Plataforma de reservas para una barbería"
+              data-desc="Una plataforma web en desarrollo para reservar citas y gestionar una barbería.">
               <span class="proyectos__item-texto">
-                <span class="proyectos__item-titulo">GyR Barber</span>
+                <span class="proyectos__item-titulo">Plataforma de reservas para una barbería</span>
                 <span class="proyectos__item-cat">Aplicación full-stack</span>
               </span>
               <span class="proyectos__item-destino">
                 <span class="proyectos__thumb">
-                  <img src="assets/proyectos/gyr-barber-portada.webp" alt="" width="1120" height="630" loading="lazy"
+                  <img src="assets/proyectos/reservas-barberia-portada.webp" alt="" width="1120" height="630" loading="lazy"
                     decoding="async">
                 </span>
                 <svg class="icono proyectos__item-flecha" aria-hidden="true" focusable="false">
@@ -735,7 +735,7 @@
         <nav class="proyectos__tabs" aria-label="Selector de proyectos">
           <a class="proyectos__tab" href="#caso-savio" data-caso-tab="savio" aria-current="location">Savio AI</a>
           <a class="proyectos__tab" href="#caso-sipiit" data-caso-tab="sipiit">SIPIIT</a>
-          <a class="proyectos__tab" href="#caso-gyr" data-caso-tab="gyr">GyR Barber</a>
+          <a class="proyectos__tab" href="#caso-reservas" data-caso-tab="reservas">Reservas</a>
           <a class="proyectos__tab" href="#caso-pocketrepro" data-caso-tab="pocketrepro">PocketRepro</a>
           <a class="proyectos__tab" href="#caso-recap" data-caso-tab="recap">RECAP</a>
         </nav>
@@ -836,25 +836,25 @@
             </div>
           </article>
 
-          <article class="caso" id="caso-gyr" data-caso="gyr" aria-labelledby="caso-gyr-titulo">
+          <article class="caso" id="caso-reservas" data-caso="reservas" aria-labelledby="caso-reservas-titulo">
             <div class="caso__narrativa">
               <div class="caso__meta-linea">
                 <p class="caso__meta">Aplicación web · Reservas y servicios</p>
                 <span class="caso__estado" data-tono="azul">En progreso</span>
               </div>
-              <h3 class="caso__titulo" id="caso-gyr-titulo">GyR Barber</h3>
-              <p class="caso__descripcion">Una plataforma web para reservar citas, organizar la agenda y gestionar los
-                servicios de una barbería.</p>
+              <h3 class="caso__titulo" id="caso-reservas-titulo">Plataforma de reservas para una barbería</h3>
+              <p class="caso__descripcion">Una plataforma web en desarrollo para reservar citas y gestionar una barbería.
+                La demo local ya permite consultar los horarios disponibles; las demás pantallas están en construcción.</p>
               <div class="caso__aporte">
                 <h4 class="caso__aporte-titulo">Mi aporte</h4>
-                <p class="caso__aporte-texto">Construyo la lógica backend en Python, el modelo relacional en PostgreSQL
-                  con Supabase y la interfaz web en React y Tailwind CSS.</p>
+                <p class="caso__aporte-texto">Desarrollo la API en Python con FastAPI, el modelo relacional en PostgreSQL
+                  y la interfaz web en React y Tailwind CSS.</p>
               </div>
             </div>
 
             <div class="caso__panel">
               <div class="caso__visual">
-                <img src="assets/proyectos/gyr-barber-portada.webp"
+                <img src="assets/proyectos/reservas-barberia-portada.webp"
                   alt="Ilustración de una agenda de citas en un teléfono junto a unas tijeras y un peine de barbería"
                   width="1120" height="630" loading="lazy" decoding="async">
               </div>
@@ -863,7 +863,7 @@
                 <ul class="caso__chips" aria-label="Tecnologías del proyecto">
                   <li class="caso__chip">Python</li>
                   <li class="caso__chip">PostgreSQL</li>
-                  <li class="caso__chip">Supabase</li>
+                  <li class="caso__chip">FastAPI</li>
                   <li class="caso__chip">React</li>
                   <li class="caso__chip">Tailwind CSS</li>
                 </ul>

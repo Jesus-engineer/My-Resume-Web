@@ -14,7 +14,7 @@ validación HTML y calidad visual tras completar la épica **Tri-OS Pro** (`#77`
   indicador activo por acento de sección, selector `ES / EN` en píldora y Hero
   editorial con tarjeta Fluent Mica para el retrato.
 - **E8-03 (#79):** Reestructuración de `#proyectos` con estética Fluent Mica en
-  dos niveles (Savio AI y SIPIIT a ancho completo + GyR Barber y Próximo
+  dos niveles (Savio AI y SIPIIT a ancho completo + Plataforma de reservas para una barbería y Próximo
   proyecto en par 50/50) y marcos de ventana Fluent limpios.
 - **E8-04 (#80):** `#sobre-mi` estilo Ubuntu / Yaru Dark con 4 hitos reales
   (`Ingeniería · UTB + IEEE`, `Investigación · Savio AI`, `Liderazgo · TEPAYA`,

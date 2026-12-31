@@ -1224,7 +1224,7 @@ html.no-js .hero {
 
 .proyectos__detalle[data-caso-activo="savio"] .caso[data-caso="savio"],
 .proyectos__detalle[data-caso-activo="sipiit"] .caso[data-caso="sipiit"],
-.proyectos__detalle[data-caso-activo="gyr"] .caso[data-caso="gyr"],
+.proyectos__detalle[data-caso-activo="reservas"] .caso[data-caso="reservas"],
 .proyectos__detalle[data-caso-activo="pocketrepro"] .caso[data-caso="pocketrepro"],
 .proyectos__detalle[data-caso-activo="recap"] .caso[data-caso="recap"] {
   display: grid;
@@ -3190,7 +3190,7 @@ html.visor-abierto {
   .proyectos__galeria,
   .proyectos__detalle[data-caso-activo="savio"] .caso[data-caso="savio"],
   .proyectos__detalle[data-caso-activo="sipiit"] .caso[data-caso="sipiit"],
-  .proyectos__detalle[data-caso-activo="gyr"] .caso[data-caso="gyr"],
+  .proyectos__detalle[data-caso-activo="reservas"] .caso[data-caso="reservas"],
   .proyectos__detalle[data-caso-activo="pocketrepro"] .caso[data-caso="pocketrepro"],
   .proyectos__detalle[data-caso-activo="recap"] .caso[data-caso="recap"] {
     grid-template-columns: minmax(0, 1fr);

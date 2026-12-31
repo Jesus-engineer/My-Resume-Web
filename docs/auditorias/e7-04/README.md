@@ -19,7 +19,7 @@ verificada el 2026-11-22 en la rama `desarrollador`, para español e inglés.
   (`Entorno`, `Enfoque`, `Acceso`) y leyenda `Vista conceptual` en `Savio AI`,
   stack verificado (`Riverpod`, `go_router`) y rol (`Interfaz Flutter`) en
   SIPIIT, y metadatos + estado honesto (`Sin repositorio público` /
-  `No public repository`) en `GyR Barber` y `Próximo proyecto` sin inventar URLs.
+  `No public repository`) en `Plataforma de reservas para una barbería` y `Próximo proyecto` sin inventar URLs.
 - [x] **Móvil (`<= 767 px`) sin texto `< 12 px` y menor densidad:** se eleva
   toda la tipografía visible de `#proyectos` (badges y maquetas) a `>= 12 px`
   (`0` elementos `< 12 px` en `#proyectos` en las 16 pantallas), se simplifica
@@ -53,10 +53,10 @@ añadida en `Savio AI` y al aumento de legibilidad de las maquetas (`>= 12 px`).
 | 390 × 844 | 2162.41 | 1757.28 | -18.74 % | 2132.97 | 1703.92 | -20.12 % |
 | 430 × 932 | 2122.14 | 1631.63 | -23.11 % | 2082.66 | 1614.28 | -22.49 % |
 
-![Proyectos en las cuatro pantallas de escritorio](imagenes/escritorio.webp)
+Captura retirada
 
-[Proyectos en los cuatro teléfonos](imagenes/movil.webp) ·
-[Composición en tablet 768 px](imagenes/tablet-768.webp) ·
+Captura retirada ·
+Captura retirada ·
 [Métricas compactas](metricas.json).
 
 ## Verificaciones adicionales
@@ -66,7 +66,7 @@ comprobaron:
 
 - **Tablet (`768 × 1024`, `900 × 900`, `1023 × 800` en ES y EN):** cero desborde,
   cero textos `< 12 px`, SIPIIT a ancho completo con enlace ajustado a su texto
-  (`122.45 px` en `768 px`) y segunda fila equilibrada (`GyR Barber` y
+  (`122.45 px` en `768 px`) y segunda fila equilibrada (`Plataforma de reservas para una barbería` y
   `Próximo proyecto` con la misma coordenada superior y altura).
 - **Impresión A4 (ES y EN):** la ficha técnica de `Savio AI` y el enlace de
   SIPIIT permanecen visibles; maquetas decorativas e imagen promocional se

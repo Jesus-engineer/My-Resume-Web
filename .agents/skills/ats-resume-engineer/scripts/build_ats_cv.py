@@ -127,7 +127,7 @@ CV_BODY_ES = """
 
   <h2>PERFIL PROFESIONAL</h2>
   <p>
-    Desarrollador de software enfocado en arquitectura backend con Python, APIs REST, SQL e Inteligencia Artificial. Experiencia construyendo motores de inferencia local con Small Language Models (SLM) cuantizados en CPU sobre Moodle Docker, herramientas developer-facing publicadas en npm y aplicaciones full-stack en React y Flutter.
+    Desarrollador de software enfocado en arquitectura backend con Python, APIs REST, SQL e Inteligencia Artificial. Experiencia construyendo motores de inferencia local con Small Language Models (SLM) cuantizados en CPU sobre Moodle Docker, herramientas developer-facing publicadas en npm e interfaces en React y Flutter.
   </p>
 
   <h2>EDUCACIÓN</h2>
@@ -144,14 +144,14 @@ CV_BODY_ES = """
     </p>
     <p class="tech">Stack: Python, SLMs cuantizados (GGUF), Ollama, Qwen 2.5 (1.5B/3B), Gemma 2 (2B), Hugging Face, Docker, Moodle, JSON Schemas</p>
     <ul>
-      <li>Desarrollé el motor backend de inferencia local en Python con Ollama, <em>system prompts</em>, <em>guardrails</em>, schemas JSON y benchmarks en CPU sin GPU (<strong>~1,2–2,3 GB de RAM</strong> en modelos GGUF).</li>
+      <li>Desarrollé el motor backend de inferencia local en Python con Ollama, <em>system prompts</em>, <em>guardrails</em>, schemas JSON y benchmarks en CPU sin GPU con modelos GGUF.</li>
       <li>Integré <strong>3 instrumentos validados</strong> (CHASIDE, Felder-Silverman ILS y Personalidad) en <strong>Moodle Docker</strong> bajo la estrategia <strong>LLM Maestro → SLM Especializado</strong> (<strong>12 sprints completados</strong>).</li>
     </ul>
   </div>
 
   <div class="item">
     <p class="row-head">
-      <span class="title">PocketRepro (v0.1.0) — Plugin de Vite para depuración web móvil</span> —
+      <span class="title">PocketRepro (v0.1.1) — Plugin de Vite para depuración web móvil</span> —
       <span class="meta"><a href="https://github.com/Jesus-engineer/PocketRepro">Repositorio GitHub</a> · <a href="https://www.npmjs.com/package/vite-plugin-pocketrepro">Paquete npm</a></span>
     </p>
     <p class="tech">Stack: TypeScript, Vite 8, Node.js, Playwright</p>
@@ -164,21 +164,21 @@ CV_BODY_ES = """
   <div class="item">
     <p class="row-head">
       <span class="title">Intelligent IT Incident Prioritization System (SIPIIT)</span> —
-      <span class="meta">feb 2026 – may 2026 | <a href="https://github.com/Oyhs-co/Intelligent-IT-incident-prioritization-system">Repositorio GitHub</a></span>
+      <span class="meta">Proyecto académico en equipo | feb 2026 – may 2026 | <a href="https://github.com/Oyhs-co/Intelligent-IT-incident-prioritization-system">Repositorio GitHub</a></span>
     </p>
-    <p class="tech">Stack: Flutter, Dart, Riverpod, go_router, Material Design 3, API REST (FastAPI/JWT), Git</p>
+    <p class="tech">Stack: Flutter, Dart, Riverpod, go_router, Material Design 3, API REST, Git</p>
     <ul>
-      <li>Diseñé y construí la app multiplataforma en Flutter en <strong>5 módulos (<code>features/</code>)</strong> para <strong>4 roles</strong> (cliente, analista, técnico y admin), integrada con API REST FastAPI y JWT bajo Clean Code.</li>
-      <li>Implementé ruteo por rol con <code>go_router</code>, estado con Riverpod y pruebas unitarias/widgets en equipo con Git/GitHub.</li>
+      <li>Desarrollé en Flutter las primeras versiones de las pantallas para <strong>4 roles</strong> (cliente, analista, técnico y administrador) y el cliente de la API REST.</li>
+      <li>Implementé la navegación por rol con <code>go_router</code>, el estado con Riverpod y pruebas unitarias y de widgets.</li>
     </ul>
   </div>
 
   <div class="item">
-    <p class="row-head"><span class="title">GyR Barber — Plataforma full-stack de reservas y agenda</span> — <span class="meta">En progreso</span></p>
-    <p class="tech">Stack: React 18, TypeScript, Tailwind CSS, TanStack Query, Zod, Python, FastAPI, PostgreSQL 16, Supabase</p>
+    <p class="row-head"><span class="title">Plataforma de reservas para una barbería</span> — <span class="meta">En progreso</span></p>
+    <p class="tech">Stack: React 18, TypeScript, Tailwind CSS, TanStack Query, Zod, Python, FastAPI, PostgreSQL 16, Docker Compose</p>
     <ul>
-      <li>Construí la SPA para <strong>12 historias de usuario (HU-01 a HU-12)</strong> sobre contrato <code>/api/v1</code> (MSW 2) orientada a reservas en &lt; 3 minutos y panel administrativo.</li>
-      <li>Estructuré la arquitectura backend con <strong>Python/FastAPI, PostgreSQL 16/Supabase, Docker Compose</strong> y webhooks de pago (Wompi, Nequi, PSE).</li>
+      <li>Construí en React y TypeScript la consulta de horarios por servicio, profesional y día, con acceso mediante código por correo (demo local). El resto de pantallas y el panel administrativo están en construcción.</li>
+      <li>Desarrollo la API con <strong>Python, FastAPI y PostgreSQL 16</strong> (Docker Compose): disponibilidad, acceso por código, y cancelación y reprogramación de citas ya registradas, con pruebas automáticas en CI. La creación de reservas está pendiente.</li>
     </ul>
   </div>
 
@@ -223,7 +223,7 @@ CV_BODY_EN = """
 
   <h2>PROFESSIONAL SUMMARY</h2>
   <p>
-    Software developer focused on backend architecture with Python, REST APIs, SQL, and artificial intelligence. Experience building CPU-based inference engines with quantized Small Language Models (SLMs) on Docker-based Moodle, developer tooling published on npm, and full-stack applications in React and Flutter.
+    Software developer focused on backend architecture with Python, REST APIs, SQL, and artificial intelligence. Experience building CPU-based inference engines with quantized Small Language Models (SLMs) on Docker-based Moodle, developer tooling published on npm, and React and Flutter interfaces.
   </p>
 
   <h2>EDUCATION</h2>
@@ -240,14 +240,14 @@ CV_BODY_EN = """
     </p>
     <p class="tech">Stack: Python, quantized SLMs (GGUF), Ollama, Qwen 2.5 (1.5B/3B), Gemma 2 (2B), Hugging Face, Docker, Moodle, JSON Schemas</p>
     <ul>
-      <li>Developed the local Python inference backend with Ollama, system prompts, guardrails, JSON schemas, and CPU-only benchmarks without a GPU (<strong>~1.2–2.3 GB RAM</strong> for GGUF models).</li>
+      <li>Developed the local Python inference backend with Ollama, system prompts, guardrails, JSON schemas, and CPU-only benchmarks without a GPU using GGUF models.</li>
       <li>Integrated <strong>3 validated instruments</strong> (CHASIDE, Felder-Silverman ILS, and Personality) into <strong>Docker-based Moodle</strong> under a <strong>Master LLM to Specialized SLM</strong> strategy (<strong>12 sprints completed</strong>).</li>
     </ul>
   </div>
 
   <div class="item">
     <p class="row-head">
-      <span class="title">PocketRepro (v0.1.0) — Vite Plugin for Mobile Web Debugging</span> —
+      <span class="title">PocketRepro (v0.1.1) — Vite Plugin for Mobile Web Debugging</span> —
       <span class="meta"><a href="https://github.com/Jesus-engineer/PocketRepro">GitHub repository</a> · <a href="https://www.npmjs.com/package/vite-plugin-pocketrepro">npm package</a></span>
     </p>
     <p class="tech">Stack: TypeScript, Vite 8, Node.js, Playwright</p>
@@ -260,21 +260,21 @@ CV_BODY_EN = """
   <div class="item">
     <p class="row-head">
       <span class="title">Intelligent IT Incident Prioritization System (SIPIIT)</span> —
-      <span class="meta">Feb 2026 – May 2026 | <a href="https://github.com/Oyhs-co/Intelligent-IT-incident-prioritization-system">GitHub repository</a></span>
+      <span class="meta">Academic team project | Feb 2026 – May 2026 | <a href="https://github.com/Oyhs-co/Intelligent-IT-incident-prioritization-system">GitHub repository</a></span>
     </p>
-    <p class="tech">Stack: Flutter, Dart, Riverpod, go_router, Material Design 3, REST API (FastAPI/JWT), Git</p>
+    <p class="tech">Stack: Flutter, Dart, Riverpod, go_router, Material Design 3, REST API, Git</p>
     <ul>
-      <li>Designed and built the cross-platform Flutter app across <strong>5 modules (<code>features/</code>)</strong> for <strong>4 roles</strong> (client, analyst, technician, admin), integrated with a FastAPI REST API and JWT under Clean Code.</li>
-      <li>Implemented role-based routing with <code>go_router</code>, Riverpod state management, and unit/widget tests via Git/GitHub.</li>
+      <li>Developed the first versions of the Flutter screens for <strong>4 roles</strong> (client, analyst, technician, and admin) and the REST API client.</li>
+      <li>Implemented role-based navigation with <code>go_router</code>, state management with Riverpod, and unit and widget tests.</li>
     </ul>
   </div>
 
   <div class="item">
-    <p class="row-head"><span class="title">GyR Barber — Full-Stack Booking and Schedule Platform</span> — <span class="meta">In progress</span></p>
-    <p class="tech">Stack: React 18, TypeScript, Tailwind CSS, TanStack Query, Zod, Python, FastAPI, PostgreSQL 16, Supabase</p>
+    <p class="row-head"><span class="title">Booking Platform for a Barbershop</span> — <span class="meta">In progress</span></p>
+    <p class="tech">Stack: React 18, TypeScript, Tailwind CSS, TanStack Query, Zod, Python, FastAPI, PostgreSQL 16, Docker Compose</p>
     <ul>
-      <li>Built the SPA covering <strong>12 user stories (HU-01 to HU-12)</strong> on an <code>/api/v1</code> contract (MSW 2) for sub-3-minute bookings and an administrative dashboard.</li>
-      <li>Structured the backend architecture with <strong>Python/FastAPI, PostgreSQL 16/Supabase, Docker Compose</strong>, and payment webhooks (Wompi, Nequi, PSE).</li>
+      <li>Built the availability search in React and TypeScript by service, professional, and day, with email-code access (local demo). The remaining screens and the admin dashboard are under construction.</li>
+      <li>Developing the API with <strong>Python, FastAPI, and PostgreSQL 16</strong> (Docker Compose): availability, code-based access, and cancellation and rescheduling of existing appointments, with automated tests in CI. Booking creation is pending.</li>
     </ul>
   </div>
 

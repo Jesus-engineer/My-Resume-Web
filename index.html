@@ -35,10 +35,10 @@
   <link rel="alternate icon" href="assets/favicon.ico" type="image/x-icon">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="critico.css?v=2">
-  <link rel="stylesheet" href="styles.css?v=reservas-1" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="styles.css?v=proyectos-1" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="inicio.css?v=24" media="print" onload="this.media='all'">
   <noscript>
-    <link rel="stylesheet" href="styles.css?v=reservas-1">
+    <link rel="stylesheet" href="styles.css?v=proyectos-1">
     <link rel="stylesheet" href="inicio.css?v=24">
   </noscript>
   <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -602,9 +602,9 @@
               src="assets/proyectos/pocketrepro-portada.webp"
               alt="Un teléfono conectado a un PC que muestra los reportes bug.md y bug.json"
               width="960" height="403" loading="lazy" decoding="async" aria-hidden="true">
-            <img class="proyectos__preview-img" data-preview-img="recap"
-              src="assets/proyectos/recap-portada.webp"
-              alt="Ilustración de unos audífonos junto a un gráfico de historial de precios con una alerta"
+            <img class="proyectos__preview-img" data-preview-img="quickstart"
+              src="assets/proyectos/quickstart-replay-portada.webp"
+              alt="Ilustración de una guía cuyos pasos se ejecutan en una terminal: tres se completan y el cuarto falla"
               width="1120" height="630" loading="lazy" decoding="async" aria-hidden="true">
             <span class="proyectos__lienzo-cta" aria-hidden="true">
               <span>Abrir caso</span>
@@ -710,17 +710,17 @@
             </a>
           </li>
           <li>
-            <a class="proyectos__item" href="#caso-recap" data-proyecto-item="recap"
-              data-cat="Extensión de Chrome" data-titulo="RECAP"
-              data-desc="Una extensión planteada para consultar el historial de precios de Mercado Libre en Colombia.">
+            <a class="proyectos__item" href="#caso-quickstart" data-proyecto-item="quickstart"
+              data-cat="Herramienta de desarrollo" data-titulo="Quickstart Replay"
+              data-desc="Herramienta de línea de comandos, en desarrollo, que ejecuta en Linux la guía de inicio de un proyecto con Docker Compose, desde una copia limpia de Git, y señala el primer paso que falla.">
               <span class="proyectos__item-texto">
-                <span class="proyectos__item-titulo">RECAP</span>
-                <span class="proyectos__item-cat">Extensión de Chrome</span>
+                <span class="proyectos__item-titulo">Quickstart Replay</span>
+                <span class="proyectos__item-cat">Herramienta de desarrollo</span>
               </span>
               <span class="proyectos__item-destino">
                 <span class="proyectos__thumb">
-                  <img src="assets/proyectos/recap-portada.webp" alt="" width="1120" height="630" loading="lazy"
-                    decoding="async">
+                  <img src="assets/proyectos/quickstart-replay-portada.webp" alt="" width="1120" height="630"
+                    loading="lazy" decoding="async">
                 </span>
                 <svg class="icono proyectos__item-flecha" aria-hidden="true" focusable="false">
                   <use href="#icono-flecha" />
@@ -737,7 +737,7 @@
           <a class="proyectos__tab" href="#caso-sipiit" data-caso-tab="sipiit">SIPIIT</a>
           <a class="proyectos__tab" href="#caso-reservas" data-caso-tab="reservas">Reservas</a>
           <a class="proyectos__tab" href="#caso-pocketrepro" data-caso-tab="pocketrepro">PocketRepro</a>
-          <a class="proyectos__tab" href="#caso-recap" data-caso-tab="recap">RECAP</a>
+          <a class="proyectos__tab" href="#caso-quickstart" data-caso-tab="quickstart">Quickstart</a>
         </nav>
 
         <div class="proyectos__casos">
@@ -789,7 +789,7 @@
           <article class="caso" id="caso-sipiit" data-caso="sipiit" aria-labelledby="caso-sipiit-titulo">
             <div class="caso__narrativa">
               <div class="caso__meta-linea">
-                <p class="caso__meta">Proyecto en equipo · <time datetime="2026-02">feb. 2026</time> –
+                <p class="caso__meta">Proyecto académico en equipo · <time datetime="2026-02">feb. 2026</time> –
                   <time datetime="2026-05">may. 2026</time>
                 </p>
                 <span class="caso__estado" data-tono="verde">Terminado</span>
@@ -799,8 +799,9 @@
                 clasificar y priorizar incidentes de TI según su impacto operativo.</p>
               <div class="caso__aporte">
                 <h4 class="caso__aporte-titulo">Mi aporte</h4>
-                <p class="caso__aporte-texto">Diseñé y construí las pantallas y componentes de la interfaz en Flutter
-                  con arquitectura modular, gestión de estado con Riverpod y navegación por rol con go_router.</p>
+                <p class="caso__aporte-texto">Desarrollé en Flutter las primeras versiones de las pantallas de cliente,
+                  analista, técnico y administrador, la navegación por rol con go_router, la gestión de estado con
+                  Riverpod y pruebas de la interfaz.</p>
               </div>
             </div>
 
@@ -876,7 +877,7 @@
             <div class="caso__narrativa">
               <div class="caso__meta-linea">
                 <p class="caso__meta">Plugin de Vite · Depuración web móvil</p>
-                <span class="caso__estado" data-tono="verde">v0.1.0</span>
+                <span class="caso__estado" data-tono="verde">v0.1.1</span>
               </div>
               <h3 class="caso__titulo" id="caso-pocketrepro-titulo">PocketRepro</h3>
               <p class="caso__descripcion">Conecta un teléfono al servidor de desarrollo mediante un QR de un solo uso.
@@ -923,39 +924,48 @@
             </div>
           </article>
 
-          <article class="caso" id="caso-recap" data-caso="recap" aria-labelledby="caso-recap-titulo">
+          <article class="caso" id="caso-quickstart" data-caso="quickstart" aria-labelledby="caso-quickstart-titulo">
             <div class="caso__narrativa">
               <div class="caso__meta-linea">
-                <p class="caso__meta">Extensión de Chrome (Manifest V3) · Proyecto en equipo</p>
-                <span class="caso__estado" data-tono="azul">En planificación</span>
+                <p class="caso__meta">Línea de comandos · Verificación de documentación</p>
+                <span class="caso__estado" data-tono="azul">En progreso</span>
               </div>
-              <h3 class="caso__titulo" id="caso-recap-titulo">RECAP</h3>
-              <p class="caso__descripcion">Diseñamos una extensión para Mercado Libre Colombia. El alcance previsto
-                incluye historial de precios en COP, filtros por periodo y rango, alertas por precio objetivo y
-                comparación por vendedor y variante.</p>
+              <h3 class="caso__titulo" id="caso-quickstart-titulo">Quickstart Replay</h3>
+              <p class="caso__descripcion">Herramienta de línea de comandos, en desarrollo, que ejecuta en Linux la guía de
+                inicio de un proyecto con Docker Compose, desde una copia limpia de Git, y señala el primer paso que
+                falla.</p>
               <div class="caso__aporte">
                 <h4 class="caso__aporte-titulo">Mi aporte</h4>
-                <p class="caso__aporte-texto">Documenté la hoja de ruta y el flujo de colaboración en GitHub, y preparé
-                  las plantillas de issues y pull requests.</p>
+                <p class="caso__aporte-texto">Proyecto individual: lectura del README, ejecución de los pasos, aislamiento y
+                  limpieza de Docker Compose, y pruebas automáticas. Desarrollado con apoyo de herramientas de IA.</p>
               </div>
             </div>
 
             <div class="caso__panel">
               <div class="caso__visual">
-                <img src="assets/proyectos/recap-portada.webp"
-                  alt="Ilustración de unos audífonos junto a un gráfico de historial de precios con una alerta"
+                <img src="assets/proyectos/quickstart-replay-portada.webp"
+                  alt="Ilustración de una guía cuyos pasos se ejecutan en una terminal: tres se completan y el cuarto falla"
                   width="1120" height="630" loading="lazy" decoding="async">
               </div>
               <div class="caso__tec">
                 <p class="caso__tec-titulo">Tecnologías</p>
                 <ul class="caso__chips" aria-label="Tecnologías del proyecto">
-                  <li class="caso__chip">Manifest V3</li>
-                  <li class="caso__chip">JavaScript</li>
-                  <li class="caso__chip">Chrome APIs</li>
-                  <li class="caso__chip">GitHub</li>
+                  <li class="caso__chip">Python</li>
+                  <li class="caso__chip">Docker Compose</li>
+                  <li class="caso__chip">Git</li>
+                  <li class="caso__chip">GitHub Actions</li>
                 </ul>
               </div>
-              <p class="caso__privado">Repositorio privado</p>
+              <div class="caso__acciones">
+                <a class="caso__boton caso__boton--primario" href="https://github.com/Jesus-engineer/Quickstart-Replay"
+                  target="_blank" rel="noopener noreferrer">
+                  <svg class="icono" aria-hidden="true" focusable="false">
+                    <use href="#icono-github" />
+                  </svg>
+                  <span>Ver repositorio</span>
+                  <span class="sr-only"> en GitHub (abre en una pestaña nueva)</span>
+                </a>
+              </div>
             </div>
           </article>
         </div>

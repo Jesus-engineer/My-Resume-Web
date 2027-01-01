@@ -1226,7 +1226,7 @@ html.no-js .hero {
 .proyectos__detalle[data-caso-activo="sipiit"] .caso[data-caso="sipiit"],
 .proyectos__detalle[data-caso-activo="reservas"] .caso[data-caso="reservas"],
 .proyectos__detalle[data-caso-activo="pocketrepro"] .caso[data-caso="pocketrepro"],
-.proyectos__detalle[data-caso-activo="recap"] .caso[data-caso="recap"] {
+.proyectos__detalle[data-caso-activo="quickstart"] .caso[data-caso="quickstart"] {
   display: grid;
   grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
   gap: clamp(2rem, 4.4vw, 4rem);
@@ -3192,7 +3192,7 @@ html.visor-abierto {
   .proyectos__detalle[data-caso-activo="sipiit"] .caso[data-caso="sipiit"],
   .proyectos__detalle[data-caso-activo="reservas"] .caso[data-caso="reservas"],
   .proyectos__detalle[data-caso-activo="pocketrepro"] .caso[data-caso="pocketrepro"],
-  .proyectos__detalle[data-caso-activo="recap"] .caso[data-caso="recap"] {
+  .proyectos__detalle[data-caso-activo="quickstart"] .caso[data-caso="quickstart"] {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.75rem;
   }

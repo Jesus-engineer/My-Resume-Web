@@ -13,7 +13,7 @@
   <link rel="alternate icon" href="/My-Resume-Web/assets/favicon.ico" type="image/x-icon">
   <link rel="apple-touch-icon" href="/My-Resume-Web/assets/apple-touch-icon.png">
   <link rel="stylesheet" href="/My-Resume-Web/critico.css?v=2">
-  <link rel="stylesheet" href="/My-Resume-Web/styles.css?v=proyectos-1">
+  <link rel="stylesheet" href="/My-Resume-Web/styles.css?v=impresion-1">
   <style>
     body {
       min-height: 100vh;
@@ -119,6 +119,31 @@
     @media (prefers-reduced-motion: reduce) {
       .boton {
         transition: none;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #000000;
+      }
+
+      .e404__marca {
+        border-color: #cccccc;
+      }
+
+      .e404__terminal {
+        border-color: #cccccc;
+        background: #ffffff;
+        box-shadow: none;
+      }
+
+      .boton,
+      .boton:hover {
+        border-color: #000000;
+        background: #ffffff;
+        box-shadow: none;
+        color: #000000;
       }
     }
   </style>

@@ -1,10 +1,10 @@
 # Referencias visuales
 
-Imágenes entregadas por el dueño del proyecto el 2026-11-10 como producto final
+Imágenes entregadas por el dueño del proyecto el 2026-11-10 como punto de partida
 del rediseño "Portfolio nocturno con ondas de luz". Son material de referencia
-local: no se versionan, no se publican y no forman parte del sitio. Las cinco
-imágenes mandan sobre `docs/diseno.md` en lo visual y estructural; `content.md`
-manda en los datos reales, enlaces y privacidad.
+local: no se versionan, no se publican y no forman parte del sitio. En lo visual
+y estructural manda `docs/diseno.md`; las cinco imágenes son el origen histórico
+del concepto. `content.md` manda en los datos reales, enlaces y privacidad.
 
 > Estos PNG están excluidos por `.gitignore`. GitHub Pages publica la raíz del
 > repositorio, así que no deben agregarse al historial ni enlazarse desde el

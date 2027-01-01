@@ -14,8 +14,8 @@ táctil nativa**): se optimiza la experiencia móvil (`<= 767 px`) con dock tác
 inferior, portada compacta y `#contacto` unificado.
 Actualizado el 2027-01-01 (**E13-08**, `#159`): el documento describe la portada
 interactiva, la galería de proyectos, Sobre mí y Contacto actuales. El dueño
-decidió ese día las reglas que la web y la guía contaban de forma distinta. Las
-correcciones pendientes de la web están en la sección 12 y lo sustituido, en la 13.
+decidió ese día las reglas que la web y la guía contaban de forma distinta. Lo
+sustituido está en la sección 13.
 
 **Este documento manda en lo visual y estructural.** `content.md` manda en los
 datos reales, enlaces y privacidad.
@@ -254,7 +254,7 @@ Aprobado por el dueño el 2026-11-28: se conserva la identidad oscura de alto co
 - **Layout full-bleed:** los fondos llegan a los bordes. El contenido se alinea con `--ancho-contenido` (`80rem`) y un padding lateral de `clamp(1.25rem, 4.5vw, 4.5rem)`.
 - **Portada:** dos columnas desde `768 px` (`.97fr` / `1.03fr`) y una hasta `767 px`.
 - **Grillas:** desde `1024 px`, galería de proyectos `1.24fr` / `1fr`, ficha `1.06fr` / `1fr`, Sobre mí `1.08fr` / `0.92fr` y Contacto `1.12fr` / `1fr`; una columna hasta `1023 px`. Certificaciones usa una vista de lista en filas (columnas desde `1024 px` y disposición móvil hasta `1023 px`). Los párrafos conservan su ancho de lectura.
-- **Botón primario:** fondo claro y texto oscuro. En la portada, el fondo es el acento de la escena (`--tri-accent`, `#cee2ff` en el ambiente mixto) con texto `#122039`; en las fichas, `rgb(242 247 255 / 94%)` con texto `#0b1630`; en Contacto, `#cee2ff` con texto `#122039`. Radio de 8 a 14 px. `404.html` todavía usa un degradado azul con texto blanco.
+- **Botón primario:** fondo claro y texto oscuro. En la portada, el fondo es el acento de la escena (`--tri-accent`, `#cee2ff` en el ambiente mixto) con texto `#122039`; en las fichas, `rgb(242 247 255 / 94%)` con texto `#0b1630`; en Contacto, `#cee2ff` con texto `#122039`. Radio de 8 a 14 px.
 - **Botón secundario:** contorno fino claro, fondo oscuro, texto claro.
 - **Chip de tecnología:** radio de 6 px, fondo oscuro, borde fino y texto mono, sin icono.
 - **Tarjeta:** radio ~14-18 px, fondo translúcido, borde fino, sin sombras pesadas.
@@ -333,12 +333,6 @@ Aprobado por el dueño el 2026-11-28: se conserva la identidad oscura de alto co
 - El deck independiente vive en `deck/`, con Reveal.js vendorizado en `vendor/reveal/` y exportación con `?print-pdf`.
 - Las épicas de diseño D0–D11, E7, E8 y E9 están cerradas. Sus medidas y capturas corresponden a la fecha de cada auditoría, en `docs/auditorias/`.
 - `docs/referencias/` (las imágenes) y `docs/codigoshtml/` están ignorados por Git y no se publican.
-
-Correcciones pendientes de la web ([#161](https://github.com/Jesus-engineer/My-Resume-Web/issues/161)), que aún no sigue este documento en tres puntos:
-
-- Los títulos de Proyectos y Sobre mí deben salir en Plus Jakarta Sans.
-- Las etiquetas de Certificaciones y Contacto deben perder el número.
-- El retrato de la portada debe mostrarse sin filtros.
 
 ## 13. Historial
 

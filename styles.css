@@ -771,7 +771,7 @@ html.no-js .hero {
 }
 
 .proyectos__titulo {
-  font-family: var(--fuente-titulo);
+  font-family: var(--fuente-display);
   font-size: clamp(2.6rem, 4.6vw, 4.25rem);
   font-weight: 800;
   letter-spacing: -0.038em;
@@ -781,7 +781,9 @@ html.no-js .hero {
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  margin: 0;
+  /* Espacio para los rabos de «y» y «j» y para la «s» final: el fondo recortado no pinta fuera de la caja. */
+  padding: 0 0.06em 0.16em 0;
+  margin: 0 -0.06em -0.16em 0;
 }
 
 .proyectos__intro {
@@ -986,7 +988,7 @@ html.no-js .hero {
 }
 
 .proyectos__resumen-titulo {
-  font-family: var(--fuente-titulo);
+  font-family: var(--fuente-display);
   font-size: clamp(1.9rem, 2.85vw, 2.65rem);
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -1098,7 +1100,7 @@ html.no-js .hero {
 }
 
 .proyectos__item-titulo {
-  font-family: var(--fuente-titulo);
+  font-family: var(--fuente-display);
   font-size: clamp(1.15rem, 1.45vw, 1.38rem);
   font-weight: 500;
   letter-spacing: -0.015em;
@@ -1301,7 +1303,7 @@ html.no-js .hero {
 }
 
 .caso__titulo {
-  font-family: var(--fuente-titulo);
+  font-family: var(--fuente-display);
   font-size: clamp(2.1rem, 3.5vw, 3.05rem);
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -1339,7 +1341,7 @@ html.no-js .hero {
 }
 
 .caso__aporte-titulo {
-  font-family: var(--fuente-titulo);
+  font-family: var(--fuente-display);
   font-size: 1.05rem;
   font-weight: 600;
   color: #f5f9ff;
@@ -1605,7 +1607,7 @@ html.no-js .hero {
 }
 
 .sobre-mi__titulo {
-  font-family: var(--fuente-titulo);
+  font-family: var(--fuente-display);
   font-size: clamp(2.85rem, 5.8vw, 5.15rem);
   font-weight: 800;
   letter-spacing: -0.04em;
@@ -1620,6 +1622,9 @@ html.no-js .hero {
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+  /* Espacio para el rabo de la «p» en inglés y la última letra: el fondo recortado no pinta fuera de la caja. */
+  padding: 0 0.06em 0.16em 0;
+  margin: 0 -0.06em -0.16em 0;
 }
 
 .sobre-mi__bio {
@@ -1770,7 +1775,7 @@ html.no-js .hero {
 }
 
 .sobre-mi__subtitulo {
-  font-family: var(--fuente-titulo);
+  font-family: var(--fuente-display);
   font-size: clamp(1.85rem, 3.1vw, 2.65rem);
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -1921,6 +1926,7 @@ html.no-js .hero {
 }
 
 .habilidades-grupo__titulo {
+  font-family: var(--fuente-display);
   font-size: 0.84rem;
   font-weight: 600;
   line-height: 1.35;
@@ -3620,7 +3626,7 @@ html.visor-abierto {
   }
 
   .proyectos__titulo {
-    font-size: clamp(2.05rem, 8.8vw, 2.6rem);
+    font-size: min(clamp(2.05rem, 8.8vw, 2.6rem), 12vw);
   }
 
   .proyectos__intro {

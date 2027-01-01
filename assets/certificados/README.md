@@ -11,18 +11,17 @@ GitHub Pages, así que revisa cada archivo antes de subirlo.
   médicos. Si un certificado los trae, se tapan en la imagen antes de subirla.
 - **Nombres:** minúsculas, sin tildes, sin espacios, con guiones.
 - **Medidas:** 1200 px de ancho, menos de 200 KB por imagen.
-- **Originales:** los PDF y PNG de trabajo se guardan fuera del repositorio, en
-  `C:\Users\jesus\Documents\certificados-originales\`.
+- **Originales:** los PDF y PNG de trabajo se guardan fuera del repositorio.
 
 ## Archivos publicados
 
-| Archivo | Certificación | Datos visibles |
-|---|---|---|
-| `gci-world-2026.webp` | GCI World April 2026 (Matsuo-Iwasawa Lab, UTokyo) | nombre y fecha de emisión |
-| `supabase-baas.webp` | Curso de Supabase. Backend as a Service (BaaS) desde cero (Udemy) | número y URL de verificación |
-| `ibm-ai-literacy.webp` | AI Literacy (IBM SkillsBuild) | número y URL de verificación |
-| `certificado-analisis-de-datos.webp` | Análisis de Datos Nivel Intermedio (Ministerio TIC y UTB) | cédula y QR tapados |
-| `certificado-programacion.webp` | Programación Nivel Intermedio (Ministerio TIC y UTB) | cédula y QR tapados |
+| Archivo | Certificación |
+|---|---|
+| `gci-world-2026.webp` | GCI World April 2026 (Matsuo-Iwasawa Lab, UTokyo) |
+| `supabase-baas.webp` | Curso de Supabase. Backend as a Service (BaaS) desde cero (Udemy) |
+| `ibm-ai-literacy.webp` | AI Literacy (IBM SkillsBuild) |
+| `certificado-analisis-de-datos.webp` | Análisis de Datos Nivel Intermedio (Ministerio TIC y UTB) |
+| `certificado-programacion.webp` | Programación Nivel Intermedio (Ministerio TIC y UTB) |
 
 ## Después de agregar una imagen
 

@@ -473,6 +473,9 @@ const imagenesPreview = seccionProyectos
 const lienzoPreview = seccionProyectos
   ? seccionProyectos.querySelector('[data-preview-lienzo]')
   : null;
+const resumenPreview = seccionProyectos
+  ? seccionProyectos.querySelector('.proyectos__resumen')
+  : null;
 const previewCat = seccionProyectos
   ? seccionProyectos.querySelector('[data-preview-cat]')
   : null;
@@ -507,6 +510,54 @@ if (seccionProyectos && detalleProyectos && itemsGaleria.length && tabsCaso.leng
   const slugsValidos = new Set(mapaItems.keys());
   let slugActivo = seccionProyectos.dataset.proyecto || itemsGaleria[0].dataset.proyectoItem;
   let retrocesoPendiente = false;
+  const admiteHover = window.matchMedia('(hover: hover)').matches;
+  let ultimoAnchoResumen = 0;
+
+  function reservarAlturaResumen(forzar = false) {
+    if (!resumenPreview || !admiteHover) return;
+
+    const ancho = resumenPreview.getBoundingClientRect().width;
+    if (ancho <= 0) return;
+    if (!forzar && Math.abs(ancho - ultimoAnchoResumen) < 0.5) return;
+    ultimoAnchoResumen = ancho;
+
+    const contenedor = resumenPreview.parentElement;
+    if (!contenedor) return;
+
+    const clon = resumenPreview.cloneNode(true);
+    clon.setAttribute('aria-hidden', 'true');
+    clon.style.position = 'fixed';
+    clon.style.top = '0';
+    clon.style.left = '0';
+    clon.style.width = `${ancho}px`;
+    clon.style.minHeight = '0';
+    clon.style.height = 'auto';
+    clon.style.visibility = 'hidden';
+    clon.style.pointerEvents = 'none';
+
+    const clonCat = clon.querySelector('[data-preview-cat]');
+    const clonTitulo = clon.querySelector('[data-preview-titulo]');
+    const clonDesc = clon.querySelector('[data-preview-desc]');
+
+    let alturaMaxima = 0;
+    contenedor.appendChild(clon);
+    try {
+      for (const item of itemsGaleria) {
+        if (clonCat) clonCat.textContent = item.dataset.cat || '';
+        if (clonTitulo) clonTitulo.textContent = item.dataset.titulo || '';
+        if (clonDesc) clonDesc.textContent = item.dataset.desc || '';
+        const alto = clon.getBoundingClientRect().height;
+        if (alto > alturaMaxima) alturaMaxima = alto;
+      }
+    } finally {
+      clon.remove();
+    }
+
+    const valor = alturaMaxima > 0 ? `${Math.ceil(alturaMaxima)}px` : '';
+    if (resumenPreview.style.minHeight !== valor) {
+      resumenPreview.style.minHeight = valor;
+    }
+  }
 
   // Los títulos reciben foco por código, sin entrar en el orden de tabulación.
   const titulosCaso = new Map(
@@ -665,6 +716,7 @@ if (seccionProyectos && detalleProyectos && itemsGaleria.length && tabsCaso.leng
     } = opciones;
     seccionProyectos.dataset.galeriaAnimada = 'true';
     seccionProyectos.dataset.vista = 'galeria';
+    reservarAlturaResumen();
 
     if (actualizarHash) {
       if (window.location.hash !== '#proyectos') {
@@ -702,8 +754,12 @@ if (seccionProyectos && detalleProyectos && itemsGaleria.length && tabsCaso.leng
 
   for (const item of itemsGaleria) {
     const slug = item.dataset.proyectoItem;
-    item.addEventListener('mouseenter', () => previsualizarProyecto(slug));
-    item.addEventListener('focus', () => previsualizarProyecto(slug));
+    item.addEventListener('pointerenter', evento => {
+      if (evento.pointerType === 'mouse') previsualizarProyecto(slug);
+    });
+    item.addEventListener('focus', () => {
+      if (item.matches(':focus-visible')) previsualizarProyecto(slug);
+    });
     item.addEventListener('click', evento => {
       if (evento.metaKey || evento.ctrlKey || evento.shiftKey || evento.altKey) return;
       evento.preventDefault();
@@ -830,6 +886,26 @@ if (seccionProyectos && detalleProyectos && itemsGaleria.length && tabsCaso.leng
   });
   previsualizarProyecto(slugActivo);
   sincronizarDesdeHash();
+
+  if (resumenPreview && admiteHover) {
+    if ('ResizeObserver' in window) {
+      const observadorResumen = new ResizeObserver(entradas => {
+        const entrada = entradas[entradas.length - 1];
+        const caja = Array.isArray(entrada?.borderBoxSize)
+          ? entrada.borderBoxSize[0]
+          : entrada?.borderBoxSize;
+        const ancho = caja?.inlineSize ?? resumenPreview.getBoundingClientRect().width;
+        if (ancho <= 0 || Math.abs(ancho - ultimoAnchoResumen) < 0.5) return;
+        reservarAlturaResumen();
+      });
+      observadorResumen.observe(resumenPreview, { box: 'border-box' });
+    } else {
+      window.addEventListener('resize', () => reservarAlturaResumen(), { passive: true });
+    }
+
+    reservarAlturaResumen();
+    document.fonts?.ready.then(() => reservarAlturaResumen(true));
+  }
 }
 
 /* ---------- Sobre mi: pausa animacion GPU de Tux fuera de pantalla ---------- */

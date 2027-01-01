@@ -9,7 +9,7 @@ desarrollador de software enfocado en arquitectura backend con Python, SQL y
 APIs, además de construir interfaces modernas con React y Flutter.
 
 En este sitio presento mi perfil de ingeniería, los sistemas y aplicaciones que
-diseño y construyo, mis credenciales técnicas verificadas y mis canales de
+diseño y construyo, mis credenciales técnicas y mis canales de
 contacto directo.
 
 ## Stack
@@ -18,7 +18,8 @@ contacto directo.
 - Sin framework, sin paso de build y sin imports de Node.
 - Fuentes autohospedadas: Plus Jakarta Sans, Inter y JetBrains Mono (OFL-1.1).
 - Gestor de paquetes: **pnpm**.
-- Despliegue previsto: GitHub Pages desde `main` en la raíz del repositorio.
+- Publicado en GitHub Pages desde la raíz de `main`:
+  https://jesus-engineer.github.io/My-Resume-Web/
 
 ## Cómo abrirlo
 
@@ -45,7 +46,7 @@ direcciones de cada idioma, por ejemplo:
 Abre la dirección en español (`/`) o en inglés (`/en/`). Para detener el
 servidor, pulsa `Ctrl+C`.
 
-#### Cómo se elige el puerto
+### Cómo se elige el puerto
 
 El script calcula el puerto a partir de la ruta de la carpeta, entre 8800
 y 8999. Así, cada copia del repositorio (cada worktree) suele usar siempre el
@@ -118,9 +119,9 @@ en/index.html              Versión en inglés con sus metadatos y enlaces de id
 404.html                   Página de error bilingüe que GitHub Pages sirve en rutas inexistentes
 critico.css                CSS crítico de primera pantalla (tokens :root, fuentes, base, cabecera, dock móvil y portada inicial Tri-OS)
 styles.css                 Resto del sistema visual oscuro, secciones bajo el pliegue e impresión A4 (carga sin bloquear)
-app.js                     Navegación, galería de proyectos, filtros, revelado, visor de certificados y botón de copiar el correo
+app.js                     Navegación, galería de proyectos, revelado, visor de certificados y botón de copiar el correo
 inicio.css                 Modos interactivos, escenas alternativas, onda e impresión de la portada Tri-OS (carga sin bloquear)
-inicio.js                  Interacciones y animaciones de la portada
+inicio.js                  Interacciones y animaciones de la portada y de las ondas de Contacto
 deck/                      Presentación independiente con Reveal.js (?print-pdf)
 vendor/reveal/             Reveal.js 6.0.2 vendorizado localmente (licencia MIT)
 assets/fonts/              Plus Jakarta Sans, Inter y JetBrains Mono en WOFF2 + licencias OFL
@@ -130,10 +131,16 @@ assets/fondos/             Fondos WebP derivados de mis guías HTML
 assets/readme-banner.webp  Banner superior del README (identidad Tri-OS Pro)
 assets/cv-jesus-velasquez.pdf  Hoja de vida ATS de 1 página en PDF para descarga directa
 assets/cv-jesus-velasquez-en.pdf  CV ATS en inglés de 1 página
-docs/diseno.md             Brief, decisiones finales y pendientes para merge a main
+docs/diseno.md             Brief y guía de diseño: textos, paleta, tipografía, componentes, movimiento y decisiones
 docs/auditorias/           Evidencia y métricas de revisiones visuales
+scripts/serve.py           Servidor local con un puerto estable por carpeta
 scripts/audit_ui.py        Auditoría visual opcional con capturas de escritorio y móvil
+scripts/comprobar_enlaces.py  Comprobación de enlaces y anclas, en el repositorio o en la web publicada
 scripts/comprobar_paridad.py  Control automático de paridad estructural ES/EN entre index.html y en/index.html
+scripts/medir_rendimiento.py  Medición de la carga móvil de las páginas en español e inglés
+.github/workflows/         Comprobaciones de cada PR (HTML, enlaces y paridad) y revisión semanal de enlaces
+orca.yaml                  Pestañas que abre Orca en cada worktree nuevo
+sitemap.xml                Mapa del sitio con las páginas en español e inglés
 docs/referencias/          Mis imágenes de referencia (locales, ignoradas por Git)
 docs/codigoshtml/          Código de apoyo local (ignorado por Git)
 ```
@@ -154,13 +161,14 @@ de `/My-Resume-Web/styles.css` para conservar los tokens `:root`, `@font-face` y
 ## Accesibilidad y verificación
 
 - Un solo `h1`; jerarquía `h2`/`h3`/`h4` consistente.
-- Skip link, foco visible, navegación por teclado, menú móvil con `Escape` y
-  visor de certificados con retorno de foco.
+- Skip link, foco visible, navegación por teclado, menú desplegable (768–1023 px)
+  que se cierra con `Escape` y visor de certificados con retorno de foco.
 - `prefers-reduced-motion` respetado; fallback sin JavaScript.
 - Diseño oscuro con contraste de texto y foco visible sobre los fondos de color.
 - Impresión A4 sin ondas, navegación, maquetas ni botones.
-- Verificación manual: abrir `index.html`, revisar la consola y recorrer las cinco
-  anclas.
+- Verificación manual: abrir el sitio con `python scripts/serve.py`, revisar la
+  consola y recorrer las cinco anclas. Con `file://`, Chromium muestra en la
+  consola errores de CORS por la precarga de las fuentes.
 - Validación HTML en local (y en CI vía `.github/workflows/validate.yml` en
   `push` a `main` y `pull_request`, usando reglas de `.htmlvalidate.json` para
   detectar errores reales de HTML sin paso de build):
@@ -200,16 +208,18 @@ python scripts/comprobar_paridad.py
 
   El workflow `.github/workflows/paridad.yml` ejecuta esta comprobación en cada `pull_request` sin instalar dependencias y falla con código `1` si detecta diferencias (código `2` si no puede leer un archivo).
 
-Evidencia de la última revisión y handoff (2026-11-12):
+Evidencia histórica de la revisión del 2026-11-12, anterior a las auditorías de
+E7, E8 y E9:
 
 - Paridad visual validada en las cinco secciones (incluidos los fondos WebP de Certificaciones y Contacto en `assets/fondos/`).
 - Sin errores de consola ni respuestas HTTP `>= 400` en `index.html` y `deck/index.html`.
 - Sin desborde horizontal en `360`, `390`, `768`, `1023`, `1024`, `1440` y `1920` px.
-- Filtros de certificaciones (`Todos`: 6, `Programación`: 2, `Datos e IA`: 4 en esa fecha; el 2026-11-23 se retiró un certificado) y enlaces externos verificados.
+- Filtros de certificaciones (`Todos`: 6, `Programación`: 2, `Datos e IA`: 4 en esa fecha; el 2026-11-23 se retiró un certificado y la lista actual no tiene filtros) y enlaces externos verificados.
 - Deck Reveal.js (7 diapositivas) verificado en HTTP, `file://` y exportación `?print-pdf`.
 - Revisión previa (2026-11-11): Lighthouse 98/100/100/100, axe 0 violaciones e impresión A4 en 3 páginas.
 
-El detalle de decisiones y pendientes previos al merge a `main` está en `docs/diseno.md`.
+Las decisiones de diseño están en [`docs/diseno.md`](docs/diseno.md). Las medidas y
+descripciones de las auditorías siguientes corresponden a la fecha de cada una.
 
 ### Auditoría visual de E7
 
@@ -275,7 +285,7 @@ exportación del deck y la verificación de GitHub Actions.
 
 ### Auditoría integral de E8 (Tri-OS Pro)
 
-La [auditoría de E8-07 (#83)](docs/auditorias/e8/README.md) documenta la
+La [auditoría de E8-07 (#83)](docs/auditorias/e8/README.md), del 2026-12-01, documenta la
 verificación completa tras el rediseño **Tri-OS Pro** (`#77` a `#83`): paridad
 100 % entre `index.html` y `en/index.html` (112 IDs sincronizados), 16 corridas
 visuales ES/EN (`320–1920 px`, 0 errores de consola, 0 desbordes, contraste
@@ -285,7 +295,7 @@ con las 5 certificaciones visibles.
 
 ### Auditoría móvil integral de E9 (Mobile-First)
 
-La [auditoría de E9-06 (#95)](docs/auditorias/e9/README.md) documenta el cierre
+La [auditoría de E9-06 (#95)](docs/auditorias/e9/README.md), del 2026-12-03, documenta el cierre
 del rediseño **Mobile-First** (`#90` a `#95`): barra superior minimalista con
 dock táctil inferior, Hero móvil compacto, carrusel horizontal con `scroll-snap`
 en `#proyectos`, pestañas segmentadas en `#sobre-mi`, Finder y `#contacto`
@@ -322,11 +332,16 @@ carga** y **KB bloqueantes** (`renderBlockingStatus === 'blocking'`).
 `foto_950kb.jpg` y `Profile*.pdf` están ignorados por Git. No incluyo enlaces,
 certificados, capturas ni métricas inventadas.
 
+## Flujo de trabajo
+
+Cada tarea va en su propia rama y, si se usa Orca, en su propio worktree. Los
+cambios llegan a `main` mediante un PR con las comprobaciones de GitHub Actions en
+verde. El push y el merge a `main` los gestiono directamente como dueño del
+repositorio.
+
 ## Enlaces y backlog
 
-- Sitio previsto: https://jesus-engineer.github.io/My-Resume-Web/
+- Web publicada: https://jesus-engineer.github.io/My-Resume-Web/
 - Backlog (issues y milestones): https://github.com/Jesus-engineer/My-Resume-Web/issues y https://github.com/Jesus-engineer/My-Resume-Web/milestones
 - GitHub: https://github.com/Jesus-engineer
 - LinkedIn: https://www.linkedin.com/in/jesus-david-velasquez-mercado-dev
-
-El push y el merge a `main` los gestiono directamente como dueño del repositorio.

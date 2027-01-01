@@ -1,0 +1,28 @@
+{
+  "paginas": {
+    "ES": "/",
+    "EN": "/en/"
+  },
+  "cargasPorTanda": 5,
+  "limites": {
+    "accesibilidad": { "minimo": 100 },
+    "buenasPracticas": { "minimo": 100 },
+    "seo": { "minimo": 100 },
+    "cls": { "maximo": 0.05 },
+    "lcpSegundos": { "maximo": 2.5 },
+    "pesoTotalKB": { "maximo": 400 },
+    "imagenesKB": { "maximo": 190 },
+    "cssYJavascriptKB": { "maximo": 65 }
+  },
+  "comparacionConBase": {
+    "avisoPuntos": 10,
+    "falloPuntos": 15,
+    "falloTbtMs": 3000,
+    "falloTbtVeces": 2,
+    "falloScriptsMs": 1000
+  },
+  "tiempos": {
+    "maximoPorCargaSegundos": 90,
+    "maximoTotalMinutos": 12
+  }
+}

@@ -1,0 +1,76 @@
+name: Control de rendimiento
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: rendimiento-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  medir:
+    name: Medir la carga en móvil
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+
+    steps:
+      # En un PR se mide el PR; a mano, siempre `main`.
+      - name: Descargar la versión que se mide
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.sha || 'main' }}
+          path: pr
+          persist-credentials: false
+
+      - name: Descargar la base del PR
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+          persist-credentials: false
+
+      - name: Preparar pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: pr/package.json
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Instalar Lighthouse
+        working-directory: pr
+        run: pnpm install --frozen-lockfile
+
+      - name: Medir y comparar
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            node pr/scripts/control_rendimiento.mjs --base base --pr pr --informes informes
+          else
+            node pr/scripts/control_rendimiento.mjs --pr pr --informes informes
+          fi
+
+      - name: Guardar los informes completos
+        id: informes
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: informes-rendimiento
+          path: informes/
+          retention-days: 14
+          overwrite: true
+
+      - name: Enlazar los informes en el resumen
+        if: ${{ !cancelled() && steps.informes.outputs.artifact-url != '' }}
+        env:
+          ENLACE: ${{ steps.informes.outputs.artifact-url }}
+        run: echo "[Descargar los informes completos de Lighthouse]($ENLACE) (14 días)." >> "$GITHUB_STEP_SUMMARY"

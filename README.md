@@ -70,7 +70,8 @@ worktree nuevo.
 
 También puedes abrir `index.html` directamente en el navegador, sin instalar
 nada. `pnpm dev` no inicia un servidor: solo muestra un recordatorio.
-`pnpm install` solo hace falta para validar el HTML.
+`pnpm install` solo hace falta para validar el HTML y para el control de
+rendimiento.
 
 Nota: los enlaces de idioma apuntan a carpetas (`./`, `en/`), por lo que al
 abrir el HTML directamente con `file://` el cambio de idioma muestra el listado
@@ -138,7 +139,9 @@ scripts/audit_ui.py        Auditoría visual opcional con capturas de escritorio
 scripts/comprobar_enlaces.py  Comprobación de enlaces y anclas, en el repositorio o en la web publicada
 scripts/comprobar_paridad.py  Control automático de paridad estructural ES/EN entre index.html y en/index.html
 scripts/medir_rendimiento.py  Medición de la carga móvil de las páginas en español e inglés
-.github/workflows/         Comprobaciones de cada PR (HTML, enlaces y paridad) y revisión semanal de enlaces
+scripts/control_rendimiento.mjs  Control de rendimiento con Lighthouse: límites fijos y comparación con main
+scripts/presupuestos-rendimiento.json  Límites del control de rendimiento
+.github/workflows/         Comprobaciones de cada PR (HTML, enlaces, paridad y rendimiento) y revisión semanal de enlaces
 orca.yaml                  Pestañas que abre Orca en cada worktree nuevo
 sitemap.xml                Mapa del sitio con las páginas en español e inglés
 docs/referencias/          Mis imágenes de referencia (locales, ignoradas por Git)
@@ -324,6 +327,39 @@ un contexto limpio de Chromium móvil (`390×844`, DPR 3, `CPU ×4`, red 4G lent
 `1,6 Mbps` / `750 kbps` / `150 ms` de latencia), espera `load` + `500 ms` e
 imprime la mediana y el detalle de cada corrida para **FCP**, **LCP**, **CLS de
 carga** y **KB bloqueantes** (`renderBlockingStatus === 'blocking'`).
+
+### Control de rendimiento en cada PR
+
+`.github/workflows/rendimiento.yml` mide con Lighthouse, en perfil móvil, las
+páginas en español e inglés del PR y de su base, en la misma máquina:
+
+- **Límites fijos:** accesibilidad, buenas prácticas, SEO, CLS, LCP y peso. Si la
+  mediana de cinco cargas supera un límite, el job falla.
+- **Nota de rendimiento:** varía mucho entre cargas, así que se compara con la base.
+  Falla si el PR saca 15 puntos menos o más en dos tandas de cinco cargas; desde 10
+  puntos deja un aviso.
+- **Bloqueo de JavaScript (TBT):** también se compara con la base. Falla si en las dos
+  tandas sube 3000 ms o más y llega al menos al doble.
+- **Ejecución de scripts:** falla si en las dos tandas sube 1000 ms o más. Como el TBT,
+  son milisegundos del móvil que simula Lighthouse.
+- Si no se puede medir, el job también sale en rojo, con el mensaje «No se pudo
+  medir».
+
+De momento es **informativo**, hasta ver varias ejecuciones reales en GitHub: un
+resultado en rojo no impide fusionar. El resumen del job explica la causa y enlaza
+los informes completos, que se guardan 14 días.
+
+En local necesita Google Chrome y `pnpm install`. Cierra otros programas mientras
+mide (unos cuatro minutos con dos carpetas, hasta ocho si repite la tanda):
+
+```bash
+pnpm run control:rendimiento                                  # solo los límites fijos
+git worktree add --detach ../base origin/main                 # copia de main para comparar
+pnpm run control:rendimiento --base ../base --informes ../informes
+```
+
+Para cambiar un límite, edita `scripts/presupuestos-rendimiento.json` y explica el
+motivo en el PR.
 
 ## Contenido y privacidad
 

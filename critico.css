@@ -1006,7 +1006,6 @@ html.visor-abierto .dock-movil {
   height: auto;
   aspect-ratio: 1;
   object-fit: cover;
-  filter: brightness(.94) contrast(1.04) saturate(.98);
   border: 1px solid color-mix(in srgb, var(--tri-accent), transparent 35%);
   border-radius: .85rem;
   box-shadow:
